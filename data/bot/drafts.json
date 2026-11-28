@@ -7361,5 +7361,246 @@
    }
   },
   "created": "2026-11-28T21:41:29Z"
+ },
+ "401870804": {
+  "post": "Kennesaw State moves up to #107 in the TrueCFB ranking with a 35-31 road win over #112-ranked Western Kentucky. Kennesaw State's Team Rating rises 1.7 to 40.1. Western Kentucky falls to #116.\n#KennesawState #GoTops",
+  "length": 214,
+  "alt": "FINAL: Kennesaw State 35, Western Kentucky 31 · road win\nMatchup Rating 75\nKennesaw State: Game Rating 58.5 · Team Rating 40.1 (+1.7)\nWestern Kentucky: Game Rating 16.1 · Team Rating 34.5 (-1.7)\nRipple: Arkansas State +0.2 (beat Kennesaw State)",
+  "day": "2026-11-28",
+  "matchup_rating": 75,
+  "teams": [
+   "Western Kentucky",
+   "Kennesaw State"
+  ],
+  "impact": {
+   "game_id": 401870804,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 75,
+   "matchup_pct": 14,
+   "winner": "Kennesaw State",
+   "teams": [
+    {
+     "team": "Western Kentucky",
+     "fbs": true,
+     "points": 31,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -9.9,
+      "margin": -1.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 5,
+     "game_rating": 16.1,
+     "rating_before": 36.3,
+     "rating_after": 34.5,
+     "change": -1.7,
+     "rank_before": 112,
+     "rank_after": 116,
+     "bonus": -15.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Kennesaw State",
+     "fbs": true,
+     "points": 35,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -15.5,
+      "margin": 1.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 66,
+     "game_rating": 58.5,
+     "rating_before": 38.4,
+     "rating_after": 40.1,
+     "change": 1.7,
+     "rank_before": 110,
+     "rank_after": 107,
+     "bonus": -9.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Arkansas State",
+      "change": 0.21,
+      "rating_after": 34.2,
+      "rank_before": 120,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.2,
+      "rating_after": 38.5,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Tennessee",
+      "change": 0.17,
+      "rating_after": 70.8,
+      "rank_before": 7,
+      "rank_after": 7,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Nevada",
+      "change": -0.19,
+      "rating_after": 38.6,
+      "rank_before": 107,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Western Kentucky",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Indiana",
+      "change": -0.19,
+      "rating_after": 65.6,
+      "rank_before": 14,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Western Kentucky",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia",
+      "change": -0.16,
+      "rating_after": 77.2,
+      "rank_before": 1,
+      "rank_after": 1,
+      "link": [
+       {
+        "vs": "Western Kentucky",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Arkansas State",
+      "change": 0.21,
+      "rating_after": 34.2,
+      "rank_before": 120,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.2,
+      "rating_after": 38.5,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Nevada",
+      "change": -0.19,
+      "rating_after": 38.6,
+      "rank_before": 107,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Western Kentucky",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Indiana",
+      "change": -0.19,
+      "rating_after": 65.6,
+      "rank_before": 14,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Western Kentucky",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Tennessee",
+      "change": 0.17,
+      "rating_after": 70.8,
+      "rank_before": 7,
+      "rank_after": 7,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 11
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T21:56:29Z"
  }
 }
