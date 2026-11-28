@@ -7602,5 +7602,487 @@
    }
   },
   "created": "2026-11-28T21:56:29Z"
+ },
+ "401856878": {
+  "post": "Iowa State moves up to #52 in the TrueCFB ranking with a 38-20 win over #99-ranked Kansas State. Iowa State's Team Rating rises 1.0 to 52.4. Kansas State falls to #103.\n#Cyclones #EMAW",
+  "length": 184,
+  "alt": "FINAL: Iowa State 38, Kansas State 20 · home win\nMatchup Rating 93\nIowa State: Game Rating 62.5 · Team Rating 52.4 (+1.0)\nKansas State: Game Rating 30.9 · Team Rating 41.0 (-1.0)\nRipple: Bowling Green +0.1 (lost to Iowa State) · Tulane -0.1 (lost to Kansas State)",
+  "day": "2026-11-28",
+  "matchup_rating": 93,
+  "teams": [
+   "Iowa State",
+   "Kansas State"
+  ],
+  "impact": {
+   "game_id": 401856878,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 93,
+   "matchup_pct": 42,
+   "winner": "Iowa State",
+   "teams": [
+    {
+     "team": "Iowa State",
+     "fbs": true,
+     "points": 38,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -9.0,
+      "margin": 4.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 70,
+     "game_rating": 62.5,
+     "rating_before": 51.4,
+     "rating_after": 52.4,
+     "change": 1.0,
+     "rank_before": 56,
+     "rank_after": 52,
+     "bonus": 2.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Kansas State",
+     "fbs": true,
+     "points": 20,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 2.4,
+      "margin": -4.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 26,
+     "game_rating": 30.9,
+     "rating_before": 41.9,
+     "rating_after": 41.0,
+     "change": -1.0,
+     "rank_before": 99,
+     "rank_after": 103,
+     "bonus": -9.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Bowling Green",
+      "change": 0.1,
+      "rating_after": 29.8,
+      "rank_before": 128,
+      "rank_after": 128,
+      "link": [
+       {
+        "vs": "Iowa State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Iowa",
+      "change": 0.09,
+      "rating_after": 65.6,
+      "rank_before": 15,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Iowa State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "BYU",
+      "change": 0.09,
+      "rating_after": 67.2,
+      "rank_before": 11,
+      "rank_after": 11,
+      "link": [
+       {
+        "vs": "Iowa State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Tulane",
+      "change": -0.1,
+      "rating_after": 44.9,
+      "rank_before": 89,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Kansas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": -0.1,
+      "rating_after": 32.9,
+      "rank_before": 122,
+      "rank_after": 122,
+      "link": [
+       {
+        "vs": "Kansas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado",
+      "change": -0.09,
+      "rating_after": 46.5,
+      "rank_before": 80,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Kansas State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Tulane",
+      "change": -0.1,
+      "rating_after": 44.9,
+      "rank_before": 89,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Kansas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Bowling Green",
+      "change": 0.1,
+      "rating_after": 29.8,
+      "rank_before": 128,
+      "rank_after": 128,
+      "link": [
+       {
+        "vs": "Iowa State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": -0.1,
+      "rating_after": 32.9,
+      "rank_before": 122,
+      "rank_after": 122,
+      "link": [
+       {
+        "vs": "Kansas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado",
+      "change": -0.09,
+      "rating_after": 46.5,
+      "rank_before": 80,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Kansas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Iowa",
+      "change": 0.09,
+      "rating_after": 65.6,
+      "rank_before": 15,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Iowa State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 14
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:11:19Z"
+ },
+ "401862841": {
+  "post": "Army moves up to #83 in the TrueCFB ranking with a 35-17 road win over #122-ranked Rice. Army's Team Rating rises 1.4 to 46.0. Rice falls to #124.\n#GoArmy #RiceOwls",
+  "length": 164,
+  "alt": "FINAL: Army 35, Rice 17 · road win\nMatchup Rating 78\nArmy: Game Rating 59.3 · Team Rating 46.0 (+1.4) · #90 → #83\nRice: Game Rating 18.5 · Team Rating 31.8 (-1.3) · #122 → #124\nRipple: Memphis +0.1 (beat Army) · Fresno State -0.1 (beat Rice)",
+  "day": "2026-11-28",
+  "matchup_rating": 78,
+  "teams": [
+   "Rice",
+   "Army"
+  ],
+  "impact": {
+   "game_id": 401862841,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 78,
+   "matchup_pct": 19,
+   "winner": "Army",
+   "teams": [
+    {
+     "team": "Rice",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -4.0,
+      "margin": -4.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      2,
+      10
+     ],
+     "game_rating_pct": 7,
+     "game_rating": 18.5,
+     "rating_before": 33.1,
+     "rating_after": 31.8,
+     "change": -1.3,
+     "rank_before": 122,
+     "rank_after": 124,
+     "bonus": -18.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Army",
+     "fbs": true,
+     "points": 35,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -18.2,
+      "margin": 4.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      5
+     ],
+     "game_rating_pct": 67,
+     "game_rating": 59.3,
+     "rating_before": 44.6,
+     "rating_after": 46.0,
+     "change": 1.4,
+     "rank_before": 90,
+     "rank_after": 83,
+     "bonus": -4.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Memphis",
+      "change": 0.14,
+      "rating_after": 49.7,
+      "rank_before": 65,
+      "rank_after": 65,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": 0.14,
+      "rating_after": 43.1,
+      "rank_before": 96,
+      "rank_after": 96,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisiana Tech",
+      "change": 0.14,
+      "rating_after": 53.8,
+      "rank_before": 43,
+      "rank_after": 43,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Fresno State",
+      "change": -0.14,
+      "rating_after": 46.3,
+      "rank_before": 81,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "Rice",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Texas",
+      "change": -0.13,
+      "rating_after": 53.2,
+      "rank_before": 44,
+      "rank_after": 47,
+      "link": [
+       {
+        "vs": "Rice",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Notre Dame",
+      "change": -0.12,
+      "rating_after": 73.5,
+      "rank_before": 4,
+      "rank_after": 4,
+      "link": [
+       {
+        "vs": "Rice",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Fresno State",
+      "change": -0.14,
+      "rating_after": 46.3,
+      "rank_before": 81,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "Rice",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": 0.14,
+      "rating_after": 49.7,
+      "rank_before": 65,
+      "rank_after": 65,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": 0.14,
+      "rating_after": 43.1,
+      "rank_before": 96,
+      "rank_after": 96,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisiana Tech",
+      "change": 0.14,
+      "rating_after": 53.8,
+      "rank_before": 43,
+      "rank_after": 43,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Air Force",
+      "change": 0.13,
+      "rating_after": 51.9,
+      "rank_before": 55,
+      "rank_after": 55,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 10
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:11:19Z"
  }
 }
