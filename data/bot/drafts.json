@@ -9771,5 +9771,246 @@
    }
   },
   "created": "2026-11-28T22:56:24Z"
+ },
+ "401858317": {
+  "post": "Virginia moves up to #53 in the TrueCFB ranking with a 37-13 road win over #67-ranked Virginia Tech. Virginia's Team Rating rises 2.3 to 52.2. Virginia Tech falls to #80.\n#GoHoos #Hokies",
+  "length": 186,
+  "alt": "FINAL: Virginia 37, Virginia Tech 13 · road win\nMatchup Rating 99\nVirginia: Game Rating 76.1 · Team Rating 52.2 (+2.3)\nVirginia Tech: Game Rating 23.2 · Team Rating 47.1 (-2.3)\nRipple: NC State +0.3 (lost to Virginia) · Georgia Tech -0.3 (lost to Virginia Tech)",
+  "day": "2026-11-28",
+  "matchup_rating": 99,
+  "teams": [
+   "Virginia Tech",
+   "Virginia"
+  ],
+  "impact": {
+   "game_id": 401858317,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 99,
+   "matchup_pct": 55,
+   "winner": "Virginia",
+   "teams": [
+    {
+     "team": "Virginia Tech",
+     "fbs": true,
+     "points": 13,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 2.2,
+      "margin": -6.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 12,
+     "game_rating": 23.2,
+     "rating_before": 49.4,
+     "rating_after": 47.1,
+     "change": -2.3,
+     "rank_before": 67,
+     "rank_after": 80,
+     "bonus": -2.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Virginia",
+     "fbs": true,
+     "points": 37,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -2.9,
+      "margin": 6.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 90,
+     "game_rating": 76.1,
+     "rating_before": 49.9,
+     "rating_after": 52.2,
+     "change": 2.3,
+     "rank_before": 65,
+     "rank_after": 53,
+     "bonus": 2.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "NC State",
+      "change": 0.26,
+      "rating_after": 44.8,
+      "rank_before": 92,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Delaware",
+      "change": 0.25,
+      "rating_after": 41.8,
+      "rank_before": 100,
+      "rank_after": 99,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": 0.22,
+      "rating_after": 48.5,
+      "rank_before": 74,
+      "rank_after": 72,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Georgia Tech",
+      "change": -0.26,
+      "rating_after": 41.1,
+      "rank_before": 101,
+      "rank_after": 104,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Maryland",
+      "change": -0.24,
+      "rating_after": 44.2,
+      "rank_before": 93,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Pittsburgh",
+      "change": -0.22,
+      "rating_after": 50.9,
+      "rank_before": 57,
+      "rank_after": 59,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "NC State",
+      "change": 0.26,
+      "rating_after": 44.8,
+      "rank_before": 92,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia Tech",
+      "change": -0.26,
+      "rating_after": 41.1,
+      "rank_before": 101,
+      "rank_after": 104,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Delaware",
+      "change": 0.25,
+      "rating_after": 41.8,
+      "rank_before": 100,
+      "rank_after": 99,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Maryland",
+      "change": -0.24,
+      "rating_after": 44.2,
+      "rank_before": 93,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Pittsburgh",
+      "change": -0.22,
+      "rating_after": 50.9,
+      "rank_before": 57,
+      "rank_after": 59,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 20
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:46:15Z"
  }
 }
