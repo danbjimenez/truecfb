@@ -2,8 +2,9 @@ name: Game finals
 
 # Started by the Cloudflare Worker when the live scoreboard shows a new final (it can also be started
 # by hand from the Actions tab). Re-runs every season with the newest finals, saves the new numbers to
-# site/, drafts a post for each new final, and sends the drafts to Telegram for approval.
-# Nothing is posted to X here: a draft is posted only after Dan taps "Post to X" (post-to-x.yml).
+# site/, drafts a post for each new final, shows each in Telegram, and starts post-to-x.yml for it.
+# Since 28 Nov 2026 game results post on their own (Dan's call). Set the repository variable
+# RESULTS_AUTO_POST to "off" to go back to approving each one with the Telegram buttons.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start post-to-x.yml for each new result
 
 # Shares a queue with the scheduled refresh, so the two never save over each other.
 concurrency:
@@ -78,6 +80,7 @@ jobs:
         run: python src/bot_drafts.py draft data/games.csv src "$SEASON" data/bot site "$GAMES"
 
       - name: Save the new numbers and drafts
+        id: save
         run: |
           git add site data/bot/drafts.json
           if git diff --cached --quiet; then
@@ -97,4 +100,24 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python src/bot_drafts.py send data/bot
+          MODE: ${{ vars.RESULTS_AUTO_POST != 'off' && 'auto' || '' }}
+        run: python src/bot_drafts.py send data/bot $MODE
+
+      # Runs even when a card did not reach Telegram: the post goes out either way. post-to-x.yml keeps
+      # one post at a time and never posts a game twice.
+      - name: Post the new results to X
+        if: ${{ !cancelled() && steps.save.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s data/bot/auto.txt ]; then echo "Nothing to post."; exit 0; fi
+          while read -r game msg; do
+            # </dev/null: gh must not read the rest of auto.txt from the loop's input.
+            if gh workflow run post-to-x.yml --repo "$GITHUB_REPOSITORY" --ref main \
+                 -f game="$game" -f message_id="$msg" </dev/null; then
+              echo "started post-to-x for game $game"
+            else
+              echo "::error::could not start post-to-x for game $game"; failed=1
+            fi
+          done < data/bot/auto.txt
+          exit ${failed:-0}

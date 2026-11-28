@@ -1,11 +1,12 @@
-"""TrueCFB X bot: post one approved draft to X as @truecfb, with its result card, then confirm in Telegram.
+"""TrueCFB X bot: post one draft to X as @truecfb, with its result card, then confirm in Telegram.
+Game results are posted on their own (game-final.yml starts this); CFP cards after Dan taps "Post to X".
 
 Usage: bot_post.py <bot_dir> <game_id> [telegram_message_id]
 Needs X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, the @truecfb account)
 and, for the confirmation, TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
 
 The text posted is the draft saved in <bot_dir>/drafts.json, exactly as the engine wrote it, and the
-card is drawn again from the same saved numbers (card.py, or cfp_card.py for a CFP draft), so it is the image Dan approved; its alt
+card is drawn again from the same saved numbers (card.py, or cfp_card.py for a CFP draft), so it is the image shown in Telegram; its alt
 text carries every number in words. Nothing typed into Telegram can change either. A game that is already in <bot_dir>/posted.json is never posted again.
 """
 import json
@@ -29,11 +30,14 @@ def load(path, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
 
-def tell(text, reply_to=None):
+def tell(text, reply_to=None, retry=None):
+    """A note in Telegram, under the draft when its message id is known; retry=game id adds a Try again button."""
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (token and chat):
         return
     body = {"chat_id": chat, "text": text, "disable_web_page_preview": True}
+    if retry:
+        body["reply_markup"] = {"inline_keyboard": [[{"text": "Try again", "callback_data": f"post:{retry}"}]]}
     if reply_to:
         body["reply_parameters"] = {"message_id": int(reply_to), "allow_sending_without_reply": True}
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=json.dumps(body).encode(),
@@ -99,12 +103,12 @@ def main():
         try:
             body["media"] = {"media_ids": [upload_card(auth, d)]}
         except Exception as err:
-            tell(f"Not posted: {err}", msg_id)
+            tell(f"Not posted: {err}", msg_id, retry=gid)
             sys.exit(str(err))
     r = requests.post("https://api.x.com/2/tweets", json=body, auth=auth, timeout=30)
     if r.status_code not in (200, 201):
         why = x_error(r)
-        tell(f"X refused the post for game {gid} ({r.status_code}): {why}", msg_id)
+        tell(f"X refused the post for game {gid} ({r.status_code}): {why}", msg_id, retry=gid)
         sys.exit(f"X API error {r.status_code}: {why}")
     post_id = r.json()["data"]["id"]
     posted[gid] = {"post_id": post_id, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}

@@ -1,6 +1,8 @@
 # The @truecfb X bot
 
-Live since 23 Nov 2026. After every FBS final, Dan gets a draft in Telegram: the result card plus a short post, with **Post to X** and **Skip** buttons. Nothing is posted without his tap. The site's numbers also update after every game.
+Live since 23 Nov 2026. After every FBS final, the result card and a short post go out on @truecfb on their own (since 28 Nov 2026, Dan's call; before that each needed his tap). Telegram shows each card as it posts, then the link under it; a failed post gets a **Try again** button. The weekly CFP card, and any result more than a day old (a backlog after an outage), still waits for **Post to X** or **Skip**. The site's numbers also update after every game.
+
+To go back to approving every result: set the GitHub repository variable `RESULTS_AUTO_POST` to `off`.
 
 **No AI in the loop.** The engine does the math, a fixed template writes the post, and the card is drawn from the same numbers. About $0.02 per post in X fees (post $0.015 + alt text $0.005).
 
@@ -20,13 +22,13 @@ No links (a link raises the X fee to $0.20) and no account mentions (X's automat
 1. **Cloudflare Worker** (`worker/index.js`, the same `truecfb` Worker that serves the site; `wrangler.jsonc`)
    - Cron every 5 minutes. Inside the game window (noon to 4am US Eastern) it checks the CollegeFootballData live scoreboard: every run on Saturdays, every third run on other days. About 2,600 calls a month, within the 5,000 on CFBD Tier 1.
    - New finals not in `site/live.json` start `game-final.yml` on GitHub.
-   - `POST /hooks/telegram` takes Dan's button taps: checks the secret header (first 40 hex of SHA-256 of the bot token) and Dan's chat id, removes the buttons, and starts `post-to-x.yml`. Skip just marks the draft.
+   - `POST /hooks/telegram` takes Dan's button taps (Post to X, Try again): checks the secret header (first 40 hex of SHA-256 of the bot token) and Dan's chat id, removes the buttons, and starts `post-to-x.yml`. Skip just marks the draft.
    - The Worker never holds the X keys and never computes a rating.
-2. **`.github/workflows/game-final.yml`**: downloads data, adds same-day finals from the CFBD API (`src/fill_live_finals.py`), re-runs every season (`run_all.py`), drafts posts for new finals (`src/bot_drafts.py` → `game_impact.py`, `card.py`), commits site numbers and `data/bot/drafts.json`, then sends the drafts to Telegram. Shares the `site-data` queue with the scheduled refresh.
+2. **`.github/workflows/game-final.yml`**: downloads data, adds same-day finals from the CFBD API (`src/fill_live_finals.py`), re-runs every season (`run_all.py`), drafts posts for new finals (`src/bot_drafts.py` → `game_impact.py`, `card.py`), commits site numbers and `data/bot/drafts.json`, sends each card to Telegram (no buttons, marked "posting to X"), then starts `post-to-x.yml` for each new result from today or yesterday (`bot_drafts.auto_ok`; ids in `data/bot/auto.txt`). Shares the `site-data` queue with the scheduled refresh.
 3. **`.github/workflows/post-to-x.yml`**: redraws the same card from the saved result, uploads it (X v2 media upload with OAuth 1.0a; falls back to v1.1), sets the alt text, posts, records it in `data/bot/posted.json`, and replies in Telegram with the link. A game is never posted twice.
 4. **`.github/workflows/telegram-setup.yml`**: one-time setup. Without a chat id it messages the chat id to whoever wrote to the bot (inside Telegram, not the public logs); with one, it registers the webhook.
 
-From final whistle to draft: about 5 to 10 minutes.
+From final whistle to post: about 5 to 10 minutes.
 
 5. **CFP ranking post** (`.github/workflows/refresh.yml`): after each refresh, `bot_drafts.py cfp` checks whether the site's current point carries a CFP ranking with no draft yet. If so it drafts "TrueCFB vs the CFP ranking" (`src/cfp_card.py`: a 2400 × 1350 slopegraph of the TrueCFB top 25 beside the committee's 25, and a fixed-template post with no link: the address is on the card), commits it with the new numbers, and sends it to Telegram. The draft id is season × 100 + the ranking's week (202613), never a game id, so the same buttons, Worker and `post-to-x.yml` post it. The Tuesday-night refresh picks up each ranking; selection day's final ranking comes in on the Sunday afternoon run.
 

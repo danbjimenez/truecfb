@@ -1,14 +1,18 @@
-"""TrueCFB X bot: draft a post for every new final and send the drafts to Telegram for approval.
+"""TrueCFB X bot: draft a post for every new final, send it to Telegram, and (game-final.yml) post it.
 
   draft:  bot_drafts.py draft <games.csv> <src_dir> <season> <bot_dir> <site_dir> [game ids, comma-separated]
           Finds finals not handled yet (the ids given, plus any of the season's games from the last two
           game days), runs game_impact for each, saves the drafts in <bot_dir>/drafts.json, and lists
           handled games in <site_dir>/live.json, which the Cloudflare Worker reads so it stops asking.
           Writes the ids of the new drafts to <bot_dir>/new.txt for the send step.
-  send:   TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... bot_drafts.py send <bot_dir>
+  send:   TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... bot_drafts.py send <bot_dir> [auto]
           Sends each new draft to Telegram as its result card (card.py) with the short post as the
           caption and Post and Skip buttons. Run it after the drafts are committed, because the post
-          step reads drafts.json from the repo.
+          step reads drafts.json from the repo. With "auto" (game-final.yml, since 28 Nov 2026), a game
+          result from today or yesterday (US Eastern) goes without buttons, marked "posting to X", and
+          its id and Telegram message id are written to <bot_dir>/auto.txt; the job then starts
+          post-to-x.yml for each, which replies under the card with the link. CFP drafts and older
+          results keep the buttons.
   cfp:    bot_drafts.py cfp <site_dir> <data_dir> <polls_dir> <bot_dir>
           When the current point on the site carries a CFP ranking that has no draft yet, drafts the
           "TrueCFB vs the CFP ranking" post (cfp_card.py) and writes its id to <bot_dir>/new.txt. The
@@ -21,7 +25,8 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -34,6 +39,7 @@ import cfp_card as CFP  # noqa: E402
 KEEP_DRAFTS = 400        # drafts kept in drafts.json (about five Saturdays)
 SEND_TRIES = 4           # tries per draft when Telegram is busy (waits as asked, up to a minute each)
 SEND_GAP = 1.1           # seconds between drafts
+AUTO_DAYS = 1            # results posted on their own: today's or yesterday's games (US Eastern)
 
 
 def load(path, default):
@@ -133,22 +139,33 @@ def draft_cfp(site_dir, data_dir, polls_dir, bot_dir):
     print(f"--- CFP draft {key} ({drafts[key]['length']} of {GI.MAX_POST})\n{text}\n")
 
 
-def send_card(gid, d):
-    """One draft to Telegram: the card as a photo, the short post as the caption, and the buttons."""
+def auto_ok(d, today=None):
+    """A game result recent enough to post without a tap. A backlog after an outage, or a CFP card, is not."""
+    if d.get("kind") == "cfp" or not d.get("impact") or not d.get("day"):
+        return False
+    today = today or datetime.now(ZoneInfo("America/New_York")).date()
+    return 0 <= (today - date.fromisoformat(d["day"])).days <= AUTO_DAYS
+
+
+def send_card(gid, d, auto=False):
+    """One draft to Telegram: the card as a photo, the short post as the caption, and the buttons (none when
+    it is posting on its own). Returns the Telegram message id."""
     import io
     import requests
     png = io.BytesIO()
     image(d).save(png, format="PNG", optimize=True)
-    caption = f"{d['post']}\n\n[{d['length']}/280 \u00b7 {d.get('label', f'game {gid}')}]"
-    buttons = {"inline_keyboard": [[{"text": "Post to X", "callback_data": f"post:{gid}"},
-                                    {"text": "Skip", "callback_data": f"skip:{gid}"}]]}
+    tag = d.get("label", f"game {gid}") + (" \u00b7 posting to X" if auto else "")
+    caption = f"{d['post']}\n\n[{d['length']}/280 \u00b7 {tag}]"
+    data = {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption}
+    if not auto:
+        data["reply_markup"] = json.dumps({"inline_keyboard": [[{"text": "Post to X", "callback_data": f"post:{gid}"},
+                                                                {"text": "Skip", "callback_data": f"skip:{gid}"}]]})
     # The game is already marked handled, so a draft that never arrives is lost: retry when Telegram
     # says to slow down (429, which a cluster of finals can trigger) or has a passing error (5xx).
     for attempt in range(SEND_TRIES):
         try:
             r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendPhoto",
-                              data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption,
-                                    "reply_markup": json.dumps(buttons)},
+                              data=data,
                               files={"photo": (f"{gid}.png", png.getvalue(), "image/png")}, timeout=60)
         except requests.ConnectionError:
             if attempt == SEND_TRIES - 1:
@@ -166,18 +183,28 @@ def send_card(gid, d):
             continue
         break
     r.raise_for_status()
+    return r.json().get("result", {}).get("message_id")
 
 
-def send(bot_dir):
+def send(bot_dir, auto=False):
     path = os.path.join(bot_dir, "new.txt")
     ids = [x for x in open(path).read().split() if x] if os.path.exists(path) else []
+    drafts = load(os.path.join(bot_dir, "drafts.json"), {})
+    auto_ids = [g for g in ids if auto and g in drafts and auto_ok(drafts[g])]
+    to_post = {}   # game id -> Telegram message id ("" when the card did not reach Telegram): auto.txt
+
+    def write_auto():
+        with open(os.path.join(bot_dir, "auto.txt"), "w") as f:
+            f.write("".join(f"{g} {to_post.get(g) or ''}\n" for g in auto_ids))
+
     if not ids:
+        write_auto()
         print("nothing to send")
         return
     if not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
+        write_auto()   # the posts still go out; Telegram only shows them
         print("::warning::TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set: drafts saved but not sent")
         return
-    drafts = load(os.path.join(bot_dir, "drafts.json"), {})
     failed = []
     for i, gid in enumerate(ids):
         d = drafts.get(gid)
@@ -186,13 +213,14 @@ def send(bot_dir):
         if i:
             time.sleep(SEND_GAP)  # Telegram asks bots for about one message a second per chat
         try:
-            send_card(gid, d)
+            to_post[gid] = send_card(gid, d, auto=gid in auto_ids)
         except Exception as err:  # keep going; one bad send should not block the rest
             failed.append(gid)
             # requests puts the URL, which holds the bot token, in its errors; never print it.
             why = str(err).replace(os.environ["TELEGRAM_BOT_TOKEN"], "<token>")
             print(f"::warning::could not send draft {gid} to Telegram: {why}")
-    print(f"sent {len(ids) - len(failed)} of {len(ids)} drafts to Telegram")
+    write_auto()
+    print(f"sent {len(ids) - len(failed)} of {len(ids)} drafts to Telegram; {len(auto_ids)} to post on their own")
     if failed:
         # A red run, so GitHub emails Dan: these drafts are saved in drafts.json but never reached him.
         sys.exit(f"drafts not delivered to Telegram: {','.join(failed)}")
@@ -207,7 +235,7 @@ def main():
     elif cmd == "cfp":
         draft_cfp(*sys.argv[2:6])
     elif cmd == "send":
-        send(sys.argv[2])
+        send(sys.argv[2], auto=len(sys.argv) > 3 and sys.argv[3] == "auto")
     else:
         sys.exit(__doc__)
 
