@@ -9048,5 +9048,487 @@
    }
   },
   "created": "2026-11-28T22:26:24Z"
+ },
+ "401856875": {
+  "post": "Colorado upsets #52-ranked UCF 47-28 and moves up to #70 in the TrueCFB ranking. Colorado's Team Rating rises 2.2 to 48.7. UCF falls to #64.\n#GoBuffs #ChargeOn",
+  "length": 159,
+  "alt": "FINAL: Colorado 47, UCF 28 · home win\nMatchup Rating 99\nColorado: Game Rating 71.8 · Team Rating 48.7 (+2.2) · #80 → #70\nUCF: Game Rating 26.9 · Team Rating 50.1 (-2.2) · #52 → #64\nRipple: Cincinnati +0.2 (beat Colorado) · BYU -0.2 (lost to UCF)",
+  "day": "2026-11-28",
+  "matchup_rating": 99,
+  "teams": [
+   "Colorado",
+   "UCF"
+  ],
+  "impact": {
+   "game_id": 401856875,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 99,
+   "matchup_pct": 53,
+   "winner": "Colorado",
+   "teams": [
+    {
+     "team": "Colorado",
+     "fbs": true,
+     "points": 47,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 0.1,
+      "margin": 4.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 83,
+     "game_rating": 71.8,
+     "rating_before": 46.5,
+     "rating_after": 48.7,
+     "change": 2.2,
+     "rank_before": 80,
+     "rank_after": 70,
+     "bonus": -1.3,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "UCF",
+     "fbs": true,
+     "points": 28,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -1.3,
+      "margin": -4.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 19,
+     "game_rating": 26.9,
+     "rating_before": 52.3,
+     "rating_after": 50.1,
+     "change": -2.2,
+     "rank_before": 52,
+     "rank_after": 64,
+     "bonus": 0.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Cincinnati",
+      "change": 0.25,
+      "rating_after": 53.2,
+      "rank_before": 48,
+      "rank_after": 47,
+      "link": [
+       {
+        "vs": "Colorado",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Northwestern",
+      "change": 0.21,
+      "rating_after": 55.4,
+      "rank_before": 38,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "Colorado",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas Tech",
+      "change": 0.2,
+      "rating_after": 68.4,
+      "rank_before": 10,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "Colorado",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "BYU",
+      "change": -0.25,
+      "rating_after": 66.9,
+      "rank_before": 11,
+      "rank_after": 11,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": -0.22,
+      "rating_after": 46.2,
+      "rank_before": 81,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": -0.21,
+      "rating_after": 37.2,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "BYU",
+      "change": -0.25,
+      "rating_after": 66.9,
+      "rank_before": 11,
+      "rank_after": 11,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Cincinnati",
+      "change": 0.25,
+      "rating_after": 53.2,
+      "rank_before": 48,
+      "rank_after": 47,
+      "link": [
+       {
+        "vs": "Colorado",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": -0.22,
+      "rating_after": 46.2,
+      "rank_before": 81,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Northwestern",
+      "change": 0.21,
+      "rating_after": 55.4,
+      "rank_before": 38,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "Colorado",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": -0.21,
+      "rating_after": 37.2,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 15
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:31:49Z"
+ },
+ "401871082": {
+  "post": "Florida International moves up to #112 in the TrueCFB ranking with a 28-16 win over #136-ranked Sam Houston. Florida International's Team Rating rises 0.5 to 36.0. Sam Houston falls to #137.\n#FIU #EatEmUpKats",
+  "length": 208,
+  "alt": "FINAL: Florida International 28, Sam Houston 16 · home win\nMatchup Rating 57\nFlorida International: Game Rating 41.4 · Team Rating 36.0 (+0.5)\nSam Houston: Game Rating 16.0 · Team Rating 21.4 (-0.5)\nRipple: South Florida +0.1 (beat Florida International)",
+  "day": "2026-11-28",
+  "matchup_rating": 57,
+  "teams": [
+   "Florida International",
+   "Sam Houston"
+  ],
+  "impact": {
+   "game_id": 401871082,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 57,
+   "matchup_pct": 2,
+   "winner": "Florida International",
+   "teams": [
+    {
+     "team": "Florida International",
+     "fbs": true,
+     "points": 28,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -28.6,
+      "margin": 3.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 38,
+     "game_rating": 41.4,
+     "rating_before": 35.5,
+     "rating_after": 36.0,
+     "change": 0.5,
+     "rank_before": 114,
+     "rank_after": 112,
+     "bonus": -14.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Sam Houston",
+     "fbs": true,
+     "points": 16,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -14.0,
+      "margin": -3.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      1,
+      11
+     ],
+     "game_rating_pct": 5,
+     "game_rating": 16.0,
+     "rating_before": 21.9,
+     "rating_after": 21.4,
+     "change": -0.5,
+     "rank_before": 136,
+     "rank_after": 137,
+     "bonus": -28.6,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "South Florida",
+      "change": 0.06,
+      "rating_after": 43.2,
+      "rank_before": 96,
+      "rank_after": 96,
+      "link": [
+       {
+        "vs": "Florida International",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Buffalo",
+      "change": 0.05,
+      "rating_after": 47.9,
+      "rank_before": 79,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Florida International",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Florida Atlantic",
+      "change": 0.05,
+      "rating_after": 51.7,
+      "rank_before": 55,
+      "rank_after": 55,
+      "link": [
+       {
+        "vs": "Florida International",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Troy",
+      "change": -0.05,
+      "rating_after": 34.5,
+      "rank_before": 116,
+      "rank_after": 116,
+      "link": [
+       {
+        "vs": "Sam Houston",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas Tech",
+      "change": -0.05,
+      "rating_after": 68.4,
+      "rank_before": 10,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "Sam Houston",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": -0.04,
+      "rating_after": 34.4,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Sam Houston",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "South Florida",
+      "change": 0.06,
+      "rating_after": 43.2,
+      "rank_before": 96,
+      "rank_after": 96,
+      "link": [
+       {
+        "vs": "Florida International",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": -0.05,
+      "rating_after": 34.5,
+      "rank_before": 116,
+      "rank_after": 116,
+      "link": [
+       {
+        "vs": "Sam Houston",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas Tech",
+      "change": -0.05,
+      "rating_after": 68.4,
+      "rank_before": 10,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "Sam Houston",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Buffalo",
+      "change": 0.05,
+      "rating_after": 47.9,
+      "rank_before": 79,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Florida International",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Florida Atlantic",
+      "change": 0.05,
+      "rating_after": 51.7,
+      "rank_before": 55,
+      "rank_after": 55,
+      "link": [
+       {
+        "vs": "Florida International",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 3
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:31:49Z"
  }
 }
