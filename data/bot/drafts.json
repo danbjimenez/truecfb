@@ -4469,5 +4469,246 @@
    }
   },
   "created": "2026-11-28T20:06:32Z"
+ },
+ "401866474": {
+  "post": "Central Michigan moves up to #103 in the TrueCFB ranking with a 17-10 road win over #127-ranked Ball State. Central Michigan's Team Rating rises 1.3 to 41.0. Ball State falls to #129.\n#FireUpChips #ChirpChirp",
+  "length": 208,
+  "alt": "FINAL: Central Michigan 17, Ball State 10 · road win\nMatchup Rating 70\nCentral Michigan: Game Rating 53.8 · Team Rating 41.0 (+1.2)\nBall State: Game Rating 16.2 · Team Rating 29.1 (-1.3)\nRipple: Wyoming +0.1 (lost to Central Michigan) · Ohio State -0.2 (beat Ball State)",
+  "day": "2026-11-28",
+  "matchup_rating": 70,
+  "teams": [
+   "Ball State",
+   "Central Michigan"
+  ],
+  "impact": {
+   "game_id": 401866474,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 70,
+   "matchup_pct": 8,
+   "winner": "Central Michigan",
+   "teams": [
+    {
+     "team": "Ball State",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -9.0,
+      "margin": -1.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 5,
+     "game_rating": 16.2,
+     "rating_before": 30.3,
+     "rating_after": 29.1,
+     "change": -1.3,
+     "rank_before": 127,
+     "rank_after": 129,
+     "bonus": -20.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Central Michigan",
+     "fbs": true,
+     "points": 17,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -20.9,
+      "margin": 1.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 60,
+     "game_rating": 53.8,
+     "rating_before": 39.7,
+     "rating_after": 41.0,
+     "change": 1.2,
+     "rank_before": 106,
+     "rank_after": 103,
+     "bonus": -9.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Wyoming",
+      "change": 0.15,
+      "rating_after": 42.6,
+      "rank_before": 98,
+      "rank_after": 98,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.15,
+      "rating_after": 58.0,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Miami",
+      "change": 0.14,
+      "rating_after": 73.2,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Ohio State",
+      "change": -0.16,
+      "rating_after": 62.6,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "Ball State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Northwestern",
+      "change": -0.15,
+      "rating_after": 53.4,
+      "rank_before": 45,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Ball State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Liberty",
+      "change": -0.13,
+      "rating_after": 55.9,
+      "rank_before": 35,
+      "rank_after": 35,
+      "link": [
+       {
+        "vs": "Ball State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Ohio State",
+      "change": -0.16,
+      "rating_after": 62.6,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "Ball State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Northwestern",
+      "change": -0.15,
+      "rating_after": 53.4,
+      "rank_before": 45,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Ball State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wyoming",
+      "change": 0.15,
+      "rating_after": 42.6,
+      "rank_before": 98,
+      "rank_after": 98,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.15,
+      "rating_after": 58.0,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Miami",
+      "change": 0.14,
+      "rating_after": 73.2,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 19
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T20:11:37Z"
  }
 }
