@@ -5915,5 +5915,487 @@
    }
   },
   "created": "2026-11-28T20:26:17Z"
+ },
+ "401858537": {
+  "post": "Northwestern moves up to #37 in the TrueCFB ranking with a 31-17 win over #41-ranked Illinois. Northwestern's Team Rating rises 1.7 to 55.2. Illinois falls to #50.\n#Northwestern #Illini",
+  "length": 185,
+  "alt": "FINAL: Northwestern 31, Illinois 17 · home win\nMatchup Rating 108\nNorthwestern: Game Rating 73.1 · Team Rating 55.2 (+1.7) · #44 → #37\nIllinois: Game Rating 34.7 · Team Rating 52.6 (-1.7) · #41 → #50\nRipple: Indiana +0.2 (beat Northwestern) · Maryland -0.2 (lost to Illinois)",
+  "day": "2026-11-28",
+  "matchup_rating": 108,
+  "teams": [
+   "Northwestern",
+   "Illinois"
+  ],
+  "impact": {
+   "game_id": 401858537,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 108,
+   "matchup_pct": 68,
+   "winner": "Northwestern",
+   "teams": [
+    {
+     "team": "Northwestern",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 2.6,
+      "margin": 3.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 85,
+     "game_rating": 73.1,
+     "rating_before": 53.5,
+     "rating_after": 55.2,
+     "change": 1.7,
+     "rank_before": 44,
+     "rank_after": 37,
+     "bonus": 5.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Illinois",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 5.2,
+      "margin": -3.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 30,
+     "game_rating": 34.7,
+     "rating_before": 54.3,
+     "rating_after": 52.6,
+     "change": -1.7,
+     "rank_before": 41,
+     "rank_after": 50,
+     "bonus": 2.6,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Indiana",
+      "change": 0.18,
+      "rating_after": 65.7,
+      "rank_before": 15,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": 0.18,
+      "rating_after": 52.2,
+      "rank_before": 53,
+      "rank_after": 52,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado",
+      "change": 0.18,
+      "rating_after": 46.6,
+      "rank_before": 82,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Maryland",
+      "change": -0.19,
+      "rating_after": 44.5,
+      "rank_before": 90,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Duke",
+      "change": -0.18,
+      "rating_after": 57.1,
+      "rank_before": 33,
+      "rank_after": 33,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UCLA",
+      "change": -0.18,
+      "rating_after": 69.1,
+      "rank_before": 8,
+      "rank_after": 8,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Maryland",
+      "change": -0.19,
+      "rating_after": 44.5,
+      "rank_before": 90,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Indiana",
+      "change": 0.18,
+      "rating_after": 65.7,
+      "rank_before": 15,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": 0.18,
+      "rating_after": 52.2,
+      "rank_before": 53,
+      "rank_after": 52,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Duke",
+      "change": -0.18,
+      "rating_after": 57.1,
+      "rank_before": 33,
+      "rank_after": 33,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UCLA",
+      "change": -0.18,
+      "rating_after": 69.1,
+      "rank_before": 8,
+      "rank_after": 8,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 12
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T20:36:08Z"
+ },
+ "401858540": {
+  "post": "Ohio State moves up to #18 in the TrueCFB ranking with a 45-0 win over #42-ranked Michigan. Ohio State's Team Rating rises 1.5 to 64.2. Michigan falls to #49.\n#GoBucks #GoBlue",
+  "length": 175,
+  "alt": "FINAL: Ohio State 45, Michigan 0 · home win\nMatchup Rating 117\nOhio State: Game Rating 79.9 · Team Rating 64.2 (+1.5) · #21 → #18\nMichigan: Game Rating 37.2 · Team Rating 52.9 (-1.5) · #42 → #49\nRipple: Ball State +0.2 (lost to Ohio State) · UTEP -0.2 (lost to Michigan)",
+  "day": "2026-11-28",
+  "matchup_rating": 117,
+  "teams": [
+   "Ohio State",
+   "Michigan"
+  ],
+  "impact": {
+   "game_id": 401858540,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 117,
+   "matchup_pct": 81,
+   "winner": "Ohio State",
+   "teams": [
+    {
+     "team": "Ohio State",
+     "fbs": true,
+     "points": 45,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 2.9,
+      "margin": 10.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 94,
+     "game_rating": 79.9,
+     "rating_before": 62.7,
+     "rating_after": 64.2,
+     "change": 1.5,
+     "rank_before": 21,
+     "rank_after": 18,
+     "bonus": 14.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Michigan",
+     "fbs": true,
+     "points": 0,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 14.2,
+      "margin": -10.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 33,
+     "game_rating": 37.2,
+     "rating_before": 54.4,
+     "rating_after": 52.9,
+     "change": -1.5,
+     "rank_before": 42,
+     "rank_after": 49,
+     "bonus": 2.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Ball State",
+      "change": 0.16,
+      "rating_after": 29.4,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "Ohio State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Maryland",
+      "change": 0.15,
+      "rating_after": 44.5,
+      "rank_before": 95,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Ohio State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": 0.14,
+      "rating_after": 52.6,
+      "rank_before": 50,
+      "rank_after": 50,
+      "link": [
+       {
+        "vs": "Ohio State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "UTEP",
+      "change": -0.18,
+      "rating_after": 24.4,
+      "rank_before": 134,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oklahoma",
+      "change": -0.16,
+      "rating_after": 64.4,
+      "rank_before": 17,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": -0.15,
+      "rating_after": 52.2,
+      "rank_before": 51,
+      "rank_after": 52,
+      "link": [
+       {
+        "vs": "Michigan",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "UTEP",
+      "change": -0.18,
+      "rating_after": 24.4,
+      "rank_before": 134,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ball State",
+      "change": 0.16,
+      "rating_after": 29.4,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "Ohio State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oklahoma",
+      "change": -0.16,
+      "rating_after": 64.4,
+      "rank_before": 17,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Maryland",
+      "change": 0.15,
+      "rating_after": 44.5,
+      "rank_before": 95,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Ohio State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": -0.15,
+      "rating_after": 52.2,
+      "rank_before": 51,
+      "rank_after": 52,
+      "link": [
+       {
+        "vs": "Michigan",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 16
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T20:36:08Z"
  }
 }
