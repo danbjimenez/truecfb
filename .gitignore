@@ -9,3 +9,4 @@ __pycache__/
 .wrangler/
 data/bot/new.txt
 .venv/
+data/bot/auto.txt

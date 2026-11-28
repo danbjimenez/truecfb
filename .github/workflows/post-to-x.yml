@@ -1,13 +1,14 @@
 name: Post to X
 
-# Started by the Cloudflare Worker when Dan taps "Post to X" on a draft in Telegram.
+# Started by game-final.yml for each new game result (posted on its own since 28 Nov 2026), and by the
+# Cloudflare Worker when Dan taps "Post to X" (CFP cards, older results) or "Try again" in Telegram.
 # Posts the saved draft for that game as @truecfb, exactly as the engine wrote it, and never posts
 # the same game twice.
 on:
   workflow_dispatch:
     inputs:
       game:
-        description: "Game id of the approved draft"
+        description: "Game id of the draft (or the CFP draft's id)"
         required: true
       message_id:
         description: "Telegram message to reply to (optional)"
@@ -17,7 +18,7 @@ on:
 permissions:
   contents: write
 
-# One post at a time, in the order Dan tapped. `queue: max` keeps every waiting run (up to 100);
+# One post at a time, in the order started. `queue: max` keeps every waiting run (up to 100);
 # the default keeps only one and cancels the rest, which left drafts stuck at "Posting...".
 concurrency:
   group: post-to-x
