@@ -9530,5 +9530,246 @@
    }
   },
   "created": "2026-11-28T22:31:49Z"
+ },
+ "401869939": {
+  "post": "Arkansas State moves up to #113 in the TrueCFB ranking with a 21-7 win over #116-ranked Troy. Arkansas State's Team Rating rises 1.6 to 35.8. Troy falls to #122.\n#AStateRedWolves #TroyTrojans",
+  "length": 191,
+  "alt": "FINAL: Arkansas State 21, Troy 7 · home win\nMatchup Rating 69\nArkansas State: Game Rating 53.4 · Team Rating 35.8 (+1.7) · #118 → #113\nTroy: Game Rating 15.3 · Team Rating 32.9 (-1.7) · #116 → #122\nRipple: TCU +0.2 (beat Arkansas State) · Utah State -0.2 (beat Troy)",
+  "day": "2026-11-28",
+  "matchup_rating": 69,
+  "teams": [
+   "Arkansas State",
+   "Troy"
+  ],
+  "impact": {
+   "game_id": 401869939,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 69,
+   "matchup_pct": 8,
+   "winner": "Arkansas State",
+   "teams": [
+    {
+     "team": "Arkansas State",
+     "fbs": true,
+     "points": 21,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -17.1,
+      "margin": 3.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 60,
+     "game_rating": 53.4,
+     "rating_before": 34.2,
+     "rating_after": 35.8,
+     "change": 1.7,
+     "rank_before": 118,
+     "rank_after": 113,
+     "bonus": -14.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Troy",
+     "fbs": true,
+     "points": 7,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -14.2,
+      "margin": -3.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 4,
+     "game_rating": 15.3,
+     "rating_before": 34.5,
+     "rating_after": 32.9,
+     "change": -1.7,
+     "rank_before": 116,
+     "rank_after": 122,
+     "bonus": -17.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "TCU",
+      "change": 0.16,
+      "rating_after": 48.6,
+      "rank_before": 72,
+      "rank_after": 72,
+      "link": [
+       {
+        "vs": "Arkansas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": 0.15,
+      "rating_after": 49.9,
+      "rank_before": 66,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "Arkansas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.15,
+      "rating_after": 37.4,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Arkansas State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Utah State",
+      "change": -0.17,
+      "rating_after": 40.4,
+      "rank_before": 106,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "Troy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": -0.17,
+      "rating_after": 61.9,
+      "rank_before": 23,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Troy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": -0.13,
+      "rating_after": 53.9,
+      "rank_before": 42,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Troy",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Utah State",
+      "change": -0.17,
+      "rating_after": 40.4,
+      "rank_before": 106,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "Troy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": -0.17,
+      "rating_after": 61.9,
+      "rank_before": 23,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Troy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "TCU",
+      "change": 0.16,
+      "rating_after": 48.6,
+      "rank_before": 72,
+      "rank_after": 72,
+      "link": [
+       {
+        "vs": "Arkansas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": 0.15,
+      "rating_after": 49.9,
+      "rank_before": 66,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "Arkansas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.15,
+      "rating_after": 37.4,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Arkansas State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 10
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:56:24Z"
  }
 }
