@@ -8084,5 +8084,246 @@
    }
   },
   "created": "2026-11-28T22:11:19Z"
+ },
+ "401869947": {
+  "post": "James Madison moves up to #42 in the TrueCFB ranking with a 66-10 win over #112-ranked Coastal Carolina. James Madison's Team Rating rises 0.7 to 54.1. Coastal Carolina falls to #115.\n#GoDukes #ChantsUp",
+  "length": 202,
+  "alt": "FINAL: James Madison 66, Coastal Carolina 10 · home win\nMatchup Rating 89\nJames Madison: Game Rating 62.1 · Team Rating 54.1 (+0.8)\nCoastal Carolina: Game Rating 27.1 · Team Rating 35.1 (-0.8)\nRipple: San Diego State +0.1 (lost to James Madison)",
+  "day": "2026-11-28",
+  "matchup_rating": 89,
+  "teams": [
+   "James Madison",
+   "Coastal Carolina"
+  ],
+  "impact": {
+   "game_id": 401869947,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 89,
+   "matchup_pct": 36,
+   "winner": "James Madison",
+   "teams": [
+    {
+     "team": "James Madison",
+     "fbs": true,
+     "points": 66,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -14.9,
+      "margin": 10.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      9,
+      3
+     ],
+     "game_rating_pct": 69,
+     "game_rating": 62.1,
+     "rating_before": 53.4,
+     "rating_after": 54.1,
+     "change": 0.8,
+     "rank_before": 45,
+     "rank_after": 42,
+     "bonus": 4.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Coastal Carolina",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 4.1,
+      "margin": -10.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 19,
+     "game_rating": 27.1,
+     "rating_before": 35.9,
+     "rating_after": 35.1,
+     "change": -0.8,
+     "rank_before": 112,
+     "rank_after": 115,
+     "bonus": -14.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "San Diego State",
+      "change": 0.08,
+      "rating_after": 47.9,
+      "rank_before": 77,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UConn",
+      "change": 0.08,
+      "rating_after": 45.7,
+      "rank_before": 85,
+      "rank_after": 85,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": 0.07,
+      "rating_after": 34.4,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Delaware",
+      "change": -0.08,
+      "rating_after": 41.5,
+      "rank_before": 100,
+      "rank_after": 100,
+      "link": [
+       {
+        "vs": "Coastal Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": -0.07,
+      "rating_after": 48.3,
+      "rank_before": 72,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Coastal Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas State",
+      "change": -0.07,
+      "rating_after": 34.2,
+      "rank_before": 118,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Coastal Carolina",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "San Diego State",
+      "change": 0.08,
+      "rating_after": 47.9,
+      "rank_before": 77,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Delaware",
+      "change": -0.08,
+      "rating_after": 41.5,
+      "rank_before": 100,
+      "rank_after": 100,
+      "link": [
+       {
+        "vs": "Coastal Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UConn",
+      "change": 0.08,
+      "rating_after": 45.7,
+      "rank_before": 85,
+      "rank_after": 85,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": -0.07,
+      "rating_after": 48.3,
+      "rank_before": 72,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Coastal Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas State",
+      "change": -0.07,
+      "rating_after": 34.2,
+      "rank_before": 118,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Coastal Carolina",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 8
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:16:21Z"
  }
 }
