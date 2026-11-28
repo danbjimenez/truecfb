@@ -3987,5 +3987,487 @@
    }
   },
   "created": "2026-11-28T05:46:28Z"
+ },
+ "401861969": {
+  "post": "UConn upsets #90-ranked Wyoming 17-10 on the road and moves up to #87 in the TrueCFB ranking. UConn's Team Rating rises 2.2 to 45.6. Wyoming falls to #98.\n#UConn #Wyoming",
+  "length": 170,
+  "alt": "FINAL: UConn 17, Wyoming 10 · road win\nMatchup Rating 88\nUConn: Game Rating 67.2 · Team Rating 45.6 (+2.1) · #96 → #87\nWyoming: Game Rating 20.8 · Team Rating 42.5 (-2.3) · #90 → #98\nRipple: James Madison +0.3 (lost to UConn) · Hawai'i -0.5 (lost to Wyoming)",
+  "day": "2026-11-28",
+  "matchup_rating": 88,
+  "teams": [
+   "Wyoming",
+   "UConn"
+  ],
+  "impact": {
+   "game_id": 401861969,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 88,
+   "matchup_pct": 33,
+   "winner": "UConn",
+   "teams": [
+    {
+     "team": "Wyoming",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -4.4,
+      "margin": -1.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 9,
+     "game_rating": 20.8,
+     "rating_before": 44.8,
+     "rating_after": 42.5,
+     "change": -2.3,
+     "rank_before": 90,
+     "rank_after": 98,
+     "bonus": -7.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "UConn",
+     "fbs": true,
+     "points": 17,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -7.5,
+      "margin": 1.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 76,
+     "game_rating": 67.2,
+     "rating_before": 43.4,
+     "rating_after": 45.6,
+     "change": 2.1,
+     "rank_before": 96,
+     "rank_after": 87,
+     "bonus": -4.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "James Madison",
+      "change": 0.28,
+      "rating_after": 53.0,
+      "rank_before": 48,
+      "rank_after": 47,
+      "link": [
+       {
+        "vs": "UConn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Old Dominion",
+      "change": 0.28,
+      "rating_after": 32.8,
+      "rank_before": 123,
+      "rank_after": 123,
+      "link": [
+       {
+        "vs": "UConn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": 0.27,
+      "rating_after": 46.6,
+      "rank_before": 84,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "UConn",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Hawai'i",
+      "change": -0.49,
+      "rating_after": 31.4,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "North Dakota State",
+      "change": -0.47,
+      "rating_after": 53.9,
+      "rank_before": 42,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": -0.47,
+      "rating_after": 57.9,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Hawai'i",
+      "change": -0.49,
+      "rating_after": 31.4,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "North Dakota State",
+      "change": -0.47,
+      "rating_after": 53.9,
+      "rank_before": 42,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": -0.47,
+      "rating_after": 57.9,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": -0.45,
+      "rating_after": 24.4,
+      "rank_before": 134,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UNLV",
+      "change": -0.44,
+      "rating_after": 48.0,
+      "rank_before": 73,
+      "rank_after": 75,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 51
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T20:06:32Z"
+ },
+ "401862842": {
+  "post": "Navy keeps its #95 spot in the TrueCFB ranking with a 28-26 road win over #134-ranked Charlotte. Navy's Team Rating rises 0.4 to 44.4.\n#GoNavy #Charlotte49ers",
+  "length": 158,
+  "alt": "FINAL: Navy 28, Charlotte 26 · road win\nMatchup Rating 69\nNavy: Game Rating 48.0 · Team Rating 44.4 (+0.4) · #95\nCharlotte: Game Rating 20.9 · Team Rating 24.5 (-0.3) · #134",
+  "day": "2026-11-28",
+  "matchup_rating": 69,
+  "teams": [
+   "Charlotte",
+   "Navy"
+  ],
+  "impact": {
+   "game_id": 401862842,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 69,
+   "matchup_pct": 8,
+   "winner": "Navy",
+   "teams": [
+    {
+     "team": "Charlotte",
+     "fbs": true,
+     "points": 26,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -5.6,
+      "margin": -0.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      1,
+      11
+     ],
+     "game_rating_pct": 9,
+     "game_rating": 20.9,
+     "rating_before": 24.9,
+     "rating_after": 24.5,
+     "change": -0.3,
+     "rank_before": 134,
+     "rank_after": 134,
+     "bonus": -25.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Navy",
+     "fbs": true,
+     "points": 28,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -25.5,
+      "margin": 0.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      6
+     ],
+     "game_rating_pct": 47,
+     "game_rating": 48.0,
+     "rating_before": 44.0,
+     "rating_after": 44.4,
+     "change": 0.4,
+     "rank_before": 95,
+     "rank_after": 95,
+     "bonus": -5.6,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Florida Atlantic",
+      "change": 0.04,
+      "rating_after": 49.7,
+      "rank_before": 66,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Notre Dame",
+      "change": 0.04,
+      "rating_after": 73.3,
+      "rank_before": 4,
+      "rank_after": 4,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Air Force",
+      "change": 0.04,
+      "rating_after": 51.8,
+      "rank_before": 53,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "App State",
+      "change": -0.04,
+      "rating_after": 42.0,
+      "rank_before": 99,
+      "rank_after": 99,
+      "link": [
+       {
+        "vs": "Charlotte",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisiana",
+      "change": -0.04,
+      "rating_after": 49.2,
+      "rank_before": 67,
+      "rank_after": 67,
+      "link": [
+       {
+        "vs": "Charlotte",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ole Miss",
+      "change": -0.03,
+      "rating_after": 65.3,
+      "rank_before": 16,
+      "rank_after": 16,
+      "link": [
+       {
+        "vs": "Charlotte",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Florida Atlantic",
+      "change": 0.04,
+      "rating_after": 49.7,
+      "rank_before": 66,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Notre Dame",
+      "change": 0.04,
+      "rating_after": 73.3,
+      "rank_before": 4,
+      "rank_after": 4,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Air Force",
+      "change": 0.04,
+      "rating_after": 51.8,
+      "rank_before": 53,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTSA",
+      "change": 0.04,
+      "rating_after": 60.4,
+      "rank_before": 27,
+      "rank_after": 27,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "App State",
+      "change": -0.04,
+      "rating_after": 42.0,
+      "rank_before": 99,
+      "rank_after": 99,
+      "link": [
+       {
+        "vs": "Charlotte",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 0
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T20:06:32Z"
  }
 }
