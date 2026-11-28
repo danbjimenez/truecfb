@@ -6879,5 +6879,246 @@
    }
   },
   "created": "2026-11-28T21:11:13Z"
+ },
+ "401871103": {
+  "post": "Southern Miss upsets #121-ranked Old Dominion 27-10 on the road and moves up to #121 in the TrueCFB ranking. Southern Miss's Team Rating rises 2.4 to 33.3. Old Dominion falls to #126.\n#SMTTT #ODU",
+  "length": 195,
+  "alt": "FINAL: Southern Miss 27, Old Dominion 10 · road win\nMatchup Rating 64\nSouthern Miss: Game Rating 57.9 · Team Rating 33.3 (+2.4)\nOld Dominion: Game Rating 6.0 · Team Rating 30.7 (-2.4)\nRipple: Louisiana +0.3 (lost to Southern Miss) · Georgia State -0.3 (beat Old Dominion)",
+  "day": "2026-11-28",
+  "matchup_rating": 64,
+  "teams": [
+   "Old Dominion",
+   "Southern Miss"
+  ],
+  "impact": {
+   "game_id": 401871103,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 64,
+   "matchup_pct": 5,
+   "winner": "Southern Miss",
+   "teams": [
+    {
+     "team": "Old Dominion",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -16.7,
+      "margin": -4.25,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 1,
+     "game_rating": 6.0,
+     "rating_before": 33.1,
+     "rating_after": 30.7,
+     "change": -2.4,
+     "rank_before": 121,
+     "rank_after": 126,
+     "bonus": -19.3,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Southern Miss",
+     "fbs": true,
+     "points": 27,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -19.3,
+      "margin": 4.25,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 65,
+     "game_rating": 57.9,
+     "rating_before": 30.9,
+     "rating_after": 33.3,
+     "change": 2.4,
+     "rank_before": 126,
+     "rank_after": 121,
+     "bonus": -16.7,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Louisiana",
+      "change": 0.31,
+      "rating_after": 49.1,
+      "rank_before": 68,
+      "rank_after": 67,
+      "link": [
+       {
+        "vs": "Southern Miss",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "South Alabama",
+      "change": 0.29,
+      "rating_after": 44.9,
+      "rank_before": 92,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Southern Miss",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": 0.29,
+      "rating_after": 34.3,
+      "rank_before": 118,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Southern Miss",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Georgia State",
+      "change": -0.31,
+      "rating_after": 38.3,
+      "rank_before": 109,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Old Dominion",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": -0.28,
+      "rating_after": 35.9,
+      "rank_before": 113,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Old Dominion",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia Southern",
+      "change": -0.28,
+      "rating_after": 53.3,
+      "rank_before": 43,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "Old Dominion",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Louisiana",
+      "change": 0.31,
+      "rating_after": 49.1,
+      "rank_before": 68,
+      "rank_after": 67,
+      "link": [
+       {
+        "vs": "Southern Miss",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": -0.31,
+      "rating_after": 38.3,
+      "rank_before": 109,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Old Dominion",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Alabama",
+      "change": 0.29,
+      "rating_after": 44.9,
+      "rank_before": 92,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Southern Miss",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": 0.29,
+      "rating_after": 34.3,
+      "rank_before": 118,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Southern Miss",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": -0.28,
+      "rating_after": 35.9,
+      "rank_before": 113,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Old Dominion",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 27
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T21:26:12Z"
  }
 }
