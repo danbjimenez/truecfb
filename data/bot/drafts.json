@@ -10012,5 +10012,487 @@
    }
   },
   "created": "2026-11-28T23:46:15Z"
+ },
+ "401856764": {
+  "post": "Clemson upsets #32-ranked South Carolina 21-17 and moves up to #33 in the TrueCFB ranking. Clemson's Team Rating rises 1.7 to 57.0. South Carolina falls to #35.\n#Clemson #SouthCarolina",
+  "length": 184,
+  "alt": "FINAL: Clemson 21, South Carolina 17 · home win\nMatchup Rating 113\nClemson: Game Rating 74.0 · Team Rating 57.0 (+1.8) · #37 → #33\nSouth Carolina: Game Rating 39.0 · Team Rating 56.0 (-1.8) · #32 → #35\nRipple: Miami +0.3 (beat Clemson) · Oklahoma -0.3 (lost to South Carolina)",
+  "day": "2026-11-28",
+  "matchup_rating": 113,
+  "teams": [
+   "Clemson",
+   "South Carolina"
+  ],
+  "impact": {
+   "game_id": 401856764,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 113,
+   "matchup_pct": 76,
+   "winner": "Clemson",
+   "teams": [
+    {
+     "team": "Clemson",
+     "fbs": true,
+     "points": 21,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 6.0,
+      "margin": 1.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 86,
+     "game_rating": 74.0,
+     "rating_before": 55.3,
+     "rating_after": 57.0,
+     "change": 1.8,
+     "rank_before": 37,
+     "rank_after": 33,
+     "bonus": 7.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "South Carolina",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 7.0,
+      "margin": -1.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 36,
+     "game_rating": 39.0,
+     "rating_before": 57.8,
+     "rating_after": 56.0,
+     "change": -1.8,
+     "rank_before": 32,
+     "rank_after": 35,
+     "bonus": 6.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Miami",
+      "change": 0.31,
+      "rating_after": 73.0,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Duke",
+      "change": 0.31,
+      "rating_after": 57.6,
+      "rank_before": 33,
+      "rank_after": 32,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Virginia Tech",
+      "change": 0.3,
+      "rating_after": 47.4,
+      "rank_before": 80,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Oklahoma",
+      "change": -0.35,
+      "rating_after": 64.0,
+      "rank_before": 17,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia",
+      "change": -0.34,
+      "rating_after": 76.8,
+      "rank_before": 1,
+      "rank_after": 1,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.32,
+      "rating_after": 50.1,
+      "rank_before": 63,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oklahoma",
+      "change": -0.35,
+      "rating_after": 64.0,
+      "rank_before": 17,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia",
+      "change": -0.34,
+      "rating_after": 76.8,
+      "rank_before": 1,
+      "rank_after": 1,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.32,
+      "rating_after": 50.1,
+      "rank_before": 63,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Miami",
+      "change": 0.31,
+      "rating_after": 73.0,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Duke",
+      "change": 0.31,
+      "rating_after": 57.6,
+      "rank_before": 33,
+      "rank_after": 32,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 35
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:51:23Z"
+ },
+ "401866475": {
+  "post": "Massachusetts moves up to #115 in the TrueCFB ranking with a 16-13 road win over #128-ranked Bowling Green. Massachusetts's Team Rating rises 1.5 to 35.6. Bowling Green falls to #129.\n#UMass #BGSU",
+  "length": 196,
+  "alt": "FINAL: Massachusetts 16, Bowling Green 13 · road win\nMatchup Rating 64\nMassachusetts: Game Rating 52.0 · Team Rating 35.6 (+1.5)\nBowling Green: Game Rating 11.9 · Team Rating 28.2 (-1.6)\nRipple: UConn +0.1 (beat Massachusetts) · South Florida -0.2 (beat Bowling Green)",
+  "day": "2026-11-28",
+  "matchup_rating": 64,
+  "teams": [
+   "Bowling Green",
+   "Massachusetts"
+  ],
+  "impact": {
+   "game_id": 401866475,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 64,
+   "matchup_pct": 5,
+   "winner": "Massachusetts",
+   "teams": [
+    {
+     "team": "Bowling Green",
+     "fbs": true,
+     "points": 13,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -14.4,
+      "margin": -0.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 3,
+     "game_rating": 11.9,
+     "rating_before": 29.8,
+     "rating_after": 28.2,
+     "change": -1.6,
+     "rank_before": 128,
+     "rank_after": 129,
+     "bonus": -21.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Massachusetts",
+     "fbs": true,
+     "points": 16,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -21.8,
+      "margin": 0.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 55,
+     "game_rating": 52.0,
+     "rating_before": 34.1,
+     "rating_after": 35.6,
+     "change": 1.5,
+     "rank_before": 118,
+     "rank_after": 115,
+     "bonus": -14.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "UConn",
+      "change": 0.13,
+      "rating_after": 45.8,
+      "rank_before": 85,
+      "rank_after": 85,
+      "link": [
+       {
+        "vs": "Massachusetts",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.13,
+      "rating_after": 38.7,
+      "rank_before": 110,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Massachusetts",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Akron",
+      "change": 0.11,
+      "rating_after": 26.7,
+      "rank_before": 132,
+      "rank_after": 132,
+      "link": [
+       {
+        "vs": "Massachusetts",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "South Florida",
+      "change": -0.18,
+      "rating_after": 43.0,
+      "rank_before": 96,
+      "rank_after": 96,
+      "link": [
+       {
+        "vs": "Bowling Green",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Iowa State",
+      "change": -0.16,
+      "rating_after": 52.1,
+      "rank_before": 53,
+      "rank_after": 54,
+      "link": [
+       {
+        "vs": "Bowling Green",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kent State",
+      "change": -0.14,
+      "rating_after": 26.7,
+      "rank_before": 131,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Bowling Green",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "South Florida",
+      "change": -0.18,
+      "rating_after": 43.0,
+      "rank_before": 96,
+      "rank_after": 96,
+      "link": [
+       {
+        "vs": "Bowling Green",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Iowa State",
+      "change": -0.16,
+      "rating_after": 52.1,
+      "rank_before": 53,
+      "rank_after": 54,
+      "link": [
+       {
+        "vs": "Bowling Green",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kent State",
+      "change": -0.14,
+      "rating_after": 26.7,
+      "rank_before": 131,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Bowling Green",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UConn",
+      "change": 0.13,
+      "rating_after": 45.8,
+      "rank_before": 85,
+      "rank_after": 85,
+      "link": [
+       {
+        "vs": "Massachusetts",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.13,
+      "rating_after": 38.7,
+      "rank_before": 110,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Massachusetts",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 9
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:51:23Z"
  }
 }
