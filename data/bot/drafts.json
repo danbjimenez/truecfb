@@ -5433,5 +5433,246 @@
    }
   },
   "created": "2026-11-28T20:16:26Z"
+ },
+ "401858311": {
+  "post": "Miami keeps its #5 spot in the TrueCFB ranking with a 45-11 win over #86-ranked Boston College. Miami's Team Rating falls 0.2 to 73.2. Boston College moves up to #85 despite the loss.\n#GoCanes #WeAreBC",
+  "length": 201,
+  "alt": "FINAL: Miami 45, Boston College 11 · home win\nMatchup Rating 119\nMiami: Game Rating 71.3 · Team Rating 73.2 (-0.2) · #5\nBoston College: Game Rating 47.7 · Team Rating 45.8 (+0.2) · #86 → #85",
+  "day": "2026-11-28",
+  "matchup_rating": 119,
+  "teams": [
+   "Miami",
+   "Boston College"
+  ],
+  "impact": {
+   "game_id": 401858311,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 119,
+   "matchup_pct": 83,
+   "winner": "Miami",
+   "teams": [
+    {
+     "team": "Miami",
+     "fbs": true,
+     "points": 45,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -4.2,
+      "margin": 8.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      11,
+      1
+     ],
+     "game_rating_pct": 83,
+     "game_rating": 71.3,
+     "rating_before": 73.4,
+     "rating_after": 73.2,
+     "change": -0.2,
+     "rank_before": 5,
+     "rank_after": 5,
+     "bonus": 23.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Boston College",
+     "fbs": true,
+     "points": 11,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 23.2,
+      "margin": -8.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 46,
+     "game_rating": 47.7,
+     "rating_before": 45.6,
+     "rating_after": 45.8,
+     "change": 0.2,
+     "rank_before": 86,
+     "rank_after": 85,
+     "bonus": -4.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Cincinnati",
+      "change": 0.02,
+      "rating_after": 53.0,
+      "rank_before": 50,
+      "rank_after": 50,
+      "link": [
+       {
+        "vs": "Boston College",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.02,
+      "rating_after": 38.5,
+      "rank_before": 110,
+      "rank_after": 110,
+      "link": [
+       {
+        "vs": "Boston College",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": 0.02,
+      "rating_after": 55.3,
+      "rank_before": 37,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "Boston College",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Stanford",
+      "change": -0.02,
+      "rating_after": 51.6,
+      "rank_before": 57,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wake Forest",
+      "change": -0.02,
+      "rating_after": 69.1,
+      "rank_before": 9,
+      "rank_after": 9,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Central Michigan",
+      "change": -0.02,
+      "rating_after": 41.0,
+      "rank_before": 103,
+      "rank_after": 103,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Cincinnati",
+      "change": 0.02,
+      "rating_after": 53.0,
+      "rank_before": 50,
+      "rank_after": 50,
+      "link": [
+       {
+        "vs": "Boston College",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Stanford",
+      "change": -0.02,
+      "rating_after": 51.6,
+      "rank_before": 57,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.02,
+      "rating_after": 38.5,
+      "rank_before": 110,
+      "rank_after": 110,
+      "link": [
+       {
+        "vs": "Boston College",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wake Forest",
+      "change": -0.02,
+      "rating_after": 69.1,
+      "rank_before": 9,
+      "rank_after": 9,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Central Michigan",
+      "change": -0.02,
+      "rating_after": 41.0,
+      "rank_before": 103,
+      "rank_after": 103,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 0
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T20:21:26Z"
  }
 }
