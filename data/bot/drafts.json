@@ -7120,5 +7120,246 @@
    }
   },
   "created": "2026-11-28T21:26:12Z"
+ },
+ "401862837": {
+  "post": "Florida Atlantic moves up to #55 in the TrueCFB ranking with a 42-16 road win over #85-ranked East Carolina. Florida Atlantic's Team Rating rises 2.0 to 51.6. East Carolina falls to #95.\n#FAU #ECU",
+  "length": 196,
+  "alt": "FINAL: Florida Atlantic 42, East Carolina 16 · road win\nMatchup Rating 95\nFlorida Atlantic: Game Rating 73.0 · Team Rating 51.6 (+2.1)\nEast Carolina: Game Rating 22.1 · Team Rating 43.5 (-2.1)\nRipple: North Texas +0.2 (beat Florida Atlantic)",
+  "day": "2026-11-28",
+  "matchup_rating": 95,
+  "teams": [
+   "East Carolina",
+   "Florida Atlantic"
+  ],
+  "impact": {
+   "game_id": 401862837,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 95,
+   "matchup_pct": 47,
+   "winner": "Florida Atlantic",
+   "teams": [
+    {
+     "team": "East Carolina",
+     "fbs": true,
+     "points": 16,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 1.6,
+      "margin": -6.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 10,
+     "game_rating": 22.1,
+     "rating_before": 45.6,
+     "rating_after": 43.5,
+     "change": -2.1,
+     "rank_before": 85,
+     "rank_after": 95,
+     "bonus": -6.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Florida Atlantic",
+     "fbs": true,
+     "points": 42,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -6.5,
+      "margin": 6.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 85,
+     "game_rating": 73.0,
+     "rating_before": 49.6,
+     "rating_after": 51.6,
+     "change": 2.1,
+     "rank_before": 65,
+     "rank_after": 55,
+     "bonus": 1.6,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Texas",
+      "change": 0.24,
+      "rating_after": 53.4,
+      "rank_before": 47,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTSA",
+      "change": 0.23,
+      "rating_after": 60.6,
+      "rank_before": 27,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": 0.22,
+      "rating_after": 48.7,
+      "rank_before": 71,
+      "rank_after": 70,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Old Dominion",
+      "change": -0.22,
+      "rating_after": 30.4,
+      "rank_before": 126,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "App State",
+      "change": -0.22,
+      "rating_after": 41.7,
+      "rank_before": 99,
+      "rank_after": 100,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": -0.21,
+      "rating_after": 49.5,
+      "rank_before": 64,
+      "rank_after": 65,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "North Texas",
+      "change": 0.24,
+      "rating_after": 53.4,
+      "rank_before": 47,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTSA",
+      "change": 0.23,
+      "rating_after": 60.6,
+      "rank_before": 27,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": 0.22,
+      "rating_after": 48.7,
+      "rank_before": 71,
+      "rank_after": 70,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Old Dominion",
+      "change": -0.22,
+      "rating_after": 30.4,
+      "rank_before": 126,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "App State",
+      "change": -0.22,
+      "rating_after": 41.7,
+      "rank_before": 99,
+      "rank_after": 100,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 20
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T21:41:29Z"
  }
 }
