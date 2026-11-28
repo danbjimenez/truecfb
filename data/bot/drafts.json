@@ -8566,5 +8566,487 @@
    }
   },
   "created": "2026-11-28T22:21:43Z"
+ },
+ "401871063": {
+  "post": "Liberty keeps its #34 spot in the TrueCFB ranking with a 52-29 road win over #123-ranked Missouri State. Liberty's Team Rating rises 0.4 to 56.4. Missouri State falls to #124.\n#LibertyFlames #MissouriState",
+  "length": 205,
+  "alt": "FINAL: Liberty 52, Missouri State 29 · road win\nMatchup Rating 88\nLiberty: Game Rating 60.4 · Team Rating 56.4 (+0.4) · #34\nMissouri State: Game Rating 27.7 · Team Rating 31.7 (-0.4) · #123 → #124",
+  "day": "2026-11-28",
+  "matchup_rating": 88,
+  "teams": [
+   "Missouri State",
+   "Liberty"
+  ],
+  "impact": {
+   "game_id": 401871063,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 88,
+   "matchup_pct": 34,
+   "winner": "Liberty",
+   "teams": [
+    {
+     "team": "Missouri State",
+     "fbs": true,
+     "points": 29,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 6.4,
+      "margin": -5.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 20,
+     "game_rating": 27.7,
+     "rating_before": 32.1,
+     "rating_after": 31.7,
+     "change": -0.4,
+     "rank_before": 123,
+     "rank_after": 124,
+     "bonus": -18.3,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Liberty",
+     "fbs": true,
+     "points": 52,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -18.3,
+      "margin": 5.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      11,
+      1
+     ],
+     "game_rating_pct": 68,
+     "game_rating": 60.4,
+     "rating_before": 56.0,
+     "rating_after": 56.4,
+     "change": 0.4,
+     "rank_before": 34,
+     "rank_after": 34,
+     "bonus": 6.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Coastal Carolina",
+      "change": 0.04,
+      "rating_after": 35.1,
+      "rank_before": 115,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": 0.04,
+      "rating_after": 54.0,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ball State",
+      "change": 0.04,
+      "rating_after": 29.5,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "SMU",
+      "change": -0.04,
+      "rating_after": 54.9,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "Missouri State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.04,
+      "rating_after": 50.5,
+      "rank_before": 63,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "Missouri State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Jacksonville State",
+      "change": -0.03,
+      "rating_after": 48.0,
+      "rank_before": 75,
+      "rank_after": 75,
+      "link": [
+       {
+        "vs": "Missouri State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "SMU",
+      "change": -0.04,
+      "rating_after": 54.9,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "Missouri State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.04,
+      "rating_after": 50.5,
+      "rank_before": 63,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "Missouri State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": 0.04,
+      "rating_after": 35.1,
+      "rank_before": 115,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": 0.04,
+      "rating_after": 54.0,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ball State",
+      "change": 0.04,
+      "rating_after": 29.5,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 0
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:26:24Z"
+ },
+ "401871083": {
+  "post": "Middle Tennessee moves up to #101 in the TrueCFB ranking with a 49-35 win over #130-ranked New Mexico State. Middle Tennessee's Team Rating rises 0.7 to 41.2.\n#BlueRaiders #NMSU",
+  "length": 177,
+  "alt": "FINAL: Middle Tennessee 49, New Mexico State 35 · home win\nMatchup Rating 69\nMiddle Tennessee: Game Rating 48.3 · Team Rating 41.2 (+0.7)\nNew Mexico State: Game Rating 20.7 · Team Rating 27.8 (-0.7)\nRipple: Kansas +0.1 (beat Middle Tennessee)",
+  "day": "2026-11-28",
+  "matchup_rating": 69,
+  "teams": [
+   "Middle Tennessee",
+   "New Mexico State"
+  ],
+  "impact": {
+   "game_id": 401871083,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 69,
+   "matchup_pct": 8,
+   "winner": "Middle Tennessee",
+   "teams": [
+    {
+     "team": "Middle Tennessee",
+     "fbs": true,
+     "points": 49,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -22.2,
+      "margin": 3.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 48,
+     "game_rating": 48.3,
+     "rating_before": 40.5,
+     "rating_after": 41.2,
+     "change": 0.7,
+     "rank_before": 106,
+     "rank_after": 101,
+     "bonus": -8.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "New Mexico State",
+     "fbs": true,
+     "points": 35,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -8.8,
+      "margin": -3.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 9,
+     "game_rating": 20.7,
+     "rating_before": 28.4,
+     "rating_after": 27.8,
+     "change": -0.7,
+     "rank_before": 130,
+     "rank_after": 130,
+     "bonus": -22.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Kansas",
+      "change": 0.07,
+      "rating_after": 46.4,
+      "rank_before": 81,
+      "rank_after": 81,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Marshall",
+      "change": 0.06,
+      "rating_after": 41.2,
+      "rank_before": 102,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kennesaw State",
+      "change": 0.06,
+      "rating_after": 40.0,
+      "rank_before": 107,
+      "rank_after": 107,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Hawai'i",
+      "change": -0.07,
+      "rating_after": 31.2,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "New Mexico State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": -0.07,
+      "rating_after": 57.9,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "New Mexico State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Florida State",
+      "change": -0.06,
+      "rating_after": 48.2,
+      "rank_before": 73,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "New Mexico State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Hawai'i",
+      "change": -0.07,
+      "rating_after": 31.2,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "New Mexico State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.07,
+      "rating_after": 46.4,
+      "rank_before": 81,
+      "rank_after": 81,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": -0.07,
+      "rating_after": 57.9,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "New Mexico State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Florida State",
+      "change": -0.06,
+      "rating_after": 48.2,
+      "rank_before": 73,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "New Mexico State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Marshall",
+      "change": 0.06,
+      "rating_after": 41.2,
+      "rank_before": 102,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 6
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:26:24Z"
  }
 }
