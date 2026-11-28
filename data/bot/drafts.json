@@ -8325,5 +8325,246 @@
    }
   },
   "created": "2026-11-28T22:16:21Z"
+ },
+ "401869959": {
+  "post": "Louisiana moves up to #64 in the TrueCFB ranking with a 40-38 road win over #111-ranked Georgia State. Louisiana's Team Rating rises 1.1 to 50.1.\n#GeauxCajuns #GeorgiaState",
+  "length": 172,
+  "alt": "FINAL: Louisiana 40, Georgia State 38 · road win\nMatchup Rating 88\nLouisiana: Game Rating 60.9 · Team Rating 50.1 (+1.1) · #67 → #64\nGeorgia State: Game Rating 26.6 · Team Rating 37.4 (-1.1) · #111\nRipple: UAB +0.1 (lost to Louisiana) · Georgia Southern -0.1 (beat Georgia State)",
+  "day": "2026-11-28",
+  "matchup_rating": 88,
+  "teams": [
+   "Georgia State",
+   "Louisiana"
+  ],
+  "impact": {
+   "game_id": 401869959,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 88,
+   "matchup_pct": 33,
+   "winner": "Louisiana",
+   "teams": [
+    {
+     "team": "Georgia State",
+     "fbs": true,
+     "points": 38,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 0.1,
+      "margin": -0.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 17,
+     "game_rating": 26.6,
+     "rating_before": 38.5,
+     "rating_after": 37.4,
+     "change": -1.1,
+     "rank_before": 111,
+     "rank_after": 111,
+     "bonus": -12.6,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Louisiana",
+     "fbs": true,
+     "points": 40,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -12.6,
+      "margin": 0.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      9,
+      3
+     ],
+     "game_rating_pct": 69,
+     "game_rating": 60.9,
+     "rating_before": 49.0,
+     "rating_after": 50.1,
+     "change": 1.1,
+     "rank_before": 67,
+     "rank_after": 64,
+     "bonus": 0.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "UAB",
+      "change": 0.14,
+      "rating_after": 42.5,
+      "rank_before": 98,
+      "rank_after": 98,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UL Monroe",
+      "change": 0.13,
+      "rating_after": 25.5,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": 0.12,
+      "rating_after": 34.6,
+      "rank_before": 117,
+      "rank_after": 116,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Georgia Southern",
+      "change": -0.12,
+      "rating_after": 53.2,
+      "rank_before": 46,
+      "rank_after": 47,
+      "link": [
+       {
+        "vs": "Georgia State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Marshall",
+      "change": -0.11,
+      "rating_after": 41.1,
+      "rank_before": 101,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "Georgia State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": -0.11,
+      "rating_after": 54.0,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Georgia State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "UAB",
+      "change": 0.14,
+      "rating_after": 42.5,
+      "rank_before": 98,
+      "rank_after": 98,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UL Monroe",
+      "change": 0.13,
+      "rating_after": 25.5,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": 0.12,
+      "rating_after": 34.6,
+      "rank_before": 117,
+      "rank_after": 116,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "South Alabama",
+      "change": 0.12,
+      "rating_after": 45.1,
+      "rank_before": 89,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Southern Miss",
+      "change": 0.12,
+      "rating_after": 33.5,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 17
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T22:21:43Z"
  }
 }
