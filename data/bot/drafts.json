@@ -10494,5 +10494,1210 @@
    }
   },
   "created": "2026-11-28T23:51:23Z"
+ },
+ "401856760": {
+  "post": "Georgia slips to #2 in the TrueCFB ranking despite a 63-0 win over #100-ranked Georgia Tech. Georgia's Team Rating falls 0.8 to 76.0. Georgia Tech moves up to #99 despite the loss.\n#GoDawgs #TogetherWeSwarm",
+  "length": 206,
+  "alt": "FINAL: Georgia 63, Georgia Tech 0 · home win\nMatchup Rating 118\nGeorgia: Game Rating 69.0 · Team Rating 76.0 (-0.7) · #1 → #2\nGeorgia Tech: Game Rating 49.0 · Team Rating 42.0 (+0.7) · #100 → #99\nRipple: Stanford +0.1 (beat Georgia Tech) · Florida -0.1 (lost to Georgia)",
+  "day": "2026-11-28",
+  "matchup_rating": 118,
+  "teams": [
+   "Georgia",
+   "Georgia Tech"
+  ],
+  "impact": {
+   "game_id": 401856760,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 118,
+   "matchup_pct": 82,
+   "winner": "Georgia",
+   "teams": [
+    {
+     "team": "Georgia",
+     "fbs": true,
+     "points": 63,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -8.0,
+      "margin": 10.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      11,
+      1
+     ],
+     "game_rating_pct": 79,
+     "game_rating": 69.0,
+     "rating_before": 76.8,
+     "rating_after": 76.0,
+     "change": -0.7,
+     "rank_before": 1,
+     "rank_after": 2,
+     "bonus": 26.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Georgia Tech",
+     "fbs": true,
+     "points": 0,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 26.0,
+      "margin": -10.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 49,
+     "game_rating": 49.0,
+     "rating_before": 41.2,
+     "rating_after": 42.0,
+     "change": 0.7,
+     "rank_before": 100,
+     "rank_after": 99,
+     "bonus": -8.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Stanford",
+      "change": 0.14,
+      "rating_after": 51.2,
+      "rank_before": 57,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "Georgia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Virginia Tech",
+      "change": 0.13,
+      "rating_after": 47.4,
+      "rank_before": 79,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Georgia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Pittsburgh",
+      "change": 0.13,
+      "rating_after": 51.2,
+      "rank_before": 58,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Georgia Tech",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Florida",
+      "change": -0.13,
+      "rating_after": 65.7,
+      "rank_before": 14,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Georgia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oklahoma",
+      "change": -0.13,
+      "rating_after": 63.8,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "Georgia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": -0.13,
+      "rating_after": 61.6,
+      "rank_before": 23,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Georgia",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Stanford",
+      "change": 0.14,
+      "rating_after": 51.2,
+      "rank_before": 57,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "Georgia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Virginia Tech",
+      "change": 0.13,
+      "rating_after": 47.4,
+      "rank_before": 79,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Georgia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Pittsburgh",
+      "change": 0.13,
+      "rating_after": 51.2,
+      "rank_before": 58,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Georgia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Florida",
+      "change": -0.13,
+      "rating_after": 65.7,
+      "rank_before": 14,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "Georgia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oklahoma",
+      "change": -0.13,
+      "rating_after": 63.8,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "Georgia",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 31
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:56:29Z"
+ },
+ "401856876": {
+  "post": "BYU keeps its #10 spot in the TrueCFB ranking with a 42-10 win over #48-ranked Cincinnati. BYU's Team Rating rises 0.9 to 67.8. Cincinnati falls to #50.\n#GoCougs #Bearcats",
+  "length": 171,
+  "alt": "FINAL: BYU 42, Cincinnati 10 · home win\nMatchup Rating 120\nBYU: Game Rating 77.3 · Team Rating 67.8 (+0.9) · #10\nCincinnati: Game Rating 42.8 · Team Rating 52.3 (-0.9) · #48 → #50\nRipple: Baylor +0.1 (lost to BYU) · Houston -0.1 (beat Cincinnati)",
+  "day": "2026-11-28",
+  "matchup_rating": 120,
+  "teams": [
+   "BYU",
+   "Cincinnati"
+  ],
+  "impact": {
+   "game_id": 401856876,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 120,
+   "matchup_pct": 85,
+   "winner": "BYU",
+   "teams": [
+    {
+     "team": "BYU",
+     "fbs": true,
+     "points": 42,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 2.3,
+      "margin": 8.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      10,
+      2
+     ],
+     "game_rating_pct": 91,
+     "game_rating": 77.3,
+     "rating_before": 66.9,
+     "rating_after": 67.8,
+     "change": 0.9,
+     "rank_before": 10,
+     "rank_after": 10,
+     "bonus": 17.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Cincinnati",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 17.8,
+      "margin": -8.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 40,
+     "game_rating": 42.8,
+     "rating_before": 53.2,
+     "rating_after": 52.3,
+     "change": -0.9,
+     "rank_before": 48,
+     "rank_after": 50,
+     "bonus": 2.3,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Baylor",
+      "change": 0.11,
+      "rating_after": 55.7,
+      "rank_before": 36,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.1,
+      "rating_after": 46.3,
+      "rank_before": 83,
+      "rank_after": 83,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": 0.09,
+      "rating_after": 35.7,
+      "rank_before": 116,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Houston",
+      "change": -0.11,
+      "rating_after": 63.2,
+      "rank_before": 22,
+      "rank_after": 22,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Miami (OH)",
+      "change": -0.09,
+      "rating_after": 47.3,
+      "rank_before": 80,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": -0.08,
+      "rating_after": 48.4,
+      "rank_before": 73,
+      "rank_after": 73,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Houston",
+      "change": -0.11,
+      "rating_after": 63.2,
+      "rank_before": 22,
+      "rank_after": 22,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Baylor",
+      "change": 0.11,
+      "rating_after": 55.7,
+      "rank_before": 36,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.1,
+      "rating_after": 46.3,
+      "rank_before": 83,
+      "rank_after": 83,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": 0.09,
+      "rating_after": 35.7,
+      "rank_before": 116,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UCF",
+      "change": 0.09,
+      "rating_after": 50.2,
+      "rank_before": 64,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 14
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:56:29Z"
+ },
+ "401858312": {
+  "post": "Wake Forest keeps its #8 spot in the TrueCFB ranking with a 31-7 win over #32-ranked Duke. Wake Forest's Team Rating rises 0.9 to 70.0. Duke falls to #33.\n#GoDeacs #GoDuke",
+  "length": 171,
+  "alt": "FINAL: Wake Forest 31, Duke 7 · home win\nMatchup Rating 127\nWake Forest: Game Rating 79.7 · Team Rating 70.0 (+0.9) · #8\nDuke: Game Rating 47.0 · Team Rating 56.7 (-0.9) · #32 → #33\nRipple: SMU +0.1 (lost to Wake Forest) · Tulane -0.1 (lost to Duke)",
+  "day": "2026-11-28",
+  "matchup_rating": 127,
+  "teams": [
+   "Wake Forest",
+   "Duke"
+  ],
+  "impact": {
+   "game_id": 401858312,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 127,
+   "matchup_pct": 92,
+   "winner": "Wake Forest",
+   "teams": [
+    {
+     "team": "Wake Forest",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 6.7,
+      "margin": 6.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      11,
+      1
+     ],
+     "game_rating_pct": 94,
+     "game_rating": 79.7,
+     "rating_before": 69.1,
+     "rating_after": 70.0,
+     "change": 0.9,
+     "rank_before": 8,
+     "rank_after": 8,
+     "bonus": 20.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Duke",
+     "fbs": true,
+     "points": 7,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 20.0,
+      "margin": -6.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 46,
+     "game_rating": 47.0,
+     "rating_before": 57.6,
+     "rating_after": 56.7,
+     "change": -0.9,
+     "rank_before": 32,
+     "rank_after": 33,
+     "bonus": 6.7,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "SMU",
+      "change": 0.1,
+      "rating_after": 55.1,
+      "rank_before": 40,
+      "rank_after": 39,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "California",
+      "change": 0.09,
+      "rating_after": 38.8,
+      "rank_before": 109,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Akron",
+      "change": 0.09,
+      "rating_after": 26.8,
+      "rank_before": 132,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Tulane",
+      "change": -0.1,
+      "rating_after": 44.9,
+      "rank_before": 89,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Clemson",
+      "change": -0.08,
+      "rating_after": 57.0,
+      "rank_before": 33,
+      "rank_after": 32,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Carolina",
+      "change": -0.08,
+      "rating_after": 53.7,
+      "rank_before": 45,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Tulane",
+      "change": -0.1,
+      "rating_after": 44.9,
+      "rank_before": 89,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": 0.1,
+      "rating_after": 55.1,
+      "rank_before": 40,
+      "rank_after": 39,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "California",
+      "change": 0.09,
+      "rating_after": 38.8,
+      "rank_before": 109,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Akron",
+      "change": 0.09,
+      "rating_after": 26.8,
+      "rank_before": 132,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": 0.08,
+      "rating_after": 44.1,
+      "rank_before": 94,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 10
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:56:29Z"
+ },
+ "401858543": {
+  "post": "USC upsets #9-ranked UCLA 45-10 on the road and moves up to #16 in the TrueCFB ranking. USC's Team Rating rises 3.1 to 65.6. UCLA falls to #12.\n#FightOn #GoBruins",
+  "length": 162,
+  "alt": "FINAL: USC 45, UCLA 10 · road win\nMatchup Rating 132\nUSC: Game Rating 97.8 · Team Rating 65.6 (+3.1) · #22 → #16\nUCLA: Game Rating 33.8 · Team Rating 66.0 (-3.1) · #9 → #12\nRipple: Indiana +0.3 (beat USC) · California -0.3 (lost to UCLA)",
+  "day": "2026-11-28",
+  "matchup_rating": 132,
+  "teams": [
+   "UCLA",
+   "USC"
+  ],
+  "impact": {
+   "game_id": 401858543,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 132,
+   "matchup_pct": 96,
+   "winner": "USC",
+   "teams": [
+    {
+     "team": "UCLA",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 15.6,
+      "margin": -8.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      10,
+      2
+     ],
+     "game_rating_pct": 30,
+     "game_rating": 33.8,
+     "rating_before": 69.2,
+     "rating_after": 66.0,
+     "change": -3.1,
+     "rank_before": 9,
+     "rank_after": 12,
+     "bonus": 16.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "USC",
+     "fbs": true,
+     "points": 45,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": 16.0,
+      "margin": 8.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      9,
+      3
+     ],
+     "game_rating_pct": 100,
+     "game_rating": 97.8,
+     "rating_before": 62.5,
+     "rating_after": 65.6,
+     "change": 3.1,
+     "rank_before": 22,
+     "rank_after": 16,
+     "bonus": 15.6,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Indiana",
+      "change": 0.33,
+      "rating_after": 65.9,
+      "rank_before": 15,
+      "rank_after": 13,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.32,
+      "rating_after": 39.0,
+      "rank_before": 109,
+      "rank_after": 108,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Fresno State",
+      "change": 0.31,
+      "rating_after": 46.6,
+      "rank_before": 82,
+      "rank_after": 81,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "California",
+      "change": -0.34,
+      "rating_after": 38.8,
+      "rank_before": 108,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Michigan State",
+      "change": -0.32,
+      "rating_after": 44.8,
+      "rank_before": 88,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": -0.31,
+      "rating_after": 44.1,
+      "rank_before": 93,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "California",
+      "change": -0.34,
+      "rating_after": 38.8,
+      "rank_before": 108,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Indiana",
+      "change": 0.33,
+      "rating_after": 65.9,
+      "rank_before": 15,
+      "rank_after": 13,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Michigan State",
+      "change": -0.32,
+      "rating_after": 44.8,
+      "rank_before": 88,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.32,
+      "rating_after": 39.0,
+      "rank_before": 109,
+      "rank_after": 108,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": -0.31,
+      "rating_after": 44.1,
+      "rank_before": 93,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 32
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:56:29Z"
+ },
+ "401871062": {
+  "post": "Jacksonville State moves up to #67 in the TrueCFB ranking with a 28-14 road win over #100-ranked Delaware. Jacksonville State's Team Rating rises 1.6 to 49.6. Delaware falls to #106.\n#JaxState #BlueHens",
+  "length": 202,
+  "alt": "FINAL: Jacksonville State 28, Delaware 14 · road win\nMatchup Rating 90\nJacksonville State: Game Rating 66.7 · Team Rating 49.6 (+1.6)\nDelaware: Game Rating 23.1 · Team Rating 40.2 (-1.6)\nRipple: North Dakota State +0.2 (beat Jacksonville State) · Vanderbilt -0.2 (beat Delaware)",
+  "day": "2026-11-28",
+  "matchup_rating": 90,
+  "teams": [
+   "Delaware",
+   "Jacksonville State"
+  ],
+  "impact": {
+   "game_id": 401871062,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 90,
+   "matchup_pct": 36,
+   "winner": "Jacksonville State",
+   "teams": [
+    {
+     "team": "Delaware",
+     "fbs": true,
+     "points": 14,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -0.4,
+      "margin": -3.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 12,
+     "game_rating": 23.1,
+     "rating_before": 41.8,
+     "rating_after": 40.2,
+     "change": -1.6,
+     "rank_before": 100,
+     "rank_after": 106,
+     "bonus": -9.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Jacksonville State",
+     "fbs": true,
+     "points": 28,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -9.8,
+      "margin": 3.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      9,
+      3
+     ],
+     "game_rating_pct": 75,
+     "game_rating": 66.7,
+     "rating_before": 48.0,
+     "rating_after": 49.6,
+     "change": 1.6,
+     "rank_before": 76,
+     "rank_after": 67,
+     "bonus": -0.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Dakota State",
+      "change": 0.16,
+      "rating_after": 54.1,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ohio",
+      "change": 0.16,
+      "rating_after": 45.7,
+      "rank_before": 86,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Sam Houston",
+      "change": 0.12,
+      "rating_after": 21.4,
+      "rank_before": 137,
+      "rank_after": 137,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Vanderbilt",
+      "change": -0.17,
+      "rating_after": 48.2,
+      "rank_before": 73,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Virginia",
+      "change": -0.16,
+      "rating_after": 52.2,
+      "rank_before": 50,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": -0.14,
+      "rating_after": 35.2,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Vanderbilt",
+      "change": -0.17,
+      "rating_after": 48.2,
+      "rank_before": 73,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Dakota State",
+      "change": 0.16,
+      "rating_after": 54.1,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Virginia",
+      "change": -0.16,
+      "rating_after": 52.2,
+      "rank_before": 50,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ohio",
+      "change": 0.16,
+      "rating_after": 45.7,
+      "rank_before": 86,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": -0.14,
+      "rating_after": 35.2,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 8
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-28T23:56:29Z"
  }
 }
