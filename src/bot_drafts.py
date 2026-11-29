@@ -18,10 +18,10 @@
           "TrueCFB vs the CFP ranking" post (cfp_card.py) and writes its id to <bot_dir>/new.txt. The
           id is season * 100 + the ranking's week (202613), which can never be a game id, so the same
           Telegram buttons and post-to-x.yml handle it.
-  bracket: bot_drafts.py bracket <site_dir> <espn_schedule.parquet> <games.csv> <bot_dir>
+  bracket: bot_drafts.py bracket <site_dir> <espn_schedule.parquet> <games.csv> <lines.json> <bot_dir>
           When the site's current point is a finished week and conference title games are on the schedule,
           drafts "The TrueCFB bracket" (bracket_card.py: the CFP's selection rules on the TrueCFB ranking,
-          with unplayed title games given to the higher-ranked team and no rating changed) and adds its id
+          with unplayed title games projected as wins for the higher-ranked team by the betting spread) and adds its id
           to <bot_dir>/new.txt. Id: season * 10000 + the week (20260013). It waits for Dan's tap.
   top25:  bot_drafts.py top25 <site_dir> <bot_dir>
           When the site's current point is a finished week with no draft yet, drafts the weekly "TrueCFB
@@ -180,8 +180,8 @@ def add_draft(bot_dir, key, entry):
     print(f"--- draft {key} ({drafts[key]['length']} of {GI.MAX_POST})\n{entry['post']}\n")
 
 
-def draft_bracket(site_dir, espn_path, games_csv, bot_dir):
-    snap = BR.snapshot(site_dir, espn_path, games_csv) if os.path.exists(espn_path) else None
+def draft_bracket(site_dir, espn_path, games_csv, lines_path, bot_dir):
+    snap = BR.snapshot(site_dir, espn_path, games_csv, lines_path) if os.path.exists(espn_path) else None
     if snap is None:
         print("no bracket at the current point (not a finished week, or no title games on the schedule)")
         return
@@ -299,7 +299,7 @@ def main():
     elif cmd == "cfp":
         draft_cfp(*sys.argv[2:6])
     elif cmd == "bracket":
-        draft_bracket(*sys.argv[2:6])
+        draft_bracket(*sys.argv[2:7])
     elif cmd == "top25":
         draft_top25(*sys.argv[2:4])
     elif cmd == "send":

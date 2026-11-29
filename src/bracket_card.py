@@ -10,17 +10,20 @@ The rules (CFP Management Committee, 23 Jan 2026; still 12 teams):
     ranked outside the top 12 takes one of the bottom seeds.
   - First round at the higher seed: 5-12, 6-11, 7-10, 8-9. Quarterfinals: 1 plays the 8/9 winner, 4 the
     5/12 winner, 2 the 7/10 winner, 3 the 6/11 winner. Never reseeded.
-"The ranking" here is TrueCFB's, at the site's current point. A conference title game that has been played
-counts its real winner (the engine has already rated it). One not yet played is settled, for the bracket
-only, by the TrueCFB rank going in: the higher-ranked team is taken as champion (Dan, 29 Nov 2026). No rating
-or rank is changed for that: TrueCFB does not predict ratings; the card labels that team "SEC champion if
-it wins". A title game with an opponent not yet set leaves that conference without a champion. No team wins anything past the first
-round on the card: it shows the field and the matchups, not picks.
+"The ranking" here is TrueCFB's, at the site's current point, projected past the conference title games. A
+title game that has been played counts its real result (the engine has already rated it). One not yet played
+is projected as a win for the higher-ranked team going in, by the betting spread (Dan, 29 Nov 2026; spreads
+from CollegeFootballData, src/fetch_lines.py; a 1-point win where no line is posted). The engine is re-run
+with those results added (reply_whatif.py, the same calculation as every published number), and the field,
+seeds and first two out come from that projected ranking. The card labels those champions "Projected" and
+says the title games are projected. A title game with an opponent not yet set leaves that conference
+without a champion. No team wins anything past the first round on the card: it shows the field and the
+matchups, not picks.
 
 Everything is drawn from snapshot(), so the same snapshot always gives the same image and text. The bot
 saves the snapshot in the draft and draws the card again from it when posting.
 
-Usage: bracket_card.py <site_dir> <espn_schedule.parquet> <games.csv> <out.png>
+Usage: bracket_card.py <site_dir> <espn_schedule.parquet> <games.csv> <lines.json> <out.png>
 """
 import json
 import os
@@ -71,8 +74,37 @@ def title_games(espn_path, games_csv, season, conf_of):
         if len(played):
             p = played.iloc[0]
             winner = p.home if p.home_pts > p.away_pts else p.away
-        out.append({"conf": conf, "teams": teams, "winner": winner})
+        out.append({"conf": conf, "teams": teams, "winner": winner, "game_id": str(int(r.game_id)),
+                    "neutral": bool(getattr(r, "neutral_site", True)), "home": teams[0]})
     return out
+
+
+def margin_for(game, winner, lines):
+    """(margin, spread text): the betting spread as the higher-ranked team's win margin, whole points, at
+    least 1 (a 3.5-point spread is a 4-point win); 1 where no line is posted."""
+    ln = (lines or {}).get(game["game_id"])
+    if not ln:
+        return 1, None
+    return max(1, int(abs(float(ln["spread"])) + 0.5)), abs(float(ln["spread"]))
+
+
+def project(site_dir, rows, results):
+    """The ranking with the projected title games added: the engine re-run on the season's published games
+    plus [(winner, loser, site, margin)]. Returns rows like rank_<season>.json's ([rank, team, rating, W, L]),
+    or None when the what-if data does not match the published ratings (it updates with the next run)."""
+    import reply_whatif as RW
+    try:
+        wi = RW.WhatIf(site_dir, published={r[1]: (r[2], r[0]) for r in rows})
+    except RW.OutOfDate as err:
+        print(f"::warning::bracket not projected: {err}")
+        return None
+    table, rank = wi.with_games(results)
+    rec = {r[1]: [r[3], r[4]] for r in rows}
+    for w, l, _, _ in results:
+        rec[w] = [rec[w][0] + 1, rec[w][1]]
+        rec[l] = [rec[l][0], rec[l][1] + 1]
+    return sorted([[rank[t], t, round(float(table.rating[t]), 1), *rec.get(t, [0, 0])] for t in rank],
+                  key=lambda r: r[0])
 
 
 def champion(game, rank):
@@ -85,7 +117,7 @@ def champion(game, rank):
     return (a if rank[a] < rank[b] else b), "assumed"
 
 
-def snapshot(site_dir, espn_path, games_csv):
+def snapshot(site_dir, espn_path, games_csv, lines_path=None):
     """The field and bracket, or None when the current point is not a finished week or no title game is set."""
     D = json.load(open(os.path.join(site_dir, "data.json")))
     cur = D["current"]
@@ -110,6 +142,22 @@ def snapshot(site_dir, espn_path, games_csv):
             champs[gm["conf"]] = (t, how, [x for x in gm["teams"] if x != t][0])
         else:
             unset.append(gm["conf"])
+    # Project the title games not yet played (the higher-ranked team wins by the spread) and re-rank.
+    lines = json.load(open(lines_path)).get("games", {}) if lines_path and os.path.exists(lines_path) else {}
+    projected, results = [], []
+    for gm in games:
+        if gm["conf"] in champs and champs[gm["conf"]][1] == "assumed":
+            w, l = champs[gm["conf"]][0], champs[gm["conf"]][2]
+            m, spread = margin_for(gm, w, lines)
+            site = "neutral" if gm["neutral"] else ("home" if gm["home"] == w else "away")
+            results.append((w, l, site, m))
+            projected.append({"conf": SHORT[gm["conf"]], "winner": w, "loser": l, "margin": m, "spread": spread})
+    new_rows = project(site_dir, rows, results) if results else None
+    if new_rows:
+        rows = new_rows
+        rank = {r[1]: r[0] for r in rows}
+        info = {r[1]: {"team": r[1], "rank": r[0], "rating": r[2], "wins": r[3], "losses": r[4],
+                       "conf": conf_of.get(r[1])} for r in rows}
     why = {}
     for c in POWER:
         if c in champs:
@@ -142,7 +190,7 @@ def snapshot(site_dir, espn_path, games_csv):
         if tag in POWER or (tag and tag != "Notre Dame"):
             conf = info[t]["conf"]
             how = next((champs[c][1] for c in champs if champs[c][0] == t), None)
-            tag = f"{SHORT[conf]} champion" + (" if it wins" if how == "assumed" else "")
+            tag = ("Projected " if how == "assumed" else "") + f"{SHORT[conf]} champion"
         elif tag is None:
             tag = "At-large"
         else:
@@ -156,6 +204,7 @@ def snapshot(site_dir, espn_path, games_csv):
     colors = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "team_colors.json")))
     return {"season": int(season), "point": label, "week": week, "teams": teams, "assumed": assumed,
             "notes": notes, "left_out": out_of_top, "first_out": first_out,
+            "projected": projected if new_rows else [],
             "colors": {t["team"]: colors.get(t["team"]) for t in teams + first_out}}
 
 
@@ -183,7 +232,9 @@ def post_text(snap, limit=280):
     if snap.get("first_out"):
         lines.append("First two out: " + ", ".join(t["team"] for t in snap["first_out"]))
     tail = []
-    if snap["assumed"]:
+    if snap.get("projected"):
+        tail.append("Projected: the higher-rated team wins each title game by the betting spread.")
+    elif snap["assumed"]:
         tail.append("Unplayed title games go to the higher-ranked team; ratings unchanged.")
     while tail:
         text = "\n".join(lines + [""] + tail)
@@ -203,7 +254,10 @@ def alt_text(snap):
     if snap.get("first_out"):
         text += " First two out: " + ", ".join(f"{t['team']} (TrueCFB #{t['rank']}, {t['rating']:.1f})"
                                                for t in snap["first_out"]) + "."
-    if snap["assumed"]:
+    if snap.get("projected"):
+        text += " Projected after the title games, each won by the higher-rated team by the betting spread: " + \
+            ", ".join(f"{p['winner']} over {p['loser']} by {p['margin']}" for p in snap["projected"]) + "."
+    elif snap["assumed"]:
         text += " Title games not yet played are given to the higher-ranked team, with no rating changed: " + \
             ", ".join(f"{a['champion']} over {a['over']} ({a['conf']})" for a in snap["assumed"]) + "."
     return text[:1000]
@@ -276,8 +330,13 @@ def render(snap):
 
     # Title
     d.text(P(W / 2, 44), "The TrueCFB Bracket", font=font("display", 700, 58), fill=(255, 255, 255), anchor="mm")
-    d.text(P(W / 2, 86), f"If the CFP used the TrueCFB ranking · {snap['season']}, {when(snap)}",
-           font=font("body", 600, 17), fill=SOFT, anchor="mm")
+    sub = f"If the CFP used the TrueCFB ranking · {snap['season']}, {when(snap)}"
+    if snap.get("projected"):
+        sub += " · title games projected: the higher-rated team wins by the betting spread"
+    sf = font("body", 600, 17)
+    while tl(sub, sf) > W - 96 and sf.size > 12 * S:
+        sf = font("body", 600, sf.size / S - 1)
+    d.text(P(W / 2, 86), sub, font=sf, fill=SOFT, anchor="mm")
     d.line([P(48, 108), P(W - 48, 108)], fill=WIRE, width=S)
 
     # Columns
@@ -366,15 +425,15 @@ def render(snap):
 
 
 def main():
-    site_dir, espn_path, games_csv, out = sys.argv[1:5]
-    snap = snapshot(site_dir, espn_path, games_csv)
+    site_dir, espn_path, games_csv, lines_path, out = sys.argv[1:6]
+    snap = snapshot(site_dir, espn_path, games_csv, lines_path)
     if snap is None:
         sys.exit("no bracket at the current point")
     render(snap).save(out, optimize=True)
     import game_impact as GI
     text = post_text(snap)
     print(out, f"(draft {key(snap)})", "\n" + text, f"\n[{GI.weighted_length(text)} of {GI.MAX_POST}]")
-    print(json.dumps({k: snap[k] for k in ("assumed", "notes", "left_out")}, indent=1))
+    print(json.dumps({k: snap[k] for k in ("projected", "notes", "left_out")}, indent=1))
 
 
 if __name__ == "__main__":

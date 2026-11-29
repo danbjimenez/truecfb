@@ -53,8 +53,8 @@ def test_field_and_seeds():
     tags = {t["team"]: t["tag"] for t in snap["teams"]}
     assert len(seeds) == 12 and BR.key(snap) == 20260013
     # Champions: S1 (higher rank, assumed), B4 (won, though ranked below B2), A1, X2 (assumed), P1 best other champ
-    assert tags["S1"] == "SEC champion if it wins" and tags["B4"] == "Big Ten champion" and tags["A1"] == "ACC champion if it wins"
-    assert tags["X2"] == "Big 12 champion if it wins" and tags["P1"] == "Pac-12 champion if it wins" and tags["Notre Dame"] == "Notre Dame, top 12"
+    assert tags["S1"] == "Projected SEC champion" and tags["B4"] == "Big Ten champion" and tags["A1"] == "Projected ACC champion"
+    assert tags["X2"] == "Projected Big 12 champion" and tags["P1"] == "Projected Pac-12 champion" and tags["Notre Dame"] == "Notre Dame, top 12"
     # Seeds follow the ranking: Notre Dame #4 gets a bye; A1 (#13) and P1 (#14) take the bottom seeds
     assert [seeds[k] for k in (1, 2, 3, 4)] == ["S1", "S2", "B1", "Notre Dame"]
     assert seeds[11] == "A1" and seeds[12] == "P1"
@@ -64,6 +64,41 @@ def test_field_and_seeds():
     assert snap["notes"] == ["Mountain West title game not set yet; no Mountain West team ranks above P1"]
     # Ratings are the published ones, untouched
     assert {t["team"]: t["rating"] for t in snap["teams"]}["S1"] == 80
+
+
+def test_projection_reranks():
+    """With lines, each unplayed title game is projected as a win for the higher-ranked team by the spread
+    and the engine's projected ranking sets the field (the engine re-run is stubbed here)."""
+    site, espn, games = setup()
+    lines = os.path.join(os.path.dirname(espn), "lines.json")
+    json.dump({"games": {"3": {"spread": 6.5}}}, open(lines, "w"))      # ACC: A2 (home) +6.5, so A1 by 7
+    seen = {}
+
+    def fake_project(site_dir, rows, results):
+        seen["results"] = results
+        # A1 climbs to #3 after its title win; everyone else keeps their order
+        order = [r[1] for r in rows if r[1] != "A1"]
+        order.insert(2, "A1")
+        rating = {r[1]: r[2] for r in rows}
+        return [[i + 1, t, rating[t], 10, 2] for i, t in enumerate(order)]
+    real, BR.project = BR.project, fake_project
+    try:
+        snap = BR.snapshot(site, espn, games, lines)
+    finally:
+        BR.project = real
+    assert ("A1", "A2", "neutral", 7) in seen["results"] and ("S1", "S2", "neutral", 1) in seen["results"]
+    assert {p["conf"]: p["margin"] for p in snap["projected"]}["ACC"] == 7
+    assert {t["team"]: t["seed"] for t in snap["teams"]}["A1"] == 3          # a bye, from the projection
+    assert "Projected: the higher-rated team wins each title game by the betting spread." in BR.post_text(snap)
+    assert BR.margin_for({"game_id": "9"}, "X", {"9": {"spread": -3.5}}) == (4, 3.5)
+    assert BR.margin_for({"game_id": "9"}, "X", {}) == (1, None)
+
+
+def test_line_pick():
+    import fetch_lines as FL
+    assert FL.pick([{"provider": "DraftKings", "spread": -3}, {"provider": "consensus", "spread": -2.5}]) == (-2.5, "consensus")
+    assert FL.pick([{"provider": "A", "spread": -3}, {"provider": "B", "spread": -4}, {"provider": "C", "spread": -7}])[0] == -4
+    assert FL.pick([{"provider": "A", "spread": None}]) is None
 
 
 def test_text_and_card():
@@ -78,8 +113,8 @@ def test_text_and_card():
 def test_draft():
     site, espn, games = setup()
     bot = tempfile.mkdtemp()
-    BD.draft_bracket(site, espn, games, bot)
-    BD.draft_bracket(site, espn, games, bot)                         # once per week
+    BD.draft_bracket(site, espn, games, "none.json", bot)
+    BD.draft_bracket(site, espn, games, "none.json", bot)           # once per week
     assert open(os.path.join(bot, "new.txt")).read().split() == ["20260013"]
     d = json.load(open(os.path.join(bot, "drafts.json")))["20260013"]
     assert d["kind"] == "bracket" and BD.image(d).size == (2400, 1350) and not BD.auto_ok(d)
