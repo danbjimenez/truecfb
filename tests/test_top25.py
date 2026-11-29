@@ -46,9 +46,7 @@ def test_snapshot_and_text():
     assert T25.render(snap).size == (2400, 1350)
     p = snap["teams"][0]["parts"]
     assert (p["result"], p["strength"], p["margin"], p["venue"]) == (70.0, 10.0, 2.5, -3.0)
-    assert p["other"] == 0.5 and T25.show_other(snap)        # Team 1 is published at 80.0, not 79.5
-    snap["teams"] = [dict(t, parts=dict(t["parts"], other=0.04)) for t in snap["teams"]]
-    assert not T25.show_other(snap)                           # rounding alone is not a column
+    assert set(p) == {"result", "strength", "margin", "venue"}
 
 
 def test_not_a_finished_week():

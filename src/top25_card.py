@@ -46,8 +46,8 @@ def point_week(label):
 
 def parts(D, games):
     """A Team Rating's parts, each the average over the team's games: win/loss (70 or 30), opponent strength,
-    margin, venue, and "other" (the 0-100 limit, and before 2026.3 last season's carryover). The games and
-    opponent ratings are the published ones (site/sched_<season>.json), so the parts add up to the rating."""
+    margin, venue. Since 2026.4 (no 0-100 limit, nothing carried over) they add up to the Team Rating exactly,
+    up to rounding. The games and opponent ratings are the published ones (site/sched_<season>.json)."""
     import reply_facts as RF
     book = types.SimpleNamespace(data=D)
     tot = dict.fromkeys(("result", "strength", "margin", "venue"), 0.0)
@@ -82,9 +82,6 @@ def snapshot(site_dir):
     sched = json.load(open(os.path.join(site_dir, f"sched_{season}.json")))["games"]
     top = [{"rank": r[0], "team": r[1], "rating": r[2], "wins": r[3], "losses": r[4], "was": was.get(r[1]),
             "parts": parts(D, sched.get(r[1], []))} for r in now if r[0] <= TOP_N]
-    for t in top:   # what the four parts leave (the limit, a carryover): shown as its own column when it matters
-        if t["parts"]:
-            t["parts"]["other"] = round(t["rating"] - sum(t["parts"].values()), 2)
     names = {t["team"] for t in top}
     rank_now = {r[1]: r[0] for r in now}
     out = [{"team": r[1], "was": r[0], "rank": rank_now.get(r[1])} for r in before
@@ -152,11 +149,6 @@ def num(x, signed=False):
     return "0.0" if signed and s in ("+0.0", MINUS + "0.0") else s
 
 
-def show_other(snap):
-    # A published rating is rounded to 0.1, so up to about 0.05 left over is rounding, not a part.
-    return any(abs(t["parts"]["other"]) >= 0.1 for t in snap["teams"] if t.get("parts"))
-
-
 def alt_text(snap):
     """The card in words, within X's 1,000-character limit for alt text: each team's rank, Team Rating and
     move, then how the parts work and the top 5's parts."""
@@ -210,8 +202,8 @@ def render(snap):
     # Two columns: 1 to 13 on the left, 14 to 25 on the right
     TOP, ROW = 172, 33.2
     COLS, WIDTH = (40, 612), 548
-    cols = [k for k, _ in PARTS] + (["other"] if show_other(snap) else [])
-    heads = dict(PARTS, other="Other")
+    cols = [k for k, _ in PARTS]
+    heads = dict(PARTS)
     # Right edges of each number column, from the chip back: chip, Team Rating, then the parts
     CHIP_R, TR_R, STEP = WIDTH, WIDTH - 66, 54
     part_r = {k: TR_R - 72 - STEP * (len(cols) - 1 - j) for j, k in enumerate(cols)}
