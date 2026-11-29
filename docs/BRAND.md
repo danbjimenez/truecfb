@@ -27,6 +27,7 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 - Barlow Condensed (display) and IBM Plex Sans (body). Field green (#1f6b45) header band; light theme by default.
 - **Blind to the jersey, visually:** ratings never see the jersey, and the brand shows almost none of it. No helmets or mascots; team names are plain text and bars are the same green.
   - Logos appear in one place: beside each team's name on the result card (Dan, 27 Nov 2026), so fans can find their game in the feed.
+  - The TrueCFB bracket card is the other place logos appear, with each team's bar in its main color (Dan, 29 Nov 2026).
   - Two exceptions, both charts where a line follows a team: the Rankings page's "Top 25 through the season" chart, and the lines on the CFP comparison card. Each team's line is in its main color (from `data/team_colors.json`), darkened to at least 3:1 against the background. Names stay in the text color. Colors are never an input to a rating.
 - **Blue means higher than the comparison, orange means lower.** Never red or green as a verdict.
 - **Better and worse, one standard** (also in the design system, "Better and worse"):
@@ -69,10 +70,8 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 
 ## TrueCFB bracket card (X posts)
 
-2400 × 1350, drawn by `src/bracket_card.py` late in the season (designed 29 Nov 2026).
-- **Header band:** "The TrueCFB bracket · 2026, games through week 13", the headline "If the CFP used the TrueCFB ranking", and the CFP's rules in one sentence on the right.
-- **Bracket, left to right:** first round (8-9, 5-12, 7-10, 6-11, top to bottom), quarterfinals (each bye team over "Winner of 8-9" and that game's Matchup Rating), two empty semifinal boxes, and the title game box ("Jan 25 · Las Vegas"). No winners are filled in: TrueCFB describes, it does not pick.
-- **Each team box:** seed in green, team, record, how it got in ("SEC champion", "At-large", "Notre Dame, top 12"), its TrueCFB rank only when that differs from its seed, and its Team Rating.
-- An asterisk marks a champion taken from the TrueCFB rank because its title game is not played yet; the footnote says so and that no rating is changed. Teams in the TrueCFB top 12 that miss the field are named in the footnote.
-- Plain text only: no logos or team colors. Footer: wordmark, tagline, truecfb.com.
-
+2400 × 1350, drawn by `src/bracket_card.py` late in the season (redesigned 29 Nov 2026 after a bracket graphic Dan liked).
+- **A dark card:** field green darkened to near black, white text, soft green for secondary text and bracket lines. Title "The TrueCFB Bracket" (the name keeps its capitals), and under it "If the CFP used the TrueCFB ranking · 2026, games through week 13".
+- **Team bars in each team's main color with its logo** on a white disc (Dan's call, 29 Nov 2026: the bracket is the third place logos and team colors appear). Colors are darkened until white text reads (3:1). On each bar: the name in capitals, record and how the team got in ("SEC champion", "At-large", "Notre Dame, top 12"; its TrueCFB rank only when that differs from its seed), and the Team Rating at the right.
+- **First round on the left, quarterfinals on the right.** In each first-round pair the visitor (lower seed) is on top and the home team (higher seed) below, as on a scoreboard and the result card (Dan's call). Pairs run 12/5, 9/8, 11/6, 10/7, so each lines up with its quarterfinal: the winner's empty slot on top, the bye team below. Big white seed numbers sit left of each bar. Bracket lines carry each first-round game's Matchup Rating. No winners are filled in: TrueCFB describes, it does not pick.
+- An asterisk marks a champion taken from the TrueCFB rank because its title game is not played yet; the note under the bracket says so and that no rating is changed, and names any top-12 team left out. The footer carries the wordmark, the CFP's rules in one line, and truecfb.com.
