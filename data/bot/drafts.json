@@ -13627,5 +13627,246 @@
    }
   },
   "created": "2026-11-29T02:41:24Z"
+ },
+ "401860929": {
+  "post": "Washington State upsets #78-ranked San Diego State 20-14 and moves up to #117 in the TrueCFB ranking. Washington State's Team Rating rises 2.5 to 35.5. San Diego State falls to #87.\n#Wazzu #GoAztecs",
+  "length": 198,
+  "alt": "FINAL: Washington State 20, San Diego State 14 · home win\nMatchup Rating 81\nWashington State: Game Rating 63.8 · Team Rating 35.5 (+2.4)\nSan Diego State: Game Rating 17.0 · Team Rating 45.3 (-2.4)\nRipple: Arizona +0.3 (beat Washington State) · Toledo -0.2 (beat San Diego State)",
+  "day": "2026-11-28",
+  "matchup_rating": 81,
+  "teams": [
+   "Washington State",
+   "San Diego State"
+  ],
+  "impact": {
+   "game_id": 401860929,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 81,
+   "matchup_pct": 22,
+   "winner": "Washington State",
+   "teams": [
+    {
+     "team": "Washington State",
+     "fbs": true,
+     "points": 20,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -4.7,
+      "margin": 1.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 72,
+     "game_rating": 63.8,
+     "rating_before": 33.0,
+     "rating_after": 35.5,
+     "change": 2.4,
+     "rank_before": 121,
+     "rank_after": 117,
+     "bonus": -14.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "San Diego State",
+     "fbs": true,
+     "points": 14,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -14.5,
+      "margin": -1.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 6,
+     "game_rating": 17.0,
+     "rating_before": 47.7,
+     "rating_after": 45.3,
+     "change": -2.4,
+     "rank_before": 78,
+     "rank_after": 87,
+     "bonus": -4.7,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Arizona",
+      "change": 0.3,
+      "rating_after": 60.7,
+      "rank_before": 27,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Washington State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas State",
+      "change": 0.28,
+      "rating_after": 41.2,
+      "rank_before": 104,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "Washington State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington",
+      "change": 0.22,
+      "rating_after": 55.6,
+      "rank_before": 38,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "Washington State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Toledo",
+      "change": -0.23,
+      "rating_after": 52.1,
+      "rank_before": 51,
+      "rank_after": 54,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": -0.23,
+      "rating_after": 53.6,
+      "rank_before": 43,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UCLA",
+      "change": -0.22,
+      "rating_after": 65.9,
+      "rank_before": 12,
+      "rank_after": 13,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Arizona",
+      "change": 0.3,
+      "rating_after": 60.7,
+      "rank_before": 27,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Washington State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas State",
+      "change": 0.28,
+      "rating_after": 41.2,
+      "rank_before": 104,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "Washington State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Toledo",
+      "change": -0.23,
+      "rating_after": 52.1,
+      "rank_before": 51,
+      "rank_after": 54,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": -0.23,
+      "rating_after": 53.6,
+      "rank_before": 43,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington",
+      "change": 0.22,
+      "rating_after": 55.6,
+      "rank_before": 38,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "Washington State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 20
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T03:06:23Z"
  }
 }
