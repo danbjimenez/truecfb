@@ -243,9 +243,11 @@
     "matchup",
     "rankings"
    ],
-   "status": "drafted",
+   "status": "posted",
    "reply": "Partly. Texas Tech and BYU sit ahead of UCLA, but Iowa is only 0.1 behind UCLA on the same record. UCLA's edge is the road win over Oregon, now #11, while Iowa's highest-rated win is Wisconsin, now #29, and its bigger wins pull the other way.",
-   "by": "grok-4.7"
+   "by": "grok-4.7",
+   "reply_id": "2126837617048047888",
+   "posted": "2026-11-29T00:36:17Z"
   }
  }
 }
