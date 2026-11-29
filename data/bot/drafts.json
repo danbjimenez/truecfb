@@ -12904,5 +12904,487 @@
    }
   },
   "created": "2026-11-29T00:21:38Z"
+ },
+ "401856763": {
+  "post": "Oklahoma moves up to #17 in the TrueCFB ranking with a 34-31 road win over #23-ranked Missouri. Oklahoma's Team Rating rises 1.8 to 65.4. Missouri falls to #28.\n#BoomerSooner #MIZ",
+  "length": 179,
+  "alt": "FINAL: Oklahoma 34, Missouri 31 · road win\nMatchup Rating 125\nOklahoma: Game Rating 83.6 · Team Rating 65.4 (+1.7) · #20 → #17\nMissouri: Game Rating 41.6 · Team Rating 59.9 (-1.7) · #23 → #28\nRipple: UTEP +0.2 (lost to Oklahoma) · Kansas -0.2 (lost to Missouri)",
+  "day": "2026-11-28",
+  "matchup_rating": 125,
+  "teams": [
+   "Missouri",
+   "Oklahoma"
+  ],
+  "impact": {
+   "game_id": 401856763,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 125,
+   "matchup_pct": 90,
+   "winner": "Oklahoma",
+   "teams": [
+    {
+     "team": "Missouri",
+     "fbs": true,
+     "points": 31,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 15.4,
+      "margin": -0.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 38,
+     "game_rating": 41.6,
+     "rating_before": 61.6,
+     "rating_after": 59.9,
+     "change": -1.7,
+     "rank_before": 23,
+     "rank_after": 28,
+     "bonus": 9.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Oklahoma",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": 9.9,
+      "margin": 0.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 96,
+     "game_rating": 83.6,
+     "rating_before": 63.6,
+     "rating_after": 65.4,
+     "change": 1.7,
+     "rank_before": 20,
+     "rank_after": 17,
+     "bonus": 15.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "UTEP",
+      "change": 0.23,
+      "rating_after": 22.8,
+      "rank_before": 135,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Oklahoma",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.22,
+      "rating_after": 58.0,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Oklahoma",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Michigan",
+      "change": 0.2,
+      "rating_after": 52.8,
+      "rank_before": 50,
+      "rank_after": 50,
+      "link": [
+       {
+        "vs": "Oklahoma",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Kansas",
+      "change": -0.18,
+      "rating_after": 46.1,
+      "rank_before": 82,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "Missouri",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": -0.16,
+      "rating_after": 32.7,
+      "rank_before": 122,
+      "rank_after": 122,
+      "link": [
+       {
+        "vs": "Missouri",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas",
+      "change": -0.13,
+      "rating_after": 50.0,
+      "rank_before": 64,
+      "rank_after": 65,
+      "link": [
+       {
+        "vs": "Missouri",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "UTEP",
+      "change": 0.23,
+      "rating_after": 22.8,
+      "rank_before": 135,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Oklahoma",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.22,
+      "rating_after": 58.0,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Oklahoma",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Michigan",
+      "change": 0.2,
+      "rating_after": 52.8,
+      "rank_before": 50,
+      "rank_after": 50,
+      "link": [
+       {
+        "vs": "Oklahoma",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": -0.18,
+      "rating_after": 46.1,
+      "rank_before": 82,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "Missouri",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": -0.16,
+      "rating_after": 32.7,
+      "rank_before": 122,
+      "rank_after": 122,
+      "link": [
+       {
+        "vs": "Missouri",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 17
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T00:46:20Z"
+ },
+ "401858542": {
+  "post": "Michigan State moves up to #82 in the TrueCFB ranking with a 25-21 road win over #108-ranked Rutgers. Michigan State's Team Rating rises 1.5 to 46.3. Rutgers falls to #110.\n#SpartyNation #RutgersFB",
+  "length": 197,
+  "alt": "FINAL: Michigan State 25, Rutgers 21 · road win\nMatchup Rating 84\nMichigan State: Game Rating 61.6 · Team Rating 46.3 (+1.5) · #90 → #82\nRutgers: Game Rating 22.3 · Team Rating 37.6 (-1.4) · #108 → #110\nRipple: Oregon +0.2 (beat Michigan State) · Indiana -0.1 (beat Rutgers)",
+  "day": "2026-11-28",
+  "matchup_rating": 84,
+  "teams": [
+   "Rutgers",
+   "Michigan State"
+  ],
+  "impact": {
+   "game_id": 401858542,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 84,
+   "matchup_pct": 27,
+   "winner": "Michigan State",
+   "teams": [
+    {
+     "team": "Rutgers",
+     "fbs": true,
+     "points": 21,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -3.7,
+      "margin": -1.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 11,
+     "game_rating": 22.3,
+     "rating_before": 39.0,
+     "rating_after": 37.6,
+     "change": -1.4,
+     "rank_before": 108,
+     "rank_after": 110,
+     "bonus": -12.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Michigan State",
+     "fbs": true,
+     "points": 25,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -12.4,
+      "margin": 1.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 69,
+     "game_rating": 61.6,
+     "rating_before": 44.8,
+     "rating_after": 46.3,
+     "change": 1.5,
+     "rank_before": 90,
+     "rank_after": 82,
+     "bonus": -3.7,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Oregon",
+      "change": 0.17,
+      "rating_after": 66.5,
+      "rank_before": 11,
+      "rank_after": 11,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": 0.16,
+      "rating_after": 52.3,
+      "rank_before": 53,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Eastern Michigan",
+      "change": 0.15,
+      "rating_after": 34.4,
+      "rank_before": 119,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Indiana",
+      "change": -0.12,
+      "rating_after": 65.9,
+      "rank_before": 12,
+      "rank_after": 13,
+      "link": [
+       {
+        "vs": "Rutgers",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": -0.12,
+      "rating_after": 53.7,
+      "rank_before": 45,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "Rutgers",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Boston College",
+      "change": -0.11,
+      "rating_after": 45.2,
+      "rank_before": 87,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Rutgers",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oregon",
+      "change": 0.17,
+      "rating_after": 66.5,
+      "rank_before": 11,
+      "rank_after": 11,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": 0.16,
+      "rating_after": 52.3,
+      "rank_before": 53,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Eastern Michigan",
+      "change": 0.15,
+      "rating_after": 34.4,
+      "rank_before": 119,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UCLA",
+      "change": 0.15,
+      "rating_after": 66.1,
+      "rank_before": 13,
+      "rank_after": 12,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Toledo",
+      "change": 0.15,
+      "rating_after": 52.4,
+      "rank_before": 52,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Michigan State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 13
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T00:46:20Z"
  }
 }
