@@ -17438,5 +17438,272 @@
   },
   "length": 273,
   "created": "2026-11-29T18:46:01Z"
+ },
+ "202664": {
+  "kind": "ap",
+  "post": "TrueCFB vs this week's AP poll: 11 of the top 12 match.\n\n22 of the TrueCFB top 25 are in the AP's.\nAP higher (TrueCFB/AP): Liberty 35/22, Washington 31/19\nAP lower: Ole Miss 17/24, Alabama 9/13\nNot in the AP top 25: LSU, Kentucky, Louisville",
+  "alt": "TrueCFB top 25 beside the AP poll's 25, 2026, games through week 13. 11 of the TrueCFB top 12 are in the AP's top 12. Ranks as TrueCFB/AP, Team Rating in brackets: Georgia 1/1 (75.9); Texas 2/5 (75.7); Utah 3/2 (75.0); Notre Dame 4/3 (73.7); Miami 5/4 (72.8); Tennessee 6/6 (70.6); Wake Forest 7/7 (70.3); Texas Tech 8/8 (68.7); Alabama 9/13 (68.4); BYU 10/9 (67.8); Indiana 11/10 (66.3); Iowa 12/11 (66.1); UCLA 13/15 (65.8); Florida 14/18 (65.7); USC 15/12 (65.4); Oklahoma 16/17 (65.3); Ole Miss 17/24 (65.1); Houston 18/16 (64.3); Ohio State 19/20 (64.0); LSU 20/NR (64.0); Oregon 21/21 (63.7); Auburn 22/25 (63.7); Kentucky 23/NR (63.0); Arizona 24/14 (61.8); Louisville 25/NR (60.8); Boise State 26/23 (60.6); Washington 31/19 (58.6); Liberty 35/22 (56.2).",
+  "label": "AP poll, week 14",
+  "poll": {
+   "season": 2026,
+   "point": "Through week 13",
+   "poll": "ap",
+   "teams": [
+    {
+     "rank": 1,
+     "team": "Georgia",
+     "rating": 75.9,
+     "wins": 11,
+     "losses": 1,
+     "cfp_rank": 1,
+     "color": "#cc0000"
+    },
+    {
+     "rank": 2,
+     "team": "Texas",
+     "rating": 75.7,
+     "wins": 10,
+     "losses": 2,
+     "cfp_rank": 5,
+     "color": "#ee7524"
+    },
+    {
+     "rank": 3,
+     "team": "Utah",
+     "rating": 75.0,
+     "wins": 12,
+     "losses": 0,
+     "cfp_rank": 2,
+     "color": "#890012"
+    },
+    {
+     "rank": 4,
+     "team": "Notre Dame",
+     "rating": 73.7,
+     "wins": 11,
+     "losses": 1,
+     "cfp_rank": 3,
+     "color": "#00122b"
+    },
+    {
+     "rank": 5,
+     "team": "Miami",
+     "rating": 72.8,
+     "wins": 11,
+     "losses": 1,
+     "cfp_rank": 4,
+     "color": "#004325"
+    },
+    {
+     "rank": 6,
+     "team": "Tennessee",
+     "rating": 70.6,
+     "wins": 10,
+     "losses": 2,
+     "cfp_rank": 6,
+     "color": "#ee9627"
+    },
+    {
+     "rank": 7,
+     "team": "Wake Forest",
+     "rating": 70.3,
+     "wins": 11,
+     "losses": 1,
+     "cfp_rank": 7,
+     "color": "#9e7e38"
+    },
+    {
+     "rank": 8,
+     "team": "Texas Tech",
+     "rating": 68.7,
+     "wins": 11,
+     "losses": 1,
+     "cfp_rank": 8,
+     "color": "#c80025"
+    },
+    {
+     "rank": 9,
+     "team": "Alabama",
+     "rating": 68.4,
+     "wins": 9,
+     "losses": 3,
+     "cfp_rank": 13,
+     "color": "#690014"
+    },
+    {
+     "rank": 10,
+     "team": "BYU",
+     "rating": 67.8,
+     "wins": 10,
+     "losses": 2,
+     "cfp_rank": 9,
+     "color": "#001e4c"
+    },
+    {
+     "rank": 11,
+     "team": "Indiana",
+     "rating": 66.3,
+     "wins": 10,
+     "losses": 2,
+     "cfp_rank": 10,
+     "color": "#7d110c"
+    },
+    {
+     "rank": 12,
+     "team": "Iowa",
+     "rating": 66.1,
+     "wins": 10,
+     "losses": 2,
+     "cfp_rank": 11,
+     "color": "#000000"
+    },
+    {
+     "rank": 13,
+     "team": "UCLA",
+     "rating": 65.8,
+     "wins": 10,
+     "losses": 2,
+     "cfp_rank": 15,
+     "color": "#005c8e"
+    },
+    {
+     "rank": 14,
+     "team": "Florida",
+     "rating": 65.7,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": 18,
+     "color": "#0021a5"
+    },
+    {
+     "rank": 15,
+     "team": "USC",
+     "rating": 65.4,
+     "wins": 9,
+     "losses": 3,
+     "cfp_rank": 12,
+     "color": "#ae2531"
+    },
+    {
+     "rank": 16,
+     "team": "Oklahoma",
+     "rating": 65.3,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": 17,
+     "color": "#7b0000"
+    },
+    {
+     "rank": 17,
+     "team": "Ole Miss",
+     "rating": 65.1,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": 24,
+     "color": "#001148"
+    },
+    {
+     "rank": 18,
+     "team": "Houston",
+     "rating": 64.3,
+     "wins": 9,
+     "losses": 3,
+     "cfp_rank": 16,
+     "color": "#c90822"
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State",
+     "rating": 64.0,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": 20,
+     "color": "#de3121"
+    },
+    {
+     "rank": 20,
+     "team": "LSU",
+     "rating": 64.0,
+     "wins": 7,
+     "losses": 5,
+     "cfp_rank": null,
+     "color": "#22005c"
+    },
+    {
+     "rank": 21,
+     "team": "Oregon",
+     "rating": 63.7,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": 21,
+     "color": "#044520"
+    },
+    {
+     "rank": 22,
+     "team": "Auburn",
+     "rating": 63.7,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": 25,
+     "color": "#03244d"
+    },
+    {
+     "rank": 23,
+     "team": "Kentucky",
+     "rating": 63.0,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": null,
+     "color": "#005daa"
+    },
+    {
+     "rank": 24,
+     "team": "Arizona",
+     "rating": 61.8,
+     "wins": 9,
+     "losses": 3,
+     "cfp_rank": 14,
+     "color": "#002449"
+    },
+    {
+     "rank": 25,
+     "team": "Louisville",
+     "rating": 60.8,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": null,
+     "color": "#ad000a"
+    },
+    {
+     "rank": 26,
+     "team": "Boise State",
+     "rating": 60.6,
+     "wins": 10,
+     "losses": 2,
+     "cfp_rank": 23,
+     "color": "#09347a"
+    },
+    {
+     "rank": 31,
+     "team": "Washington",
+     "rating": 58.6,
+     "wins": 8,
+     "losses": 4,
+     "cfp_rank": 19,
+     "color": "#2b2f64"
+    },
+    {
+     "rank": 35,
+     "team": "Liberty",
+     "rating": 56.2,
+     "wins": 11,
+     "losses": 1,
+     "cfp_rank": 22,
+     "color": "#071740"
+    }
+   ]
+  },
+  "length": 241,
+  "created": "2026-11-29T19:53:45Z"
  }
 }
