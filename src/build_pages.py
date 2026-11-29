@@ -21,7 +21,7 @@ SITE = "https://truecfb.com"
 INDEP = "FBS Independents"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 TEMPLATES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
-STATIC_PAGES = ["/conferences", "/how-it-works", "/about"]
+STATIC_PAGES = ["/bracket", "/conferences", "/how-it-works", "/about"]
 
 
 # ---------- the same helpers as site/js/site.js ----------
@@ -138,6 +138,41 @@ class Site:
 
 # ---------- one team's page ----------
 
+def game_parts(S, g):
+    """A Game Rating's parts, from a schedule line: (win/loss 70 or 30, opponent strength, margin, venue).
+    They add up to the Game Rating (since 2026.4). Same as gameParts in team.js."""
+    st, F = S.D["settings"], S.D["F"]
+    won, m = g[3] > g[4], abs(g[3] - g[4])
+    w = st["win"][0] + (st["win"][1] - st["win"][0]) * F[min(m, len(F) - 1)]
+    base = 70.0 if won else 30.0
+    venue = -st["venue"] if g[2] == "H" else st["venue"] if g[2] == "A" else 0.0
+    # A win is w (70 to 80); a loss mirrors it, 100 - w (30 to 20), so its margin part is 70 - w.
+    return base, st["b"] * (g[7] - 50), (w - 70.0) if won else (70.0 - w), venue
+
+
+def math_line(S, g):
+    """One game's math under its name: 70 win · +12.3 opp. strength · +2.5 margin · −3.0 home."""
+    base, st, mg, ven = game_parts(S, g)
+    where_word = "home" if g[2] == "H" else "road" if g[2] == "A" else "neutral"
+    bits = [f"{num(base)} {'win' if base == 70 else 'loss'}", f"{part(st, True)} opp. strength",
+            f"{part(mg, True)} margin", f"{part(ven, True)} {where_word}"]
+    return '<span class="gmath">' + " ".join(f"<span>{b}</span>" for b in bits) + "</span>"
+
+
+def season_math(S, games, rating):
+    """How the season's Team Rating adds up: the four parts' averages, = Team Rating (team.js too)."""
+    if not games:
+        return ""
+    sums = [0.0, 0.0, 0.0, 0.0]
+    for g in games:
+        for i, x in enumerate(game_parts(S, g)):
+            sums[i] += x
+    avg = [x / len(games) for x in sums]
+    cells = [("Win/Loss", part(avg[0])), ("Opp. strength", part(avg[1], True)), ("Margin", part(avg[2], True)),
+             ("Venue", part(avg[3], True))]
+    return ("".join(f'<div><b>{v}</b><span>{("+ " if i else "") + k}</span></div>' for i, (k, v) in enumerate(cells))
+            + f'<div class="eqc"><b>{fixed(rating)}</b><span>= Team Rating</span></div>')
+
 def result_text(g):
     return ("W " if g[3] > g[4] else "L ") + f"{g[3]}-{g[4]}" + (" OT" if g[5] else "")
 
@@ -147,11 +182,7 @@ def where(g):
 
 
 def start_note(S, t, y, rating):
-    if str(int(y) - 1) in S.D["history"].get(t, {}):
-        return "Last season's final Team Rating"
-    first = sorted(S.D["seasons"])[0]
-    fcs = S.D["settings"]["fcs"]
-    return f"The final {int(y) - 1} Team Rating" if y == first and rating != fcs else f"A team new to FBS starts at {num(fcs)}"
+    return "Every team starts the season at 50, with nothing carried over (since 2026.3)"
 
 
 def team_page(S, t, tpl):
@@ -178,14 +209,12 @@ def team_page(S, t, tpl):
              f'<td class="rt">{fixed(start[0])}<span class="sub2">#{start[1]}</span></td></tr>') if start else ""
     rows = []
     for g in games:
-        pot = S.matchup(rating, g)
         opp = esc(g[1]) + ' <span class="rec">FCS</span>' if g[8] else team_link(g[1], link_season)
         after = "" if g[11] is None else fixed(g[11]) + '<span class="sub2">' + move_chip(g[11], prev) + (f" #{g[12]}" if g[12] else "") + "</span>"
         if g[11] is not None:
             prev = g[11]
-        rows.append(f'<tr><td>{where(g)}{opp}<span class="sub2"><span>{day(g[0])} · strength {S.bonus(g[7])} ·</span> '
-                    f'<span>Matchup Rating {pot}</span></span></td><td>{result_text(g)}</td><td>{fixed(g[6])}</td>'
-                    f'<td class="rt">{after}</td></tr>')
+        rows.append(f'<tr><td>{where(g)}{opp}<span class="sub2">{day(g[0])}</span>{math_line(S, g)}</td>'
+                    f'<td>{result_text(g)}</td><td class="gr">{fixed(g[6])}</td><td class="rt">{after}</td></tr>')
     game_rows = first + ("".join(rows) or '<tr><td colspan="4">No games played yet this season.</td></tr>')
 
     tiles = [[S.bonus(rating), f"Strength: what {t} adds to anyone who plays it, win or lose"]]
@@ -230,7 +259,7 @@ def team_page(S, t, tpl):
         description=esc(description), url=url, jsonld=ld(jsonld), team=esc(t), team_attr=esc(t), season=y,
         status=esc(f"{y} season" + (f" · {conf}" if conf else "") + f" · {wins}-{losses}"),
         rating=fixed(rating), rating_label=esc(rating_label), rank=f"#{rank}", rank_label=f"of {n_teams} FBS teams",
-        tiles=tile_html, early_hidden=" hidden" if wins + losses >= 4 else "",
+        tiles=tile_html, math=season_math(S, games, rating), math_hidden="" if games else " hidden", early_hidden=" hidden" if wins + losses >= 4 else "",
         built=esc(f"{t}|{y}"), games=game_rows,
         conf_hidden="" if conf else " hidden", conf_title=esc(conf or "Conference"), conf_note=esc(conf_note), conf_rows=conf_rows)
 
@@ -242,12 +271,47 @@ def ld(obj):
 
 # ---------- the rankings page, the team index and the files for machines ----------
 
+def part(x, signed_=False):
+    """One part of the math: 66.7, +3.6, −0.8 (as rankings.js prints it)."""
+    if x is None:
+        return ""
+    v = fixed(x)
+    if not signed_:
+        return v
+    return "0.0" if v in ("0.0", "-0.0") else ("−" + v[1:] if v.startswith("-") else "+" + v)
+
+
+def rank_move(now, before):
+    """The rank move since the point before: ▲3, ▼2, =, or NEW for a team not ranked then (rankings.js too)."""
+    if before is None:
+        return ""
+    d = before - now
+    cls = "up" if d > 0 else "down" if d < 0 else "same"
+    return f'<span class="gap {cls}">' + (f"▲{d}" if d > 0 else f"▼{-d}" if d < 0 else "=") + "</span>"
+
+
+def ranking_row(r, link, cfp_cell, ap_cell, move):
+    """One row of the rankings table: rank, team (with the math in one line for phones), the four parts,
+    = Team Rating, the move since the point before, and the two polls. Same markup as rankings.js."""
+    p = r[7:11] if len(r) > 7 else [None] * 4
+    has = p[0] is not None
+    line = (f'<span class="mline">{part(p[0])} {part(p[1], True)} {part(p[2], True)} {part(p[3], True)}</span>'
+            if has else "")
+    cells = "".join(f'<td class="pt">{part(x, i > 0)}</td>' for i, x in enumerate(p))
+    return (f'<tr><td class="rk">{r[0]}</td><td>{link}<span class="rec">{r[3]}-{r[4]}</span>{line}</td>{cells}'
+            f'<td class="rt">{"<span class=" + chr(34) + "eq" + chr(34) + ">=</span>" if has else ""}{fixed(r[2])}</td>'
+            f'<td class="mv">{move}</td><td>{cfp_cell}</td><td>{ap_cell}</td></tr>')
+
+
 def ranking_rows(S, n=25):
     s, out = S.snap, []
+    ids = [x["id"] for x in S.D["seasons"][S.year]]
+    i = ids.index(s["id"])
+    before = {r[1]: r[0] for r in S.load(f"rank_{S.year}.json")[ids[i - 1]]} if i else {}
     for r in S.ranking[:n]:
         cell = lambda has, theirs: "" if not has else poll_cell(r[0], theirs) if theirs else '<span class="nr">NR</span>' if r[0] <= 25 else ""
-        out.append(f'<tr><td class="rk">{r[0]}</td><td>{team_link(r[1])}<span class="rec">{r[3]}-{r[4]}</span></td>'
-                   f'<td class="rt">{fixed(r[2])}</td><td>{S.bonus(r[2])}</td><td>{cell(s["cfp"], r[5])}</td><td>{cell(s["ap"], r[6])}</td></tr>')
+        out.append(ranking_row(r, team_link(r[1]), cell(s["cfp"], r[5]), cell(s["ap"], r[6]),
+                               rank_move(r[0], before.get(r[1])) if i else ""))
     return "".join(out)
 
 

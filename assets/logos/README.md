@@ -10,5 +10,5 @@ a rating. School logos are their schools' trademarks, shown to identify the team
 
 The 138 files here (every FBS team in the 2025 and 2026 games) came from ESPN's logo images
 (`a.espncdn.com/i/teamlogos/ncaa/500/<ESPN team id>.png`, the ids in `data/games.csv`) on 27 Nov 2026,
-trimmed to the logo and resized to 256 × 256. A team new to FBS needs its file added the same way.
+trimmed to the logo and resized to 256 × 256. A team new to FBS needs its file added the same way, plus its 96-pixel copy in `site/logos/` (the site's CFP Bracket page uses those).
 FCS teams have none and get the monogram.

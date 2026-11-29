@@ -74,6 +74,16 @@ jobs:
       - name: Run every season
         run: python src/run_all.py data/games.csv src data/latest_poll.json site data/cfp_final.json data/polls
 
+      # The Projected CFP Bracket page (site/bracket.json, site/bracket.png): betting lines first, then the bracket.
+      - name: Publish the Projected CFP Bracket
+        continue-on-error: true   # a bracket problem must never stop the ratings from being saved
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          SEASON=$(python -c 'import json; print(json.load(open("site/data.json"))["current"]["season"])')
+          python src/fetch_lines.py "$SEASON" data/lines.json
+          python src/build_bracket.py site "data/espn/cfb_schedule_$SEASON.parquet" data/games.csv data/lines.json
+
       - name: Draft posts for new finals
         env:
           GAMES: ${{ inputs.games }}

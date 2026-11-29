@@ -169,6 +169,59 @@ a.tm:hover{text-decoration-color:var(--accent);text-decoration-thickness:1.5px}
 .t-games .sub2 span{white-space:nowrap}
 .t-games .sub2 .gap{margin-left:0;margin-right:var(--space-4)}
 
+/* Rankings with the math (the Top 25 card on the site): Win/Loss + Opp. strength + Margin + Venue = Team Rating */
+.t-rank.math th{white-space:normal;line-height:1.15;vertical-align:bottom}
+.t-rank.math td.pt{color:var(--muted)}
+.t-rank.math td.rt{color:var(--accent);font-family:var(--font-display);font-weight:700;font-size:19px}
+.t-rank.math .eq{color:var(--muted);font-family:var(--font-body);font-weight:400;font-size:14px;margin-right:var(--space-6)}
+.t-rank.math td.mv .gap{margin-left:0}
+.mline{display:none}
+.mathnote{margin:0;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-10) var(--space-14)}
+.mathnote b{color:var(--ink);font-weight:600}
+
+/* A team's Team Rating as its parts: Win/Loss + Opp. strength + Margin + Venue = Team Rating */
+.mathstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-8)}
+.mathstrip div{background:var(--chip);border-radius:var(--radius-md);padding:var(--space-8) var(--space-10);display:flex;flex-direction:column;gap:2px}
+.mathstrip b{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.mathstrip span{font-size:12px;color:var(--muted)}
+.mathstrip .eqc{background:var(--accent)}
+.mathstrip .eqc b,.mathstrip .eqc span{color:var(--accent-ink)}
+/* One game's math under its name on a team page */
+.gmath{display:flex;flex-wrap:wrap;gap:0 var(--space-8);color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.gmath span{white-space:nowrap}
+.t-games td.gr{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--accent)}
+
+/* The Projected CFP Bracket page: the posted card's look, drawn in HTML. A dark field-green panel, each
+   team on a bar in its main color with its logo (the bracket is one of the places team colors and logos
+   appear, docs/BRAND.md); first round on the left, quarterfinals on the right, visitor over home. */
+.bk{background:linear-gradient(#153a27,#0a1f15);border-radius:var(--radius-lg);padding:var(--space-16);color:#fff;display:flex;flex-direction:column;gap:var(--space-14)}
+.bk-heads{display:grid;grid-template-columns:1fr 34px 1fr;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#c4decf}
+.bk-heads span:last-child{grid-column:3}
+.bk-group{display:grid;grid-template-columns:1fr 34px 1fr;align-items:stretch}
+.bk-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bk-group + .bk-group{margin-top:var(--space-16)}
+.page.wide{max-width:1100px}
+.bk-row{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:var(--space-6)}
+.bk-seed{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+a.bk-bar{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:var(--space-8);min-height:52px;padding:6px 12px 6px 6px;border-radius:var(--radius-md);color:#fff;text-decoration:none;min-width:0}
+a.bk-bar:hover{filter:brightness(1.12)}
+a.bk-bar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bk-logo{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bk-logo img{width:26px;height:26px;object-fit:contain}
+.bk-name{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.05;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-name small{display:block;font-family:var(--font-body);font-weight:500;font-size:11.5px;text-transform:none;opacity:.82;overflow:hidden;text-overflow:ellipsis}
+.bk-rt{font-family:var(--font-display);font-weight:600;font-size:22px;font-variant-numeric:tabular-nums}
+.bk-slot{min-height:52px;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);display:flex;align-items:center;padding:0 14px;color:#c4decf;font-size:14px}
+/* The bracket line: each pair to a shared upright, then straight across into the gap between the
+   quarterfinal's two rows (the rows are 52px with a 6px gap, so the pair's centers sit 26px in). */
+.bk-wire{position:relative}
+.bk-wire::before{content:"";position:absolute;left:0;width:16px;top:26px;bottom:26px;border:2px solid #567f68;border-left:0;border-radius:0 3px 3px 0}
+.bk-wire::after{content:"";position:absolute;left:16px;right:0;top:calc(50% - 1px);height:2px;background:#567f68}
+.bk-then{display:none;margin:0;font-size:12px;color:#c4decf}
+.bk-out{display:grid;grid-template-columns:auto 1fr;gap:var(--space-10);align-items:center;margin-top:var(--space-20);padding-top:var(--space-16);border-top:1px solid rgba(255,255,255,.12)}
+.bk-outlab{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#c4decf;width:64px;line-height:1.2}
+.bk-outbars{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
+
 /* Poll comparison cells: the poll's rank, then how far TrueCFB is from it */
 .pr{display:inline-block;min-width:2ch}
 
@@ -200,16 +253,40 @@ svg.chart{width:100%;height:auto;display:block;max-width:560px}
   h1{font-size:29px}
   th,td{padding:7px 7px}
   .quick{grid-template-columns:repeat(2,1fr)}
+  .mathstrip{grid-template-columns:repeat(2,1fr)}
+  .mathstrip .eqc{grid-column:1/-1}
   .calc{grid-template-columns:1fr}
   .site-head .in{padding-bottom:var(--space-8);gap:var(--space-4) var(--space-16)}
   .site-head .wordmark{font-size:26px}
   .site-nav{width:100%;gap:0 var(--space-14)}
   .site-nav a{font-size:15px;letter-spacing:.04em}
+  /* The bracket on a phone: each pair, then "Winner plays" and the bye team, one column. */
+  .bk{padding:var(--space-12)}
+  .bk-heads{display:none}
+  .bk-group{grid-template-columns:1fr;gap:6px}
+  .bk-wire{display:none}
+  .bk-qf .bk-row:first-child{display:none}
+  .bk-qf{flex-direction:column-reverse}
+  .bk-then{display:block;padding-left:36px}
+  .bk-group + .bk-group{margin-top:var(--space-20)}
+  .bk-name small{white-space:normal}
+  .bk-out{grid-template-columns:1fr}
+  .bk-outlab{width:auto}
+  .bk-outbars{grid-template-columns:1fr}
+  /* The rankings with the math on a phone: the four parts fold into one line under the team, the move
+     column folds away, and the poll's own rank is left out. */
+  .t-rank.math .pt,.t-rank.math .mv,.t-rank.math .eq{display:none}
+  .t-rank.math .mline{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .t-rank.math .rec{margin-left:var(--space-4)}
+  .t-rank.math .pr{display:none}
+  .t-rank.math .gap{margin-left:0}
   /* Six columns on a phone: the record drops under the name and the poll's own rank is left out. */
   .t-rank.six .rec{display:block;margin-left:0}
   .t-rank.six .pr{display:none}
   .t-rank.six .gap{margin-left:0}
   .t-games th,.t-games td{padding-left:5px;padding-right:5px}
+  .t-games td.gr{font-size:16px}
+  .gmath{gap:0 var(--space-6)}
   .t-games th:first-child,.t-games td:first-child{padding-left:0}
   .t-games th:last-child,.t-games td:last-child{padding-right:0}
 }
