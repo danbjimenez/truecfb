@@ -284,7 +284,7 @@ def render(snap):
     SEED_L, BAR_L, BAR_W = 92, 100, 404                    # first round
     SEED_R, QBAR_L = 688, 698                              # quarterfinals
     QBAR_W = W - 48 - QBAR_L
-    BH, GAP, PAIR_GAP, TOP = 42, 6, 13, 144
+    BH, GAP, PAIR_GAP, TOP = 42, 6, 10, 140
     head = font("body", 600, 13)
     for x, text in ((BAR_L, "FIRST ROUND · at the higher seed"), (QBAR_L, "QUARTERFINALS")):
         d.text(P(x, 128), text, font=head, fill=SOFT, anchor="lm")
@@ -343,7 +343,7 @@ def render(snap):
     d = ImageDraw.Draw(img)
 
     # The first two out, on bars of their own under the bracket
-    out_y = last_bottom + 14
+    out_y = last_bottom + 42                # well clear of the bracket, so it does not read as part of it
     if snap.get("first_out"):
         d.text(P(SEED_L, out_y + BH / 2 - 7), "FIRST", font=font("body", 600, 12), fill=SOFT, anchor="rm")
         d.text(P(SEED_L, out_y + BH / 2 + 7), "TWO OUT", font=font("body", 600, 12), fill=SOFT, anchor="rm")
@@ -352,8 +352,8 @@ def render(snap):
             bar(BAR_L + j * (OW + 12), out_y, OW, t)
 
     # Footer: the CFP's rules in one line, the wordmark and the address
-    d.line([P(48, 638), P(W - 48, 638)], fill=WIRE, width=S)
-    fy = 657
+    d.line([P(48, 641), P(W - 48, 641)], fill=WIRE, width=S)
+    fy = 659
     wf = font("display", 700, 24)
     d.text(P(48, fy), "True", font=wf, fill=(255, 255, 255), anchor="lm")
     tx = 48 + tl("True", wf)
