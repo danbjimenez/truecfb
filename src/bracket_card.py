@@ -168,11 +168,6 @@ def by_seed(snap):
     return {t["seed"]: t for t in snap["teams"]}
 
 
-def matchup_rating(a, b):
-    """The pot the two teams would split: 100 plus both strengths, the two Team Ratings added together."""
-    return a["rating"] + b["rating"]
-
-
 def when(snap):
     return T25.when(snap)
 
@@ -335,15 +330,12 @@ def render(snap):
                             outline=(255, 255, 255, 60), width=S)
         d.text(P(QBAR_L + 16, y0 + BH / 2), f"Winner of {hi}-{lo}", font=font("body", 500, 15), fill=SOFT, anchor="lm")
         seed(SEED_R, y1, BYE[(hi, lo)]); bar(QBAR_L, y1, QBAR_W, s[BYE[(hi, lo)]])
-        # Bracket lines from the pair to the winner's slot, with the game's Matchup Rating
+        # Bracket lines from the pair to the winner's slot
         xa, xm = BAR_L + BAR_W, BAR_L + BAR_W + 26
         ya, yb, yw = y0 + BH / 2, y1 + BH / 2, y0 + BH / 2
         wire([(xa, ya), (xm, ya)]); wire([(xa, yb), (xm, yb)]); wire([(xm, ya), (xm, yb)])
         mid = (ya + yb) / 2
         wire([(xm, mid), (xm + 22, mid), (xm + 22, yw), (QBAR_L, yw)])
-        d.text(P(xm + 34, mid + 1), "Matchup Rating", font=font("body", 500, 11), fill=SOFT, anchor="lm")
-        d.text(P(xm + 34, mid + 15), f"{matchup_rating(s[hi], s[lo]):.1f}", font=font("display", 600, 18),
-               fill=(255, 255, 255), anchor="lm")
 
     img.paste(over, (0, 0), over)
     d = ImageDraw.Draw(img)
