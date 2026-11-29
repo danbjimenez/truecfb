@@ -13,8 +13,8 @@ The rules (CFP Management Committee, 23 Jan 2026; still 12 teams):
 "The ranking" here is TrueCFB's, at the site's current point. A conference title game that has been played
 counts its real winner (the engine has already rated it). One not yet played is settled, for the bracket
 only, by the TrueCFB rank going in: the higher-ranked team is taken as champion (Dan, 29 Nov 2026). No rating
-or rank is changed for that: TrueCFB does not predict ratings. A title game with an opponent not yet set
-leaves that conference without a champion, and the card says so. No team wins anything past the first
+or rank is changed for that: TrueCFB does not predict ratings; the card labels that team "SEC champion if
+it wins". A title game with an opponent not yet set leaves that conference without a champion. No team wins anything past the first
 round on the card: it shows the field and the matchups, not picks.
 
 Everything is drawn from snapshot(), so the same snapshot always gives the same image and text. The bot
@@ -142,7 +142,7 @@ def snapshot(site_dir, espn_path, games_csv):
         if tag in POWER or (tag and tag != "Notre Dame"):
             conf = info[t]["conf"]
             how = next((champs[c][1] for c in champs if champs[c][0] == t), None)
-            tag = f"{SHORT[conf]} champion" + ("*" if how == "assumed" else "")
+            tag = f"{SHORT[conf]} champion" + (" if it wins" if how == "assumed" else "")
         elif tag is None:
             tag = "At-large"
         else:
@@ -325,43 +325,33 @@ def render(snap):
         # First round: the visitor (lower seed) on top, the home team (higher seed) below
         seed(SEED_L, y0, lo); bar(BAR_L, y0, BAR_W, s[lo])
         seed(SEED_L, y1, hi); bar(BAR_L, y1, BAR_W, s[hi])
-        # Quarterfinal: the first-round winner's slot on top, the bye team below, level with the pair
-        o.rounded_rectangle([*P(QBAR_L, y0), *P(QBAR_L + QBAR_W, y0 + BH)], radius=8 * S, fill=SLOT,
-                            outline=(255, 255, 255, 60), width=S)
-        d.text(P(QBAR_L + 16, y0 + BH / 2), f"Winner of {hi}-{lo}", font=font("body", 500, 15), fill=SOFT, anchor="lm")
-        seed(SEED_R, y1, BYE[(hi, lo)]); bar(QBAR_L, y1, QBAR_W, s[BYE[(hi, lo)]])
-        # Bracket lines from the pair to the winner's slot
-        xa, xm = BAR_L + BAR_W, BAR_L + BAR_W + 26
-        ya, yb, yw = y0 + BH / 2, y1 + BH / 2, y0 + BH / 2
-        wire([(xa, ya), (xm, ya)]); wire([(xa, yb), (xm, yb)]); wire([(xm, ya), (xm, yb)])
+        # Quarterfinal: the first-round winner's slot centered on the pair, so the bracket line runs straight
+        # across to it, and the bye team below
+        ya, yb = y0 + BH / 2, y1 + BH / 2
         mid = (ya + yb) / 2
-        wire([(xm, mid), (xm + 22, mid), (xm + 22, yw), (QBAR_L, yw)])
+        ys = mid - BH / 2
+        o.rounded_rectangle([*P(QBAR_L, ys), *P(QBAR_L + QBAR_W, ys + BH)], radius=8 * S, fill=SLOT,
+                            outline=(255, 255, 255, 60), width=S)
+        d.text(P(QBAR_L + 16, mid), f"Winner of {hi}-{lo}", font=font("body", 500, 15), fill=SOFT, anchor="lm")
+        yq = ys + BH + GAP
+        seed(SEED_R, yq, BYE[(hi, lo)]); bar(QBAR_L, yq, QBAR_W, s[BYE[(hi, lo)]])
+        last_bottom = yq + BH
+        # Bracket lines: each team to a shared upright, then one straight line across to the winner's slot
+        xa, xm = BAR_L + BAR_W, BAR_L + BAR_W + 30
+        wire([(xa, ya), (xm, ya)]); wire([(xa, yb), (xm, yb)]); wire([(xm, ya), (xm, yb)])
+        wire([(xm, mid), (QBAR_L, mid)])
 
     img.paste(over, (0, 0), over)
     d = ImageDraw.Draw(img)
 
     # The first two out, on bars of their own under the bracket
-    out_y = TOP + 4 * (2 * BH + GAP) + 3 * PAIR_GAP + 12
+    out_y = last_bottom + 14
     if snap.get("first_out"):
         d.text(P(SEED_L, out_y + BH / 2 - 7), "FIRST", font=font("body", 600, 12), fill=SOFT, anchor="rm")
         d.text(P(SEED_L, out_y + BH / 2 + 7), "TWO OUT", font=font("body", 600, 12), fill=SOFT, anchor="rm")
         OW = (W - 48 - BAR_L - 12) / 2
         for j, t in enumerate(snap["first_out"]):
             bar(BAR_L + j * (OW + 12), out_y, OW, t)
-
-    # Notes: what was assumed and what is not set
-    foot = []
-    if snap["assumed"]:
-        foot.append("* Title game not yet played: the higher-ranked team is taken as champion. No rating is changed.")
-    if snap["notes"]:
-        foot.append(". ".join(snap["notes"]) + ".")
-    f = font("body", 400, 12)
-    yy = out_y + BH + 14 if snap.get("first_out") else 596
-    for line in foot[:2]:
-        while tl(line, f) > W - 96 and len(line) > 20:
-            line = line.rsplit(" ", 1)[0] + " …"
-        d.text(P(48, yy), line, font=f, fill=SOFT, anchor="lm")
-        yy += 16
 
     # Footer: the CFP's rules in one line, the wordmark and the address
     d.line([P(48, 638), P(W - 48, 638)], fill=WIRE, width=S)

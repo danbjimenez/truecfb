@@ -53,8 +53,8 @@ def test_field_and_seeds():
     tags = {t["team"]: t["tag"] for t in snap["teams"]}
     assert len(seeds) == 12 and BR.key(snap) == 20260013
     # Champions: S1 (higher rank, assumed), B4 (won, though ranked below B2), A1, X2 (assumed), P1 best other champ
-    assert tags["S1"] == "SEC champion*" and tags["B4"] == "Big Ten champion" and tags["A1"] == "ACC champion*"
-    assert tags["X2"] == "Big 12 champion*" and tags["P1"] == "Pac-12 champion*" and tags["Notre Dame"] == "Notre Dame, top 12"
+    assert tags["S1"] == "SEC champion if it wins" and tags["B4"] == "Big Ten champion" and tags["A1"] == "ACC champion if it wins"
+    assert tags["X2"] == "Big 12 champion if it wins" and tags["P1"] == "Pac-12 champion if it wins" and tags["Notre Dame"] == "Notre Dame, top 12"
     # Seeds follow the ranking: Notre Dame #4 gets a bye; A1 (#13) and P1 (#14) take the bottom seeds
     assert [seeds[k] for k in (1, 2, 3, 4)] == ["S1", "S2", "B1", "Notre Dame"]
     assert seeds[11] == "A1" and seeds[12] == "P1"
