@@ -5,7 +5,7 @@
   const PAIRS = [[5, 12], [8, 9], [6, 11], [7, 10]], BYE = {"5-12": 4, "8-9": 1, "6-11": 3, "7-10": 2};
 
   function bar(B, t, seeded){
-    const sub = t.wins + "-" + t.losses + (seeded ? " · " + esc(t.tag) + (t.rank !== t.seed ? " · TrueCFB #" + t.rank : "") : " · TrueCFB #" + t.rank);
+    const sub = t.wins + "-" + t.losses + " · " + (seeded ? esc(t.tag) + (t.rank !== t.seed ? " · TrueCFB #" + t.rank : "") : "TrueCFB #" + t.rank);
     return '<a class="bk-bar" href="' + teamHref(t.team) + '" style="background:' + (B.bars[t.team] || "#3c5a4a") + '">' +
       '<span class="bk-logo"><img src="/logos/' + B.slugs[t.team] + '.png" alt="" width="26" height="26" loading="lazy" onerror="this.remove()"></span>' +
       '<span class="bk-name">' + esc(t.team) + "<small>" + sub + "</small></span>" +
@@ -34,6 +34,13 @@
     $("b-out").innerHTML = B.first_out.length ? '<span class="bk-outlab">First two out</span><div class="bk-outbars">' +
       B.first_out.map(t => bar(B, t, false)).join("") + "</div>" : "";
     $("b-box").hidden = false;
+
+    // The field, seed by seed: on a phone the bars keep only the name, so record and how each team got in are here.
+    $("b-field").innerHTML = B.teams.map(t => '<tr><td class="rk">' + t.seed + "</td><td>" + teamLink(t.team) + '<span class="rec">' + t.wins + "-" + t.losses +
+      "</span></td><td>" + esc(t.tag) + "</td><td>" + t.rank + '</td><td class="rt">' + t.rating.toFixed(1) + "</td></tr>").join("") +
+      B.first_out.map((t, i) => '<tr class="out"><td class="rk"></td><td>' + teamLink(t.team) + '<span class="rec">' + t.wins + "-" + t.losses +
+        "</span></td><td>" + (i ? "Second" : "First") + " team out</td><td>" + t.rank + '</td><td class="rt">' + t.rating.toFixed(1) + "</td></tr>").join("");
+    $("b-field-box").hidden = false;
 
     if(B.projected.length){
       $("b-proj").hidden = false;
