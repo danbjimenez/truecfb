@@ -18,6 +18,11 @@
           "TrueCFB vs the CFP ranking" post (cfp_card.py) and writes its id to <bot_dir>/new.txt. The
           id is season * 100 + the ranking's week (202613), which can never be a game id, so the same
           Telegram buttons and post-to-x.yml handle it.
+  bracket: bot_drafts.py bracket <site_dir> <espn_schedule.parquet> <games.csv> <lines.json> <bot_dir>
+          When the site's current point is a finished week and conference title games are on the schedule,
+          drafts the "TrueCFB Projected CFP Bracket" (bracket_card.py: the CFP's selection rules on the TrueCFB ranking,
+          with unplayed title games projected as wins for the higher-ranked team by the betting spread) and adds its id
+          to <bot_dir>/new.txt. Id: season * 10000 + the week (20260013). It waits for Dan's tap.
   top25:  bot_drafts.py top25 <site_dir> <bot_dir>
           When the site's current point is a finished week with no draft yet, drafts the weekly "TrueCFB
           Top 25" post (top25_card.py) and adds its id to <bot_dir>/new.txt (run it after cfp, which starts
@@ -41,6 +46,7 @@ import game_impact as GI  # noqa: E402
 import card as CARD  # noqa: E402
 import cfp_card as CFP  # noqa: E402
 import top25_card as T25  # noqa: E402
+import bracket_card as BR  # noqa: E402
 
 KEEP_DRAFTS = 400        # drafts kept in drafts.json (about five Saturdays)
 SEND_TRIES = 4           # tries per draft when Telegram is busy (waits as asked, up to a minute each)
@@ -109,6 +115,8 @@ def image(d):
         return CFP.render(d["cfp"])
     if d.get("kind") == "top25":
         return T25.render(d["top25"])
+    if d.get("kind") == "bracket":
+        return BR.render(d["bracket"])
     return CARD.render(d["impact"])
 
 
@@ -150,10 +158,35 @@ def draft_cfp(site_dir, data_dir, polls_dir, bot_dir):
 
 def auto_ok(d, today=None):
     """A game result recent enough to post without a tap. A backlog after an outage, or a CFP card, is not."""
-    if d.get("kind") in ("cfp", "top25") or not d.get("impact") or not d.get("day"):
+    if d.get("kind") in ("cfp", "top25", "bracket") or not d.get("impact") or not d.get("day"):
         return False
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
     return 0 <= (today - date.fromisoformat(d["day"])).days <= AUTO_DAYS
+
+
+def add_draft(bot_dir, key, entry):
+    """Save a draft (unless one with this id exists or was posted) and add its id to new.txt."""
+    drafts = load(os.path.join(bot_dir, "drafts.json"), {})
+    if key in drafts or key in load(os.path.join(bot_dir, "posted.json"), {}):
+        print(f"draft {key} already made")
+        return
+    drafts[key] = dict(entry, length=GI.weighted_length(entry["post"]),
+                       created=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    save(os.path.join(bot_dir, "drafts.json"), drafts)
+    path = os.path.join(bot_dir, "new.txt")
+    ids = [x for x in open(path).read().split() if x] if os.path.exists(path) else []
+    with open(path, "w") as f:
+        f.write("\n".join(ids + [key]))
+    print(f"--- draft {key} ({drafts[key]['length']} of {GI.MAX_POST})\n{entry['post']}\n")
+
+
+def draft_bracket(site_dir, espn_path, games_csv, lines_path, bot_dir):
+    snap = BR.snapshot(site_dir, espn_path, games_csv, lines_path) if os.path.exists(espn_path) else None
+    if snap is None:
+        print("no bracket at the current point (not a finished week, or no title games on the schedule)")
+        return
+    add_draft(bot_dir, str(BR.key(snap)), {"kind": "bracket", "post": BR.post_text(snap), "alt": BR.alt_text(snap),
+                                           "label": f"Projected CFP Bracket, {BR.when(snap)}", "bracket": snap})
 
 
 def draft_top25(site_dir, bot_dir):
@@ -269,6 +302,8 @@ def main():
         draft(games_csv, src_dir, int(season), bot_dir, site_dir, given)
     elif cmd == "cfp":
         draft_cfp(*sys.argv[2:6])
+    elif cmd == "bracket":
+        draft_bracket(*sys.argv[2:7])
     elif cmd == "top25":
         draft_top25(*sys.argv[2:4])
     elif cmd == "send":

@@ -1,12 +1,12 @@
 """TrueCFB X bot: post one draft to X as @truecfb, with its result card, then confirm in Telegram.
-Game results are posted on their own (game-final.yml starts this); CFP and Top 25 cards after Dan taps "Post to X".
+Game results are posted on their own (game-final.yml starts this); CFP, Top 25 and bracket cards after Dan taps "Post to X".
 
 Usage: bot_post.py <bot_dir> <game_id> [telegram_message_id]
 Needs X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, the @truecfb account)
 and, for the confirmation, TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
 
 The text posted is the draft saved in <bot_dir>/drafts.json, exactly as the engine wrote it, and the
-card is drawn again from the same saved numbers (card.py; cfp_card.py or top25_card.py for those drafts), so it is the image shown in Telegram; its alt
+card is drawn again from the same saved numbers (card.py; cfp_card.py, top25_card.py or bracket_card.py for those drafts), so it is the image shown in Telegram; its alt
 text carries every number in words. Nothing typed into Telegram can change either. A game that is already in <bot_dir>/posted.json is never posted again.
 """
 import json
@@ -99,7 +99,7 @@ def main():
     auth = OAuth1(os.environ["X_API_KEY"], os.environ["X_API_SECRET"],
                   os.environ["X_ACCESS_TOKEN"], os.environ["X_ACCESS_SECRET"])
     body = {"text": d["post"]}
-    if d.get("impact") or d.get("cfp") or d.get("top25"):
+    if d.get("impact") or d.get("cfp") or d.get("top25") or d.get("bracket"):
         try:
             body["media"] = {"media_ids": [upload_card(auth, d)]}
         except Exception as err:
