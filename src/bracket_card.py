@@ -325,18 +325,16 @@ def render(snap):
         # First round: the visitor (lower seed) on top, the home team (higher seed) below
         seed(SEED_L, y0, lo); bar(BAR_L, y0, BAR_W, s[lo])
         seed(SEED_L, y1, hi); bar(BAR_L, y1, BAR_W, s[hi])
-        # Quarterfinal: the first-round winner's slot centered on the pair, so the bracket line runs straight
-        # across to it, and the bye team below
+        # Quarterfinal, level with the pair (Dan: the two columns stay in step): the first-round winner's slot
+        # on top, the bye team below. The bracket line runs straight across into the gap between the two.
         ya, yb = y0 + BH / 2, y1 + BH / 2
         mid = (ya + yb) / 2
-        ys = mid - BH / 2
-        o.rounded_rectangle([*P(QBAR_L, ys), *P(QBAR_L + QBAR_W, ys + BH)], radius=8 * S, fill=SLOT,
+        o.rounded_rectangle([*P(QBAR_L, y0), *P(QBAR_L + QBAR_W, y0 + BH)], radius=8 * S, fill=SLOT,
                             outline=(255, 255, 255, 60), width=S)
-        d.text(P(QBAR_L + 16, mid), f"Winner of {hi}-{lo}", font=font("body", 500, 15), fill=SOFT, anchor="lm")
-        yq = ys + BH + GAP
-        seed(SEED_R, yq, BYE[(hi, lo)]); bar(QBAR_L, yq, QBAR_W, s[BYE[(hi, lo)]])
-        last_bottom = yq + BH
-        # Bracket lines: each team to a shared upright, then one straight line across to the winner's slot
+        d.text(P(QBAR_L + 16, ya), f"Winner of {hi}-{lo}", font=font("body", 500, 15), fill=SOFT, anchor="lm")
+        seed(SEED_R, y1, BYE[(hi, lo)]); bar(QBAR_L, y1, QBAR_W, s[BYE[(hi, lo)]])
+        last_bottom = y1 + BH
+        # Bracket lines: each team to a shared upright, then one straight line across at the pair's middle
         xa, xm = BAR_L + BAR_W, BAR_L + BAR_W + 30
         wire([(xa, ya), (xm, ya)]); wire([(xa, yb), (xm, yb)]); wire([(xm, ya), (xm, yb)])
         wire([(xm, mid), (QBAR_L, mid)])
