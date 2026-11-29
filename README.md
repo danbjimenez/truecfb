@@ -3,7 +3,7 @@
 Every FBS team rated on results alone. Every game counts. Open source formula.
 
 - Site: [truecfb.com](https://truecfb.com)
-- Formula: 2026.3, 28 November 2026 (versions are numbered year.release; 2026.1 was released as v1.0 on 21 November 2026)
+- Formula: 2026.4, 29 November 2026 (versions are numbered year.release; 2026.1 was released as v1.0 on 21 November 2026)
 - Covers every FBS season from 2014 to now
 
 TrueCFB measures the season that was played. It does not predict games. It knows nothing about a team except its results: no reputation, no recruiting rankings, no preseason poll.
@@ -14,10 +14,10 @@ TrueCFB measures the season that was played. It does not predict games. It knows
 2. Add your opponent's **strength**, win or lose. Strength is how far a team is rated above or below 50: its Team Rating minus 50. An FCS opponent counts as a 25, so its strength is −25.
 3. Add 1 point for every 4 points you win by, up to a 40-point margin (+10). A loss takes off the same: 1 point for every 4 points you lose by, down to −10. A 14-point win adds 3.5. Overtime games count by their final score.
 4. Add 3 on the road, subtract 3 at home, nothing at a neutral site.
-5. Keep the result between 0 and 100. That is the team's **Game Rating**. A **Team Rating** is the average of its Game Ratings.
+5. Add it up. That is the team's **Game Rating**: most fall between 0 and 100, and a big road win over the very best team can pass 100. A **Team Rating** is the average of its Game Ratings.
 6. Every game has a **Matchup Rating**: 100 plus both teams' strengths, which is the same as the two Team Ratings added together. Two average teams make a 100. The two best teams make about 155. It is the pot the two teams split: rules 1, 3 and 4 divide the 100 between the winner and the loser, and each team takes the other team's strength.
 
-In short: **Game Rating = win 70 (or loss 30) + opponent's strength + margin + venue**, kept between 0 and 100.
+In short: **Game Rating = win 70 (or loss 30) + opponent's strength + margin + venue**. Nothing else.
 
 A **Conference Rating** is the plain average of its members' Team Ratings. It is published, not used as an input.
 
@@ -48,7 +48,7 @@ Bowl and playoff games are rated like any other game, with no extra points (sinc
 | Venue | 3 (road +, home −, neutral 0) |
 | Opponent strength | opponent's rating − 50 |
 | FCS opponent rating | 25 |
-| Game Rating limits | 0 to 100 |
+| Game Rating | The sum of the parts above, with no limit (2026.1 to 2026.3 kept it between 0 and 100) |
 | Postseason games | Rated like any other game; conference title games, bowls and playoff games earn no extra points |
 | Season start | Every team at 50; nothing carries over from last season |
 | Head-to-head window | 1.0 rating point, neighbors only, end of season only |
@@ -64,11 +64,11 @@ Bowl and playoff games are rated like any other game, with no extra points (sinc
 | Game | Game Rating |
 |---|---|
 | Typical win over an average team (by 14), neutral site | 73.5 |
-| Beat the best team on the road by a lot | 100 |
+| Beat the best team on the road by a lot | 109.3 |
 | Beat the worst team at home by 1 | 35 |
 | Typical loss to an average team (by 14) | 26.5 |
 | Lose to the best team on the road by 1 | 59 |
-| Lose to the worst team at home by a lot | 0 |
+| Lose to the worst team at home by a lot | −15.3 |
 
 ## How it compares with the committee
 
@@ -112,6 +112,7 @@ The rules and numbers are fixed like a rulebook. They are not tuned to playoff r
 | 2026.1 | 21 Nov 2026 | First public version (released as v1.0). |
 | 2026.2 | 27 Nov 2026 | Margin is 1 point for every 4 points of final margin, up to 40 (2026.1 used the share of 2014 to 2025 games decided by fewer points, which gave a similar curve). Overtime games count by their final score (2026.1 counted them as a 1-point margin). Venue is 3 (2026.1 used the measured 2.86; on the new scale it measures 2.75). The opponent's "bonus" is renamed strength. Every season re-run. |
 | 2026.3 | 28 Nov 2026 | Every game counts the same: bowl and playoff games earn no extra points (2026.1 and 2026.2 added 10 for a bowl, 15 for a playoff game and up to 40 more for the winner). Every team starts each season at 50 with nothing carried over (before, last season's final rating filled in for each of a team's first 6 games). Exact ties are ordered by name, so every computer gives the same order. Every season re-run; the 2026 ranking after week 14 is unchanged. |
+| 2026.4 | 29 Nov 2026 | No 0 to 100 limit: a Game Rating is exactly win/loss + opponent strength + margin + venue (before, a result above 100 or below 0 was kept at 100 or 0; under 2026.3 that touched 19 of 21,111 Game Ratings above 100 and 66 below 0). Every season re-run; top ratings move 0.3 at most, and 0 to 4 top-25 teams per season trade places with a neighbor (2020, already unreliable, moves more). |
 
 Before the public release the formula went through two drafts, numbered 1.0 and 1.1 while it was being built. Older commits use those numbers; they are not releases. The first draft set the opponent's strength (then called the bonus) at 0.9 × (rating − 50). The second set it at the full value, and that second draft is what was released as v1.0 (now called 2026.1).
 

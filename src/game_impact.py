@@ -90,10 +90,8 @@ def impact(asof, game_id, F, V, teams):
             line = gd[gd.team == team].iloc[0]
             b, a = float(before_tab.rating[team]), float(after_tab.rating[team])
             base = 70.0 if line.margin > 0 else 30.0
-            before_limit = float(line.raw + line.venue + E.OPP_WEIGHT * (line.opp_rating - 50.0))
             side.update({"parts": {"result": base, "strength": round(float(E.OPP_WEIGHT * (line.opp_rating - 50.0)), 1),
-                                   "margin": float(line.raw - base), "venue": float(line.venue),
-                                   "limit": round(min(max(before_limit, 0.0), 100.0) - before_limit, 2)},
+                                   "margin": float(line.raw - base), "venue": float(line.venue)},
                          "record": [int(after_tab.wins[team]), int(after_tab.losses[team])],
                          "game_rating_pct": _pct(det.game_rating.to_numpy(), float(line.game_rating)),
                          "game_rating": round(float(line.game_rating), 1),
@@ -104,9 +102,10 @@ def impact(asof, game_id, F, V, teams):
             side.update({"rating": E.FCS_RATING, "bonus": E.FCS_RATING - 50.0})
         sides.append(side)
 
-    # The Matchup Rating, as the site shows it: 100 plus both strengths (at today's ratings). Without the
-    # 0-100 limit the two Game Ratings add up to it exactly: margin and venue move points from one side
-    # to the other. (Results saved before 2026.3 also carry postseason points; card.py still draws them.)
+    # The Matchup Rating, as the site shows it: 100 plus both strengths (at today's ratings). The two Game
+    # Ratings add up to it exactly (since 2026.4, with no 0-100 limit): margin and venue move points from one
+    # side to the other. (Results saved before 2026.3 also carry postseason points, and before 2026.4 a
+    # limit; card.py still draws both.)
     matchup = 100.0 + E.OPP_WEIGHT * (sides[0]["bonus"] + sides[1]["bonus"])
 
     # The ripple: every other team's change, and who each team played before this game.

@@ -5,9 +5,9 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 ## Words
 
 - **The name is always written TrueCFB**: capital T, lowercase "rue", capital CFB. Everywhere: titles, headings, labels, navigation, body text, posts and cards. Never all capitals, even inside a heading that is otherwise uppercase by style (the stylesheet's `.nm` class keeps the name's capitals).
-- **The version is written 2026.3**: year.release, no "v" (2026.1 was released as "v1.0"), in copy, code and docs.
+- **The version is written 2026.4**: year.release, no "v" (2026.1 was released as "v1.0"), in copy, code and docs.
 - **Every TrueCFB number is a rating, never a score.** "Score" only means points on the scoreboard (28-20).
-  - **Game Rating**: what one team earns for one game, 0 to 100.
+  - **Game Rating**: what one team earns for one game, usually 0 to 100 (no limit since 2026.4).
   - **Team Rating**: the average of a team's Game Ratings.
   - **Conference Rating**: the plain average of its members' Team Ratings.
   - **Matchup Rating**: the pot the two teams in a game split, 100 plus both teams' strengths.
@@ -43,7 +43,7 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 1200 × 675, drawn by `src/card.py` from the game's `game_impact` result (designed 27 Nov 2026):
 - **Scoreboard band** (field green): visitor on the left, home on the right, each with logo, name, record and score; the loser's score faded; FINAL (OT) and the date between.
 - **Matchup Rating:** the two Team Ratings as a sum with small logos, "55.2 + 65.6 = 120.8", one decimal so it adds up, and its percentile among the season's FBS games. Postseason points are added as their own term.
-- **Game Rating:** the two Game Ratings as compared values (higher blue, lower orange) with their percentile among the season's Game Ratings, a split bar, and under each team its sum in rule order: win or loss + opponent + margin + venue (+ postseason, and the 0 to 100 limit when it applied), each number over a small label.
+- **Game Rating:** the two Game Ratings as compared values (higher blue, lower orange) with their percentile among the season's Game Ratings, a split bar, and under each team its sum in rule order: win or loss + opponent + margin + venue (+ postseason or the 0 to 100 limit on results saved before 2026.3 / 2026.4), each number over a small label.
 - **Team Rating:** before, change chip, → after.
 - **TrueCFB rank:** before → after, the new rank in blue or orange, with a ▲/▼ chip.
 - Section labels sit in the center column, between the two teams; the visitor's numbers are flush left, the home team's flush right; 1px rules between sections; wordmark and truecfb.com in the footer.

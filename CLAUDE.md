@@ -1,6 +1,6 @@
 # TrueCFB: working notes for Claude
 
-TrueCFB is Dan Jimenez's open-source college football ranking: every FBS team rated on results alone, with a public, deterministic formula (2026.3, 28 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
+TrueCFB is Dan Jimenez's open-source college football ranking: every FBS team rated on results alone, with a public, deterministic formula (2026.4, 29 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
 
 Read before changing things:
 - `README.md`: the rules, exact definitions, anchor games, how to run it.
@@ -10,8 +10,8 @@ Read before changing things:
 
 ## Rules that never bend
 
-- **The formula is fixed at 2026.3.** No change to a rule or a number without a new version, recorded in the README's version history, with every season re-run. Display, data plumbing and site work are not formula changes, but must leave every published number unchanged; check that before calling it done.
-- **Write the name TrueCFB** (never all capitals) and the version as **2026.3** (year.release, no "v"; code reads it from `engine.VERSION`).
+- **The formula is fixed at 2026.4.** No change to a rule or a number without a new version, recorded in the README's version history, with every season re-run. Display, data plumbing and site work are not formula changes, but must leave every published number unchanged; check that before calling it done.
+- **Write the name TrueCFB** (never all capitals) and the version as **2026.4** (year.release, no "v"; code reads it from `engine.VERSION`).
 - **Rating, never score.** Game Rating (one team, one game), Team Rating, Conference Rating, Matchup Rating (the pot two teams split). "Score" means points on the scoreboard only.
 - **Blind to the jersey:** nothing but results goes into a rating. No mascots; team logos only beside team names on the result card (Dan, 27 Nov 2026); team colors only as each team's line on the Top 25 chart and the CFP comparison card. Blue = higher, orange = lower; never red/green as a verdict (the better/worse standard is in `docs/BRAND.md`).
 - **Every number in a post or card comes from the engine.** Result posts and cards use fixed templates. Replies (since 24 Nov 2026, Dan's call) are written by a model that looks up the engine's published numbers (any college football question since 25 Nov), and code rejects any reply with a number those lookups did not return. No model ever decides a number.
