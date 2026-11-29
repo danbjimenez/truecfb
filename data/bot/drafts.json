@@ -16519,5 +16519,246 @@
    }
   },
   "created": "2026-11-29T06:36:23Z"
+ },
+ "401864547": {
+  "post": "Hawai'i moves up to #123 in the TrueCFB ranking with a 16-13 win over #137-ranked Sacramento State. Hawai'i's Team Rating rises 0.7 to 32.2. Sacramento State falls to #138.\n#GoBows #SacState",
+  "length": 190,
+  "alt": "FINAL: Hawai'i 16, Sacramento State 13 · home win\nMatchup Rating 53\nHawai'i: Game Rating 38.7 · Team Rating 32.2 (+0.7)\nSacramento State: Game Rating 14.4 · Team Rating 20.9 (-0.6)\nRipple: Nevada +0.1 (beat Hawai'i) · Toledo -0.1 (beat Sacramento State)",
+  "day": "2026-11-28",
+  "matchup_rating": 53,
+  "teams": [
+   "Hawai'i",
+   "Sacramento State"
+  ],
+  "impact": {
+   "game_id": 401864547,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 53,
+   "matchup_pct": 1,
+   "winner": "Hawai'i",
+   "teams": [
+    {
+     "team": "Hawai'i",
+     "fbs": true,
+     "points": 16,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -29.1,
+      "margin": 0.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 35,
+     "game_rating": 38.7,
+     "rating_before": 31.5,
+     "rating_after": 32.2,
+     "change": 0.7,
+     "rank_before": 125,
+     "rank_after": 123,
+     "bonus": -17.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Sacramento State",
+     "fbs": true,
+     "points": 13,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -17.8,
+      "margin": -0.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      2,
+      10
+     ],
+     "game_rating_pct": 4,
+     "game_rating": 14.4,
+     "rating_before": 21.6,
+     "rating_after": 20.9,
+     "change": -0.6,
+     "rank_before": 137,
+     "rank_after": 138,
+     "bonus": -29.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Nevada",
+      "change": 0.12,
+      "rating_after": 37.7,
+      "rank_before": 111,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.12,
+      "rating_after": 58.1,
+      "rank_before": 32,
+      "rank_after": 32,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.12,
+      "rating_after": 23.0,
+      "rank_before": 135,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Toledo",
+      "change": -0.1,
+      "rating_after": 52.0,
+      "rank_before": 54,
+      "rank_after": 55,
+      "link": [
+       {
+        "vs": "Sacramento State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ball State",
+      "change": -0.1,
+      "rating_after": 29.4,
+      "rank_before": 128,
+      "rank_after": 128,
+      "link": [
+       {
+        "vs": "Sacramento State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Massachusetts",
+      "change": -0.1,
+      "rating_after": 35.5,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Sacramento State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Nevada",
+      "change": 0.12,
+      "rating_after": 37.7,
+      "rank_before": 111,
+      "rank_after": 109,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.12,
+      "rating_after": 58.1,
+      "rank_before": 32,
+      "rank_after": 32,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.12,
+      "rating_after": 23.0,
+      "rank_before": 135,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UNLV",
+      "change": 0.12,
+      "rating_after": 49.7,
+      "rank_before": 67,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wyoming",
+      "change": 0.11,
+      "rating_after": 43.0,
+      "rank_before": 98,
+      "rank_after": 98,
+      "link": [
+       {
+        "vs": "Hawai'i",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 19
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T07:21:31Z"
  }
 }
