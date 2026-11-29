@@ -33,7 +33,6 @@ class WhatIf:
         d = json.load(open(path))
         self.season, self.h2h, self.teams = d["season"], d["h2h"], d["teams"]
         self.F, self.v = np.array(d["F"]), d["venue"]
-        self.prior = pd.Series(d["prior"])
         self.games = pd.DataFrame(d["games"], columns=d["columns"])
         self.base_table, self.base_rank = self.run(self.games)
         if published is not None:
@@ -44,8 +43,8 @@ class WhatIf:
                                 "it updates with the next ratings run")
 
     def run(self, games):
-        table, _ = E.rate(games, self.F, self.v, prior=self.prior, teams=self.teams)
-        order = E.rank_with_h2h(table, games)[0] if self.h2h else list(table.sort_values("rating", ascending=False).index)
+        table, _ = E.rate(games, self.F, self.v, teams=self.teams)
+        order = E.rank_with_h2h(table, games)[0] if self.h2h else E.by_rating(table)
         return table, {t: i + 1 for i, t in enumerate(order)}
 
     def row(self, team, opponent, site, margin):

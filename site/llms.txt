@@ -1,10 +1,10 @@
 # TrueCFB
 
-> TrueCFB is an open source college football ranking. Every FBS team is rated on game results alone, by a public, deterministic formula (TrueCFB 2026.2; any change to a rule is a new version, with every season re-run). Every game counts. It measures the season that was played; it does not predict games.
+> TrueCFB is an open source college football ranking. Every FBS team is rated on game results alone, by a public, deterministic formula (TrueCFB 2026.3; any change to a rule is a new version, with every season re-run). Every game counts. It measures the season that was played; it does not predict games.
 
 TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28-20); a rating is TrueCFB's measure.
 
-- Game Rating: what one team earns for one game, 0 to 100 (above 100 in the postseason). A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; add 3 on the road or subtract 3 at home; and keep it within 0 to 100.
+- Game Rating: what one team earns for one game, 0 to 100. A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; add 3 on the road or subtract 3 at home; and keep it within 0 to 100.
 - Team Rating: the average of a team's Game Ratings. Teams are ranked by it.
 - Strength: what a team adds to anyone who plays it, win or lose: its Team Rating minus 50.
 - Matchup Rating: the pot the two teams in a game split, 100 plus both teams' strengths.

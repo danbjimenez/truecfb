@@ -179,13 +179,12 @@ def team_page(S, t, tpl):
     rows = []
     for g in games:
         pot = S.matchup(rating, g)
-        post = (" · " + ("playoff" if g[9] == 15 else "bowl") + f" +{g[9] + (g[10] if g[3] > g[4] else 0)}") if g[9] else ""
         opp = esc(g[1]) + ' <span class="rec">FCS</span>' if g[8] else team_link(g[1], link_season)
         after = "" if g[11] is None else fixed(g[11]) + '<span class="sub2">' + move_chip(g[11], prev) + (f" #{g[12]}" if g[12] else "") + "</span>"
         if g[11] is not None:
             prev = g[11]
         rows.append(f'<tr><td>{where(g)}{opp}<span class="sub2"><span>{day(g[0])} · strength {S.bonus(g[7])} ·</span> '
-                    f'<span>Matchup Rating {pot}{post}</span></span></td><td>{result_text(g)}</td><td>{fixed(g[6])}</td>'
+                    f'<span>Matchup Rating {pot}</span></span></td><td>{result_text(g)}</td><td>{fixed(g[6])}</td>'
                     f'<td class="rt">{after}</td></tr>')
     game_rows = first + ("".join(rows) or '<tr><td colspan="4">No games played yet this season.</td></tr>')
 
@@ -231,7 +230,7 @@ def team_page(S, t, tpl):
         description=esc(description), url=url, jsonld=ld(jsonld), team=esc(t), team_attr=esc(t), season=y,
         status=esc(f"{y} season" + (f" · {conf}" if conf else "") + f" · {wins}-{losses}"),
         rating=fixed(rating), rating_label=esc(rating_label), rank=f"#{rank}", rank_label=f"of {n_teams} FBS teams",
-        tiles=tile_html, carry_hidden=" hidden" if wins + losses >= D["settings"]["carry"] else "",
+        tiles=tile_html, early_hidden=" hidden" if wins + losses >= 4 else "",
         built=esc(f"{t}|{y}"), games=game_rows,
         conf_hidden="" if conf else " hidden", conf_title=esc(conf or "Conference"), conf_note=esc(conf_note), conf_rows=conf_rows)
 
@@ -303,7 +302,7 @@ def rankings_json(S):
         "source": "https://github.com/danbjimenez/truecfb", "license": "MIT",
         "season": int(y), "point": S.snap["label"], "games_through": cur["through"],
         "season_complete": cur["default"] == "final",
-        "fields": {"rank": "TrueCFB rank among FBS teams", "rating": "Team Rating: the average of the team's Game Ratings, 0 to 100 (above 100 is possible after the postseason)",
+        "fields": {"rank": "TrueCFB rank among FBS teams", "rating": "Team Rating: the average of the team's Game Ratings, 0 to 100",
                    "bonus": "Strength: what the team adds to anyone who plays it, win or lose: Team Rating minus 50 (the key is still named bonus, its name before 27 Nov 2026)",
                    "cfp_rank": "College Football Playoff committee rank at this point, or null", "ap_rank": "AP poll rank at this point, or null"},
         "teams": [{"rank": r[0], "team": r[1], "conference": D["team_conf"][y].get(r[1]), "rating": r[2], "wins": r[3], "losses": r[4],
@@ -321,7 +320,7 @@ def llms_txt(S):
 
 TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28-20); a rating is TrueCFB's measure.
 
-- Game Rating: what one team earns for one game, 0 to 100 (above 100 in the postseason). A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; add 3 on the road or subtract 3 at home; and keep it within 0 to 100.
+- Game Rating: what one team earns for one game, 0 to 100. A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; add 3 on the road or subtract 3 at home; and keep it within 0 to 100.
 - Team Rating: the average of a team's Game Ratings. Teams are ranked by it.
 - Strength: what a team adds to anyone who plays it, win or lose: its Team Rating minus 50.
 - Matchup Rating: the pot the two teams in a game split, 100 plus both teams' strengths.

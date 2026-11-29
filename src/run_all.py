@@ -49,7 +49,7 @@ POLLS = load_polls(POLLS_DIR)
 print("poll files for seasons:", sorted(POLLS) or "none")
 F = E.margin_curve(g); V = E.home_edge(g, F)
 print("settings: win range", E.WIN_RANGE, "opp weight", E.OPP_WEIGHT, "venue %.2f" % V, "FCS", E.FCS_RATING,
-      "| bowl", E.BOWL_BONUS, "playoff", E.PLAYOFF_BONUS, E.PLAYOFF_WIN_BONUS)
+      "| every game counts the same; every season starts fresh")
 
 
 def poll_from(rows):
@@ -60,18 +60,17 @@ def poll_from(rows):
     return p
 
 
-def snapshot(sid, label, games, teams, prior, poll, poll_name, h2h, ap=None, cfp=None):
+def snapshot(sid, label, games, teams, poll, poll_name, h2h, ap=None, cfp=None):
     """poll / poll_name: the one poll used for the printed report. ap / cfp: {team: rank} for the two
     columns on the site, or None when that poll was not published for this point in the season."""
     det = None
     if len(games) == 0:
-        tab = pd.DataFrame({"rating": [prior.get(t, E.FCS_RATING) if prior is not None else 50.0 for t in teams],
-                            "wins": 0, "losses": 0}, index=teams)
-        order = list(tab.sort_values("rating", ascending=False).index); iters = 0
+        tab = pd.DataFrame({"rating": 50.0, "wins": 0, "losses": 0}, index=teams)   # everyone starts at 50
+        order = list(teams); iters = 0
     else:
-        tab, det = E.rate(games, F, V, prior=prior, teams=teams)
+        tab, det = E.rate(games, F, V, teams=teams)
         iters = tab.attrs["iters"]
-        order = E.rank_with_h2h(tab, games)[0] if h2h else list(tab.sort_values("rating", ascending=False).index)
+        order = E.rank_with_h2h(tab, games)[0] if h2h else E.by_rating(tab)
     rank = {t: i + 1 for i, t in enumerate(order)}
     seen = {t: p for t, p in poll.items() if t in rank}
     gap = float(np.mean([abs(rank[t] - p) for t, p in seen.items()])) if seen else None
@@ -133,7 +132,7 @@ def note_history(hist, y, conf, tab, rank):
 
 def schedule_lines(s, det, tab, after):
     """Per team: [date, opponent, site, points for, points against, overtime, Game Rating, opponent rating,
-    FCS flag, postseason bonus for both teams, extra bonus the winner of that round gets,
+    FCS flag, 0, 0 (two slots that held postseason points before 2026.3, kept so the format holds),
     Team Rating after the game, rank after the game, the snapshot that first holds the game].
     "After" means once that week's games are counted in the regular season, or that day's in the postseason."""
     info = s.set_index("game_id")
@@ -146,15 +145,13 @@ def schedule_lines(s, det, tab, after):
         site = "N" if gi.neutral else ("H" if home else "A")
         out.setdefault(r.team, []).append([gi.day[5:], opp, site, int(pf), int(pa), int(bool(gi.ot)),
                                            round(float(r.game_rating), 1), round(float(r.opp_rating), 1), int(r.opp == "FCS"),
-                                           int(r.post_both), int(r.post_win)] + list(after.get((r.team, r.game_id), (None, None, None))))
+                                           0, 0] + list(after.get((r.team, r.game_id), (None, None, None))))
     return out
 
 
 data = {"name": E.NAME, "version": E.VERSION,
-        "settings": {"win": E.WIN_RANGE, "b": E.OPP_WEIGHT, "fcs": E.FCS_RATING, "carry": E.CARRY, "venue": round(V, 2),
-                     "post": {"bowl": E.BOWL_BONUS, "playoff": E.PLAYOFF_BONUS, "win": E.PLAYOFF_WIN_BONUS}},
+        "settings": {"win": E.WIN_RANGE, "b": E.OPP_WEIGHT, "fcs": E.FCS_RATING, "venue": round(V, 2)},
         "F": [round(float(x), 4) for x in F[:61]], "seasons": {}, "history": {}, "conf": {}, "ratings": {}, "team_conf": {}}
-t13, _ = E.rate(g[g.season == 2013], F, V); prior = t13.rating      # 2013 only seeds the 2014 carryover
 weekly_gaps = {}; max_iters = 0; report = []; finals = []
 history = {"teams": {}, "conf": {}}
 for y in range(2014, LAST + 1):
@@ -172,7 +169,7 @@ for y in range(2014, LAST + 1):
         # Where this is the committee's final ranking, use the checked list (the committee has no ties).
         if cfp_w and str(y) in CFP_FINAL and sorted(cfp_w, key=cfp_w.get) == CFP_FINAL[str(y)]:
             cfp_w = {t: k + 1 for k, t in enumerate(CFP_FINAL[str(y)])}
-        sn, tab, rank, it, _ = snapshot(f"w{w}", label, reg[reg.week < w], teams, prior, poll, "Poll", False,
+        sn, tab, rank, it, _ = snapshot(f"w{w}", label, reg[reg.week < w], teams, poll, "Poll", False,
                                         ap=pw.get("ap"), cfp=cfp_w)
         max_iters = max(max_iters, it); snaps.append(sn); note_history(history, y, conf_of, tab, rank)
         if i == 0: start = {t: [round(float(tab.rating[t]), 1), int(rank[t])] for t in teams}   # the season's starting point
@@ -187,7 +184,7 @@ for y in range(2014, LAST + 1):
         # early), its AP poll is a week early too and is left out.
         last = P["regular"].get(max(P["regular"]), {}) if P["regular"] else {}
         on_time = sorted(last.get("cfp", {}), key=last.get("cfp", {}).get) == CFP_FINAL[str(y)]
-        sn, tab, rank, it, _ = snapshot("reg", "Regular season final", rs, teams, prior, cfp, "CFP", True,
+        sn, tab, rank, it, _ = snapshot("reg", "Regular season final", rs, teams, cfp, "CFP", True,
                                         ap=last.get("ap") if on_time else None, cfp=cfp); snaps.append(sn)
         report.append((y, sn, rank, cfp, tab)); note_history(history, y, conf_of, tab, rank)
         note_after(after, rs[rs.week == weeks[-1]], tab, rank, "reg")
@@ -196,9 +193,9 @@ for y in range(2014, LAST + 1):
         if done:   # the title game is in: the season is finished
             post = P["postseason"].get(min(P["postseason"]), {}) if P["postseason"] else {}   # the AP poll after the bowls
             sid, sn2, tabf, rankf, it, detf = ("final",) + snapshot("final", "Season final (after bowls and playoff)", s, teams,
-                                                                     prior, {}, None, True, ap=post.get("ap"))
+                                                                     {}, None, True, ap=post.get("ap"))
         else:      # bowls and playoff still being played: the season stays the current one
-            sid, sn2, tabf, rankf, it, detf = ("post",) + snapshot("post", "Postseason so far", s, teams, prior, {}, None, True)
+            sid, sn2, tabf, rankf, it, detf = ("post",) + snapshot("post", "Postseason so far", s, teams, {}, None, True)
         if done or len(late):   # with no game after selection day yet, the regular-season final is the latest point
             snaps.append(sn2); note_history(history, y, conf_of, tabf, rankf)
         if done:
@@ -209,7 +206,7 @@ for y in range(2014, LAST + 1):
             now_label = "Through the postseason so far" if len(late) else "Through the regular season"
             data["current"] = {"season": str(y), "default": sid if len(late) else "reg", "week": None, "complete": True,
                                "through": s.day.max(), "now_through": s.day.max(), "now_label": now_label}
-        prior_next = tabf.rating; cur = None
+        cur = None
         # Bowl and playoff games (and any regular-season game after selection day): the Team Rating
         # after each one, from a ranking run through that day.
         days = sorted(late.day.unique())
@@ -217,8 +214,8 @@ for y in range(2014, LAST + 1):
             if d == days[-1]:
                 note_after(after, late[late.day == d], tabf, rankf, sid)
                 continue
-            td, _ = E.rate(pd.concat([rs, late[late.day <= d]]), F, V, prior=prior, teams=teams)
-            rd = {t: k + 1 for k, t in enumerate(td.sort_values("rating", ascending=False).index)}
+            td, _ = E.rate(pd.concat([rs, late[late.day <= d]]), F, V, teams=teams)
+            rd = {t: k + 1 for k, t in enumerate(E.by_rating(td))}
             note_after(after, late[late.day == d], td, rd, sid)
     else:
         # The current season. The page opens on the last fully completed week; if the newest week is
@@ -231,9 +228,9 @@ for y in range(2014, LAST + 1):
         # Polls that include this week's games are numbered as going into the next week. Until they are
         # published (the AP on Sunday, the CFP on Tuesday) the two columns stay empty.
         nxt = P["regular"].get(cur_w + 1, {}) if complete else {}
-        sn2, tabf, rankf, it, detf = snapshot("now", now_label, reg, teams, prior, latest["ranks"], "CFP", False,
+        sn2, tabf, rankf, it, detf = snapshot("now", now_label, reg, teams, latest["ranks"], "CFP", False,
                                               ap=nxt.get("ap"), cfp=nxt.get("cfp"))
-        snaps.append(sn2); cur = snaps[-2]; prior_next = prior
+        snaps.append(sn2); cur = snaps[-2]
         note_history(history, y, conf_of, tabf, rankf)
         shown = reg if complete else reg[reg.week < cur_w]
         prev_w = weeks[weeks.index(cur_w) - 1] if weeks.index(cur_w) > 0 else None
@@ -262,9 +259,8 @@ for y in range(2014, LAST + 1):
                 for r in s[cols].itertuples(index=False)]
         json.dump({"season": y, "about": "Engine inputs for the newest season (display only; see src/reply_whatif.py)",
                    "venue": float(V), "F": [float(x) for x in F], "h2h": bool(closed(y)), "teams": teams,
-                   "prior": {t: float(prior[t]) for t in prior.index}, "columns": cols, "games": rows},
+                   "columns": cols, "games": rows},
                   open(f"{out_dir}/whatif.json", "w"), separators=(",", ":"), ensure_ascii=False)
-    prior = prior_next
 if "current" not in data:   # every season in the run is finished
     last_y = max(data["seasons"])
     data["current"] = {"season": last_y, "default": "final", "week": None, "complete": True, "through": None,

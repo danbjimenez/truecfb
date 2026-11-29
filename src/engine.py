@@ -1,7 +1,9 @@
-"""TrueCFB rating engine, version 2026.2, 27 Nov 2026  (results only; team-blind; reproducible)
+"""TrueCFB rating engine, version 2026.3, 28 Nov 2026  (results only; team-blind; reproducible)
 Versions are numbered year.release: 2026.1 was the first public version (released as "v1.0" on
 21 Nov 2026); 2026.2 changed the margin rule (1 point per 4 points of margin instead of a curve,
-overtime games count by their final score) and fixed venue at 3. Every other rule is as in 2026.1.
+overtime games count by their final score) and fixed venue at 3. 2026.3 made every game count the
+same: bowl and playoff games earn no extra points, and every team starts each season fresh, with no
+carryover from last season. Every other rule is as in 2026.2.
 Any change to a rule or number below is a new version, with every season re-run.
 
 GAME RATING, computed for each FBS team in each game:
@@ -13,36 +15,31 @@ GAME RATING, computed for each FBS team in each game:
   4. Venue: road team +3, home team -3, neutral site 0 (the measured edge of home teams in
      conference games on this scale, 2.75, rounded).
   5. Keep the result between 0 and 100.
-  6. Postseason games are worth more, added on top of step 5 (so they can exceed 100):
-        regular bowl   +10 to both teams
-        playoff game   +15 to both teams, and the winner adds +10 in rounds before the
-                       quarterfinals, +20 in a quarterfinal, +30 in a semifinal, +40 in the final
-TEAM RATING = average of its Game Ratings this season. Every game counts. Until a team has played
-  6 games, last season's final rating (after all postseason games) stands in for each game not
-  yet played.
+  Conference title games, bowls and playoff games are rated exactly like any other game.
+TEAM RATING = average of its Game Ratings this season. Every game counts, and only this season's
+  games count: a team that has not played yet is at 50.
 Opponent ratings come from this same calculation: start everyone at 50 and repeat until no
-  rating moves. Starting at 50 is part of the rule. In every season except 2020 any starting point
-  gives the same answer (checked on all 191 snapshots for 2026.1,
-  and on 179 weekly and end-of-season snapshots for 2026.2). In late 2020, with conference-only schedules,
-  nothing ties one conference's level to another's, so that season's ratings depend on the start
-  and are treated as unreliable.
+  rating moves (each round moves halfway to the new average, which settles the same answer and
+  also settles early weeks, when pairs of teams have played only each other). Starting at 50 is
+  part of the rule. Late in a season, when the schedule links every team, any starting point gives
+  the same answer. Early in a season, groups of teams whose games do not yet connect to the rest
+  keep an average of 50 between them (weighted by games played), so early ratings swing a lot
+  until the schedule links up, usually by about week 4. In late 2020, with conference-only
+  schedules, nothing ties one conference's level to another's, so that season's ratings depend on
+  the start and are treated as unreliable.
 """
 import numpy as np
 import pandas as pd
 
 NAME = "TrueCFB"              # named 22 Nov 2026; the name is not part of the formula
-VERSION = "2026.2"          # year.release; 2026.1 was released as "v1.0"
+VERSION = "2026.3"          # year.release; 2026.1 was released as "v1.0"
 WIN_RANGE = (70.0, 80.0)      # a win before margin .. a win by MARGIN_CAP or more; losses mirror it (30 .. 20)
 VENUE = 3.0                   # road +3, home -3, neutral 0 (the measured edge, 2.75, rounded; 2.86 measured before 2026.2)
 MARGIN_CAP = 40               # margin stops counting here: 1 point per 4 points, at most 10 (2026.1 used a curve)
 OPP_WEIGHT = 1.0              # the opponent's strength at full value (0.9 in a draft before the public release)
 FCS_RATING = 25.0
-CARRY = 6
 H2H_WINDOW = 1.0
 REF_SEASONS = range(2014, 2026)
-BOWL_BONUS = 10.0             # both teams, regular bowl
-PLAYOFF_BONUS = 15.0          # both teams, any playoff game
-PLAYOFF_WIN_BONUS = {"final": 40.0, "semifinal": 30.0, "quarterfinal": 20.0, "earlier": 10.0}
 FIRST_PLAYOFF_SEASON = 2014
 
 
@@ -69,14 +66,11 @@ def playoff_round(note, season):
     return None
 
 
-def postseason_bonus(season_type, note, season):
-    """(bonus for both teams, extra bonus for the winner, round name or 'bowl' or '')."""
+def postseason_round(season_type, note, season):
+    """The playoff round, 'bowl', or '' for a regular-season game. A label only: it changes no number."""
     if season_type != "postseason":
-        return 0.0, 0.0, ""
-    rd = playoff_round(note, season)
-    if rd is None:
-        return BOWL_BONUS, 0.0, "bowl"
-    return PLAYOFF_BONUS, PLAYOFF_WIN_BONUS[rd], rd
+        return ""
+    return playoff_round(note, season) or "bowl"
 
 
 def margin_curve(games, cap=MARGIN_CAP):
@@ -105,11 +99,9 @@ def home_edge(games=None, F=None):
     return VENUE
 
 
-def rate(games, F, v, win=WIN_RANGE, b=OPP_WEIGHT, prior=None, carry=CARRY, fcs=FCS_RATING,
-         tol=1e-10, start=None, teams=None, postseason_bonuses=True):
-    """games: one season's rows up to the cutoff. v: venue points. prior: Series of last season's final
-    ratings (or None). teams: full list of this season's FBS teams, so teams that have not played yet
-    still appear (at their carried-over rating). Returns (team table, per-game detail)."""
+def rate(games, F, v, win=WIN_RANGE, b=OPP_WEIGHT, fcs=FCS_RATING, tol=1e-10, start=None, teams=None):
+    """games: one season's rows up to the cutoff. v: venue points. teams: full list of this season's FBS
+    teams, so teams that have not played yet still appear (at 50). Returns (team table, per-game detail)."""
     g = games
     fbs = sorted(set(g.home[g.home_fbs]) | set(g.away[g.away_fbs]) | set(teams or []))
     idx = {t: i for i, t in enumerate(fbs)}
@@ -117,34 +109,30 @@ def rate(games, F, v, win=WIN_RANGE, b=OPP_WEIGHT, prior=None, carry=CARRY, fcs=
     recs = []
     for r in g.itertuples():
         hv, av = (0.0, 0.0) if r.neutral else (-v, v)
-        both, extra, rd = postseason_bonus(r.season_type, r.note, r.season) if postseason_bonuses else (0.0, 0.0, "")
+        rd = postseason_round(r.season_type, r.note, r.season)
         if r.home_fbs:
-            recs.append((idx[r.home], idx[r.away] if r.away_fbs else -1, r.margin_home, hv, r.game_id, both, extra, rd))
+            recs.append((idx[r.home], idx[r.away] if r.away_fbs else -1, r.margin_home, hv, r.game_id, rd))
         if r.away_fbs:
-            recs.append((idx[r.away], idx[r.home] if r.home_fbs else -1, -r.margin_home, av, r.game_id, both, extra, rd))
+            recs.append((idx[r.away], idx[r.home] if r.home_fbs else -1, -r.margin_home, av, r.game_id, rd))
     team = np.array([x[0] for x in recs], dtype=int); opp = np.array([x[1] for x in recs], dtype=int)
     mar = np.array([x[2] for x in recs], dtype=int); ven = np.array([x[3] for x in recs])
-    both = np.array([x[5] for x in recs], dtype=float); extra = np.array([x[6] for x in recs], dtype=float)
-    post_add = both + np.where(mar > 0, extra, 0.0)
     raw = raw_rating(mar, F, win)
     gp = np.bincount(team, minlength=n).astype(float)
-    if prior is None:
-        pr = np.full(n, 50.0); npri = np.zeros(n)
-    else:
-        pr = np.array([prior.get(t, fcs) for t in fbs], dtype=float)
-        npri = np.clip(carry - gp, 0, None)
     rating = np.full(n, 50.0) if start is None else np.asarray(start, dtype=float).copy()
 
     def game_ratings(rt):
         oq = np.where(opp >= 0, rt[np.clip(opp, 0, None)], fcs)
-        return np.clip(raw + ven + b * (oq - 50.0), 0.0, 100.0) + post_add, oq
+        return np.clip(raw + ven + b * (oq - 50.0), 0.0, 100.0), oq
 
     for it in range(100000):
         adj, _ = game_ratings(rating)
-        new = (np.bincount(team, weights=adj, minlength=n) + npri * pr) / np.maximum(gp + npri, 1)
-        delta = np.max(np.abs(new - rating)); rating = new
+        new = np.where(gp > 0, np.bincount(team, weights=adj, minlength=n) / np.maximum(gp, 1), 50.0)
+        delta = np.max(np.abs(new - rating))
         if delta < tol:
+            rating = new
             break
+        rating = (rating + new) / 2   # halfway: a pair that played only each other would flip back and forth
+
     adj, oq = game_ratings(rating)
     wins = np.bincount(team, weights=(mar > 0), minlength=n).astype(int)
     names = np.array(fbs + ["FCS"])
@@ -155,14 +143,20 @@ def rate(games, F, v, win=WIN_RANGE, b=OPP_WEIGHT, prior=None, carry=CARRY, fcs=
     table.attrs["iters"] = it + 1
     detail = pd.DataFrame({"game_id": [x[4] for x in recs], "team": names[team], "opp": names[opp],
                            "margin": mar, "venue": ven, "raw": raw, "opp_rating": oq, "game_rating": adj,
-                           "post_both": both, "post_win": extra, "round": [x[7] for x in recs]})
+                           "round": [x[5] for x in recs]})
     return (table if teams is not None else table[table.games > 0]), detail
+
+
+def by_rating(table):
+    """Teams by Team Rating, highest first; exact ties (teams yet to play, all at 50) in name order. A
+    stable sort, so every computer gives the same order (numpy's default sort did not, before 2026.3)."""
+    return list(table.sort_index().sort_values("rating", ascending=False, kind="stable").index)
 
 
 def rank_with_h2h(table, games, x=H2H_WINDOW):
     """Order by rating. Then, top-down: if the team directly below is within x points and won the
     head-to-head (and never lost to the team above), the two swap."""
-    order = list(table.sort_values("rating", ascending=False).index)
+    order = by_rating(table)
     won = {}
     for r in games.itertuples():
         w, l = (r.home, r.away) if r.margin_home > 0 else (r.away, r.home)
