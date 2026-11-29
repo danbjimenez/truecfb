@@ -1,4 +1,4 @@
-"""The TrueCFB bracket: the College Football Playoff's 2026-27 selection rules applied to the TrueCFB ranking,
+"""The TrueCFB Projected CFP Bracket: the College Football Playoff's 2026-27 selection rules applied to the TrueCFB ranking,
 drawn as a card (2400 x 1350) with a short post for X.
 
 The rules (CFP Management Committee, 23 Jan 2026; still 12 teams):
@@ -226,14 +226,14 @@ def when(snap):
 def post_text(snap, limit=280):
     import game_impact as GI
     s = by_seed(snap)
-    lines = [f"The TrueCFB bracket, {when(snap)}.", "",
+    lines = [f"TrueCFB Projected CFP Bracket, {when(snap)}.", "",
              "Byes: " + ", ".join(f"{k} {s[k]['team']}" for k in (1, 2, 3, 4)),
              "First round: " + "; ".join(f"{s[a]['team']}-{s[b]['team']}" for a, b in ((5, 12), (6, 11), (7, 10), (8, 9)))]
     if snap.get("first_out"):
         lines.append("First two out: " + ", ".join(t["team"] for t in snap["first_out"]))
     tail = []
     if snap.get("projected"):
-        tail.append("Projected: the higher-rated team wins each title game by the spread.")
+        tail.append("Title games: the higher-rated team wins by the spread.")
     elif snap["assumed"]:
         tail.append("Unplayed title games go to the higher-ranked team; ratings unchanged.")
     while tail:
@@ -247,7 +247,7 @@ def post_text(snap, limit=280):
 def alt_text(snap):
     one = lambda t: f"{t['seed']} {t['team']} ({t['tag']}{', TrueCFB #' + str(t['rank']) if t['rank'] != t['seed'] else ''}, {t['rating']:.1f})"
     s = by_seed(snap)
-    text = (f"The TrueCFB bracket, {snap['season']}, {when(snap)}: the CFP's selection rules on the TrueCFB "
+    text = (f"TrueCFB Projected CFP Bracket, {snap['season']}, {when(snap)}: the CFP's selection rules on the TrueCFB "
             f"ranking. Seeds, with Team Rating: " + "; ".join(one(t) for t in snap["teams"]) + ". "
             "Seeds 1 to 4 have byes. First round: " + "; ".join(
                 f"{s[a]['team']} vs {s[b]['team']}" for a, b in ((5, 12), (6, 11), (7, 10), (8, 9))) + ".")
@@ -329,15 +329,15 @@ def render(snap):
     colors = snap.get("colors", {})
 
     # Title
-    d.text(P(W / 2, 44), "The TrueCFB Bracket", font=font("display", 700, 58), fill=(255, 255, 255), anchor="mm")
+    d.text(P(W / 2, 40), "TrueCFB Projected CFP Bracket", font=font("display", 700, 58), fill=(255, 255, 255), anchor="mm")
     sub = f"If the CFP used the TrueCFB ranking · {snap['season']}, {when(snap)}"
     if snap.get("projected"):
         sub += " · title games projected: the higher-rated team wins by the betting spread"
     sf = font("body", 600, 17)
     while tl(sub, sf) > W - 96 and sf.size > 12 * S:
         sf = font("body", 600, sf.size / S - 1)
-    d.text(P(W / 2, 86), sub, font=sf, fill=SOFT, anchor="mm")
-    d.line([P(48, 108), P(W - 48, 108)], fill=WIRE, width=S)
+    d.text(P(W / 2, 92), sub, font=sf, fill=SOFT, anchor="mm")
+    d.line([P(48, 112), P(W - 48, 112)], fill=WIRE, width=S)
 
     # Columns
     SEED_L, BAR_L, BAR_W = 92, 100, 404                    # first round

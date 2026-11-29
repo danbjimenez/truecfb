@@ -20,7 +20,7 @@
           Telegram buttons and post-to-x.yml handle it.
   bracket: bot_drafts.py bracket <site_dir> <espn_schedule.parquet> <games.csv> <lines.json> <bot_dir>
           When the site's current point is a finished week and conference title games are on the schedule,
-          drafts "The TrueCFB bracket" (bracket_card.py: the CFP's selection rules on the TrueCFB ranking,
+          drafts the "TrueCFB Projected CFP Bracket" (bracket_card.py: the CFP's selection rules on the TrueCFB ranking,
           with unplayed title games projected as wins for the higher-ranked team by the betting spread) and adds its id
           to <bot_dir>/new.txt. Id: season * 10000 + the week (20260013). It waits for Dan's tap.
   top25:  bot_drafts.py top25 <site_dir> <bot_dir>
@@ -186,7 +186,7 @@ def draft_bracket(site_dir, espn_path, games_csv, lines_path, bot_dir):
         print("no bracket at the current point (not a finished week, or no title games on the schedule)")
         return
     add_draft(bot_dir, str(BR.key(snap)), {"kind": "bracket", "post": BR.post_text(snap), "alt": BR.alt_text(snap),
-                                           "label": f"TrueCFB bracket, {BR.when(snap)}", "bracket": snap})
+                                           "label": f"Projected CFP Bracket, {BR.when(snap)}", "bracket": snap})
 
 
 def draft_top25(site_dir, bot_dir):
