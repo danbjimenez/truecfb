@@ -62,6 +62,7 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 
 2400 × 1350, drawn by `src/top25_card.py` when a week's games are all final (designed 29 Nov 2026).
 - **Header band:** "TrueCFB Top 25 · 2026, games through week 13" and the #1 as the headline ("Georgia stays #1", "… moves up to #1").
-- **Two columns,** 1 to 13 and 14 to 25: rank in green, team in ink, record muted, Team Rating, and a change chip for the move since the week before (▲ blue, ▼ orange, = muted, NEW for a team not ranked before). The arrows are drawn shapes; the card fonts have no ▲ ▼.
+- **Two columns,** 1 to 13 and 14 to 25: rank in green, team in ink, record muted, then the math (Dan, 29 Nov 2026): the team's season averages of Win/Loss (70 a win, 30 a loss), opponent strength, margin and venue, "=", and the Team Rating in green; then a change chip for the move since the week before (▲ blue, ▼ orange, = muted, NEW for a team not ranked before). The arrows are drawn shapes; the card fonts have no ▲ ▼.
+- The band's right side says it in words: "Team Rating = the season average of every Game Rating (parts rounded): win 70 or loss 30 + opponent's strength + margin + venue". An "Other" column (the 0 to 100 limit, or a carryover) appears only when it reaches 0.1 for some team.
 - Plain text only: no logos, no team colors. Teams that fell out are listed under the right column ("Out: Missouri (was 24)").
 - Footer as on the CFP card: wordmark, tagline, truecfb.com.
