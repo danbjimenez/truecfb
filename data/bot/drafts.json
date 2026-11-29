@@ -15314,5 +15314,246 @@
    }
   },
   "created": "2026-11-29T04:31:45Z"
+ },
+ "401864548": {
+  "post": "UNLV moves up to #66 in the TrueCFB ranking with a 34-14 win over #109-ranked Nevada. UNLV's Team Rating rises 0.9 to 49.6. Nevada falls to #110.\n#UNLV #NevadaWolfPack",
+  "length": 167,
+  "alt": "FINAL: UNLV 34, Nevada 14 · home win\nMatchup Rating 87\nUNLV: Game Rating 59.6 · Team Rating 49.6 (+0.9) · #68 → #66\nNevada: Game Rating 27.6 · Team Rating 37.6 (-0.9) · #109 → #110\nRipple: Memphis +0.1 (beat UNLV) · Middle Tennessee -0.1 (beat Nevada)",
+  "day": "2026-11-28",
+  "matchup_rating": 87,
+  "teams": [
+   "UNLV",
+   "Nevada"
+  ],
+  "impact": {
+   "game_id": 401864548,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 87,
+   "matchup_pct": 32,
+   "winner": "UNLV",
+   "teams": [
+    {
+     "team": "UNLV",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -12.4,
+      "margin": 5.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 67,
+     "game_rating": 59.6,
+     "rating_before": 48.7,
+     "rating_after": 49.6,
+     "change": 0.9,
+     "rank_before": 68,
+     "rank_after": 66,
+     "bonus": -0.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Nevada",
+     "fbs": true,
+     "points": 14,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -0.4,
+      "margin": -5.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 20,
+     "game_rating": 27.6,
+     "rating_before": 38.5,
+     "rating_after": 37.6,
+     "change": -0.9,
+     "rank_before": 109,
+     "rank_after": 110,
+     "bonus": -12.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Memphis",
+      "change": 0.1,
+      "rating_after": 49.9,
+      "rank_before": 64,
+      "rank_after": 64,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Texas",
+      "change": 0.1,
+      "rating_after": 54.2,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Akron",
+      "change": 0.09,
+      "rating_after": 27.1,
+      "rank_before": 131,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Middle Tennessee",
+      "change": -0.1,
+      "rating_after": 41.1,
+      "rank_before": 104,
+      "rank_after": 105,
+      "link": [
+       {
+        "vs": "Nevada",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": -0.1,
+      "rating_after": 34.3,
+      "rank_before": 119,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Nevada",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UCLA",
+      "change": -0.08,
+      "rating_after": 65.9,
+      "rank_before": 13,
+      "rank_after": 13,
+      "link": [
+       {
+        "vs": "Nevada",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Middle Tennessee",
+      "change": -0.1,
+      "rating_after": 41.1,
+      "rank_before": 104,
+      "rank_after": 105,
+      "link": [
+       {
+        "vs": "Nevada",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": -0.1,
+      "rating_after": 34.3,
+      "rank_before": 119,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Nevada",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": 0.1,
+      "rating_after": 49.9,
+      "rank_before": 64,
+      "rank_after": 64,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Texas",
+      "change": 0.1,
+      "rating_after": 54.2,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Akron",
+      "change": 0.09,
+      "rating_after": 27.1,
+      "rank_before": 131,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 9
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T05:11:26Z"
  }
 }
