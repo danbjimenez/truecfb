@@ -1,4 +1,4 @@
-"""TrueCFB engine: the 2026.2 margin rule and overtime. Run: python tests/test_engine.py"""
+"""TrueCFB engine: the 2026.2 margin rule and overtime; 2026.3 fresh starts and plain postseason games. Run: python tests/test_engine.py"""
 import os
 import sys
 import tempfile
@@ -21,7 +21,7 @@ def games(rows):
 
 
 def test_version():
-    assert E.VERSION == "2026.2"
+    assert E.VERSION == "2026.3"
 
 
 def test_venue():
@@ -45,6 +45,32 @@ def test_overtime_counts_by_final_score():
 def test_curve_covers_big_margins():
     g = games([("A", "B", 84, 0, False)])
     assert len(E.margin_curve(g)) == 85
+
+
+def test_postseason_game_counts_like_any_other():
+    g = games([("A", "B", 30, 20, False)])
+    F = E.margin_curve(g)
+    reg, _ = E.rate(g, F, 3.0)
+    post = g.assign(season_type="postseason", note="College Football Playoff National Championship")
+    tab, det = E.rate(post, F, 3.0)
+    assert np.allclose(tab.rating, reg.rating)
+    assert list(det["round"]) == ["final", "final"] and "post_both" not in det
+
+
+def test_fresh_start():
+    """A pair that has only played each other averages 50 (and the calculation settles), and a team
+    that has not played is at 50."""
+    g = games([("A", "B", 30, 20, False)])          # neutral site in this tiny table
+    tab, _ = E.rate(g, E.margin_curve(g), 3.0, teams=["A", "B", "C"])
+    assert abs(tab.rating.A + tab.rating.B - 100) < 1e-6 and tab.rating.A > tab.rating.B
+    assert abs((tab.rating.A - tab.rating.B) - 22.5) < 1e-6   # A = 72.5 + (B - 50)
+    assert tab.rating.C == 50 and tab.attrs["iters"] < 1000
+
+
+def test_ties_in_name_order():
+    import pandas as pd
+    tab = pd.DataFrame({"rating": [50.0, 60.0, 50.0, 50.0]}, index=["Zeta", "Mid", "Alpha", "Beta"])
+    assert E.by_rating(tab) == ["Mid", "Alpha", "Beta", "Zeta"]
 
 
 if __name__ == "__main__":

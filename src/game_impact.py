@@ -40,28 +40,16 @@ MAX_POST = 280
 RIPPLE_SHOWN = 3      # gainers and losers kept in the JSON for the result card
 
 
-# ---------- the season's starting point, exactly as run_all.py builds it ----------
+# ---------- the season's teams (every season starts fresh, at 50, since 2026.3) ----------
 
 def season_teams(s):
     return sorted(set(s.home[s.home_fbs]) | set(s.away[s.away_fbs]))
 
 
-def prior_for(g, F, V, season):
-    """Last season's final rating (after all bowl and playoff games), for every team, built the same
-    way run_all.py builds it: 2013 seeds 2014, then each finished season's final seeds the next."""
-    first = int(g.season.min())
-    prior = E.rate(g[g.season == first], F, V)[0].rating
-    for y in range(first + 1, season):
-        s = g[g.season == y]
-        prior = E.rate(s, F, V, prior=prior, teams=season_teams(s))[0].rating
-    return prior
-
-
 # ---------- one game ----------
 
 def _ranks(tab):
-    order = tab.sort_values("rating", ascending=False).index
-    return {t: i + 1 for i, t in enumerate(order)}
+    return {t: i + 1 for i, t in enumerate(E.by_rating(tab))}
 
 
 def _site(row, team):
@@ -81,15 +69,15 @@ def _pct(values, x):
     return int(round(100 * ((values < x).sum() + 0.5 * (values == x).sum()) / len(values)))
 
 
-def impact(asof, game_id, F, V, prior, teams):
+def impact(asof, game_id, F, V, teams):
     """asof: the season's games through the end of this game's day (including this game).
     Returns one result as a plain dict, ready for JSON."""
     gm = asof[asof.game_id == game_id]
     if gm.empty:
         raise ValueError(f"game {game_id} is not in the games table (not final yet, or a tie)")
     r = gm.iloc[0]
-    before_tab, _ = E.rate(asof[asof.game_id != game_id], F, V, prior=prior, teams=teams)
-    after_tab, det = E.rate(asof, F, V, prior=prior, teams=teams)
+    before_tab, _ = E.rate(asof[asof.game_id != game_id], F, V, teams=teams)
+    after_tab, det = E.rate(asof, F, V, teams=teams)
     rk_b, rk_a = _ranks(before_tab), _ranks(after_tab)
 
     gd = det[det.game_id == game_id]
@@ -103,26 +91,23 @@ def impact(asof, game_id, F, V, prior, teams):
             b, a = float(before_tab.rating[team]), float(after_tab.rating[team])
             base = 70.0 if line.margin > 0 else 30.0
             before_limit = float(line.raw + line.venue + E.OPP_WEIGHT * (line.opp_rating - 50.0))
-            post = float(line.post_both + (line.post_win if line.margin > 0 else 0.0))
             side.update({"parts": {"result": base, "strength": round(float(E.OPP_WEIGHT * (line.opp_rating - 50.0)), 1),
                                    "margin": float(line.raw - base), "venue": float(line.venue),
-                                   "limit": round(min(max(before_limit, 0.0), 100.0) - before_limit, 2), "post": post},
+                                   "limit": round(min(max(before_limit, 0.0), 100.0) - before_limit, 2)},
                          "record": [int(after_tab.wins[team]), int(after_tab.losses[team])],
                          "game_rating_pct": _pct(det.game_rating.to_numpy(), float(line.game_rating)),
                          "game_rating": round(float(line.game_rating), 1),
                          "rating_before": round(b, 1), "rating_after": round(a, 1), "change": round(a - b, 1),
                          "rank_before": rk_b[team], "rank_after": rk_a[team],
-                         "bonus": round(a - 50.0, 1), "post_both": float(line.post_both), "post_win": float(line.post_win)})
+                         "bonus": round(a - 50.0, 1)})
         else:
             side.update({"rating": E.FCS_RATING, "bonus": E.FCS_RATING - 50.0})
         sides.append(side)
 
-    # The Matchup Rating, as the site shows it: 100 plus both bonuses (at today's ratings), plus the
-    # postseason points both teams and the winner add. Without the 0-100 limit or postseason points the
-    # two Game Ratings add up to it exactly: margin and venue move points from one side to the other.
-    fbs_side = next(s for s in sides if s["fbs"])
-    matchup = 100.0 + E.OPP_WEIGHT * (sides[0]["bonus"] + sides[1]["bonus"]) \
-        + 2 * fbs_side["post_both"] + fbs_side["post_win"]
+    # The Matchup Rating, as the site shows it: 100 plus both strengths (at today's ratings). Without the
+    # 0-100 limit the two Game Ratings add up to it exactly: margin and venue move points from one side
+    # to the other. (Results saved before 2026.3 also carry postseason points; card.py still draws them.)
+    matchup = 100.0 + E.OPP_WEIGHT * (sides[0]["bonus"] + sides[1]["bonus"])
 
     # The ripple: every other team's change, and who each team played before this game.
     pair = {r.home, r.away}
@@ -327,7 +312,6 @@ def main():
     else:
         day = a.day or s.day.max()
         ids = list(s[s.day == day].game_id)
-    prior = prior_for(g, F, V, a.season)
     teams = season_teams(s)
     out = []
     for gid in ids:
@@ -335,7 +319,7 @@ def main():
         if row.empty:
             print(f"skip {gid}: not a finished {a.season} game", file=sys.stderr)
             continue
-        res = impact(s[s.day <= row.iloc[0].day], gid, F, V, prior, teams)
+        res = impact(s[s.day <= row.iloc[0].day], gid, F, V, teams)
         res["post"] = post_text(res)
         out.append(res)
         if a.text:
