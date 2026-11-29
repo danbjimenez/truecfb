@@ -106,6 +106,10 @@ def main():
             tell(f"Not posted: {err}", msg_id, retry=gid)
             sys.exit(str(err))
     r = requests.post("https://api.x.com/2/tweets", json=body, auth=auth, timeout=30)
+    if r.status_code not in (200, 201) and d.get("post_short") and d["post_short"] != d["post"]:
+        # A long post (the Top 25) needs X Premium; if X refuses it, post the 280-character version.
+        print(f"::warning::long post refused ({r.status_code}): {x_error(r)}; posting the short version")
+        r = requests.post("https://api.x.com/2/tweets", json=dict(body, text=d["post_short"]), auth=auth, timeout=30)
     if r.status_code not in (200, 201):
         why = x_error(r)
         tell(f"X refused the post for game {gid} ({r.status_code}): {why}", msg_id, retry=gid)
