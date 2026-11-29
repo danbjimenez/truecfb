@@ -325,6 +325,29 @@
    "status": "drafted",
    "reply": "Not anymore. Iowa is #12, 0.2 above UCLA on the same record, and the bigger wins outweigh UCLA's tougher schedule.",
    "by": "grok-4.7"
+  },
+  "2127144624146002387": {
+   "at": "2026-11-29T21:01:46Z",
+   "user": "82277dd6a15fd6e3",
+   "thread": "2127144624146002387",
+   "picked": true,
+   "mode": "quote",
+   "model": "grok-4.7",
+   "lookups": [
+    "team",
+    "team",
+    "team",
+    "polls",
+    "upcoming",
+    "rankings",
+    "conference",
+    "stakes",
+    "matchup",
+    "matchup"
+   ],
+   "status": "drafted",
+   "reply": "On results, Iowa belongs with Indiana, and USC is a step behind. Indiana is #11 and Iowa #12 in TrueCFB, Indiana ahead on who it played. USC played the tougher schedule, but the 27-13 loss at Indiana is the extra win that outweighs it.",
+   "by": "grok-4.7"
   }
  }
 }
