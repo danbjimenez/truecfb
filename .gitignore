@@ -10,3 +10,4 @@ __pycache__/
 data/bot/new.txt
 .venv/
 data/bot/auto.txt
+data/lines.json

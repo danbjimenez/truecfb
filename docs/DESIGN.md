@@ -74,7 +74,7 @@ Dan found the limit arbitrary and wanted the math as simple and consistent as po
 | Postseason games that can only help (losses never count) | Breaks "every game counts" |
 | Flat playoff points kept under the 100 limit | The limit absorbs the winner's points, so the champion is not always 1st |
 | Opponent strength at 0.9 (the first draft) | Replaced before release for a simpler rule |
-| Betting spreads to set the expected margin (considered for 2026.2) | Brings in reputation, injuries and market opinion, which a results-only rating leaves out; great teams get no credit when they win as expected; opponent strength counts twice (the spread and the bonus); lines differ by book and time and are not free to republish |
+| Betting spreads to set the expected margin (considered for 2026.2) | Brings in reputation, injuries and market opinion, which a results-only rating leaves out; great teams get no credit when they win as expected; opponent strength counts twice (the spread and the bonus); lines differ by book and time and are not free to republish | (Spreads are used in one display-only place since 29 Nov 2026: projecting unplayed title games on the bracket card. They never enter a published rating.)
 | Win 60 + 1 point per point of margin, up to 40 (considered for 2026.2) | Margin outweighs winning (a 1-point win is only 22 above a 1-point loss); a 40-point home win over an FCS team earns about 72, so cupcake blowouts pay; top 25 moves 3.5 spots from 2026.1 and matches the committee's top 4 in 1 of 11 seasons |
 | A narrower (±3) or wider (±7.5) margin range | Both drift further from the committee than ±5; ignoring margin entirely is clearly worse |
 

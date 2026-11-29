@@ -27,6 +27,7 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 - Barlow Condensed (display) and IBM Plex Sans (body). Field green (#1f6b45) header band; light theme by default.
 - **Blind to the jersey, visually:** ratings never see the jersey, and the brand shows almost none of it. No helmets or mascots; team names are plain text and bars are the same green.
   - Logos appear in one place: beside each team's name on the result card (Dan, 27 Nov 2026), so fans can find their game in the feed.
+  - The TrueCFB bracket card is the other place logos appear, with each team's bar in its main color (Dan, 29 Nov 2026).
   - Two exceptions, both charts where a line follows a team: the Rankings page's "Top 25 through the season" chart, and the lines on the CFP comparison card. Each team's line is in its main color (from `data/team_colors.json`), darkened to at least 3:1 against the background. Names stay in the text color. Colors are never an input to a rating.
 - **Blue means higher than the comparison, orange means lower.** Never red or green as a verdict.
 - **Better and worse, one standard** (also in the design system, "Better and worse"):
@@ -66,3 +67,12 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 - The band's right side says it in words: "Team Rating = the season average of every Game Rating (parts rounded): win 70 or loss 30 + opponent's strength + margin + venue".
 - Plain text only: no logos, no team colors. Teams that fell out are listed under the right column ("Out: Missouri (was 24)").
 - Footer as on the CFP card: wordmark, tagline, truecfb.com.
+
+## TrueCFB Projected CFP Bracket card (X posts)
+
+2400 × 1350, drawn by `src/bracket_card.py` late in the season (redesigned 29 Nov 2026 after a bracket graphic Dan liked).
+- **A dark card:** field green darkened to near black, white text, soft green for secondary text and bracket lines. Title "TrueCFB Projected CFP Bracket" (Dan, 29 Nov 2026; the name keeps its capitals), and under it "If the CFP used the TrueCFB ranking · 2026, games through week 13".
+- **Team bars in each team's main color with its logo** on a white disc (Dan's call, 29 Nov 2026: the bracket is the third place logos and team colors appear). Colors are darkened until white text reads (3:1). On each bar: the name in capitals, record and how the team got in ("SEC champion", "At-large", "Notre Dame, top 12"; its TrueCFB rank only when that differs from its seed), and the Team Rating at the right.
+- **First round on the left, quarterfinals on the right.** In each first-round pair the visitor (lower seed) is on top and the home team (higher seed) below, as on a scoreboard and the result card (Dan's call). Pairs run 12/5, 9/8, 11/6, 10/7. Each quarterfinal sits level with its first-round pair (the winner's empty slot on top, the bye team below), and the bracket line runs straight across at the pair's middle into the gap between the two, with no jog (Dan, 29 Nov 2026). Big white seed numbers sit left of each bar. No Matchup Ratings (Dan, 29 Nov 2026) and no winners filled in: TrueCFB describes, it does not pick.
+- **First two out** (Dan, 29 Nov 2026): the two highest-ranked teams not in the field, on bars of their own under the bracket, set well apart from it so they do not read as part of the field (Dan), labeled "FIRST TWO OUT", with record, TrueCFB rank and Team Rating. The post names them too.
+- **Projected title games** (Dan, 29 Nov 2026): a title game not yet played counts as a win for the higher-ranked team by the betting spread, and the ratings, records, seeds and first two out on the card are the engine's projection with those results. The subtitle says so ("title games projected: the higher-rated team wins by the betting spread"), and those champions read "Projected SEC champion". No small-type footnotes on the card. The footer carries the wordmark, the CFP's rules in one line, and truecfb.com.

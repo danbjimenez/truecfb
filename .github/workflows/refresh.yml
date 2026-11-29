@@ -77,6 +77,16 @@ jobs:
       - name: Draft the weekly Top 25 post
         run: python src/bot_drafts.py top25 site data/bot
 
+      # Late season, once conference title games are on the schedule: the CFP's rules on the TrueCFB ranking,
+      # with unplayed title games projected by the betting spread (lines from CollegeFootballData).
+      - name: Draft the TrueCFB bracket post
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          SEASON=$(python -c 'import json; print(json.load(open("site/data.json"))["current"]["season"])')
+          python src/fetch_lines.py "$SEASON" data/lines.json
+          python src/bot_drafts.py bracket site "data/espn/cfb_schedule_$SEASON.parquet" data/games.csv data/lines.json data/bot
+
       - name: Save the new numbers
         run: |
           git add site data/bot/drafts.json
@@ -91,7 +101,7 @@ jobs:
             git push
           fi
 
-      - name: Send the CFP and Top 25 drafts to Telegram
+      - name: Send the CFP, Top 25 and bracket drafts to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
