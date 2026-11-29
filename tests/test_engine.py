@@ -21,7 +21,7 @@ def games(rows):
 
 
 def test_version():
-    assert E.VERSION == "2026.3"
+    assert E.VERSION == "2026.4"
 
 
 def test_venue():
@@ -65,6 +65,14 @@ def test_fresh_start():
     assert abs(tab.rating.A + tab.rating.B - 100) < 1e-6 and tab.rating.A > tab.rating.B
     assert abs((tab.rating.A - tab.rating.B) - 22.5) < 1e-6   # A = 72.5 + (B - 50)
     assert tab.rating.C == 50 and tab.attrs["iters"] < 1000
+
+
+def test_no_limit():
+    """A Game Rating is exactly its parts (2026.4); tests/test_reply_bot.py checks the same on every published
+    game, where some pass 100 or fall below 0."""
+    g = games([("B", "C", 50, 0, False), ("B", "D", 50, 0, False), ("A", "B", 50, 0, False), ("C", "D", 3, 0, False)])
+    tab, det = E.rate(g, E.margin_curve(g), 3.0)
+    assert np.allclose(det.game_rating, det.raw + det.venue + (det.opp_rating - 50))
 
 
 def test_ties_in_name_order():

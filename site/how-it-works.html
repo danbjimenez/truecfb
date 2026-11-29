@@ -39,41 +39,31 @@
 <main class="page">
 <header>
     <h1>How it works</h1>
-    <p class="sub">Every team earns a Game Rating for each game it plays: 0 to 100 in the regular season, and more in a bowl or playoff game. Its TrueCFB Team Rating is the average of its Game Ratings. The ranking is the teams in order of Team Rating.</p>
+    <p class="sub">Every team earns a Game Rating for each game it plays, usually between 0 and 100. Its TrueCFB Team Rating is the average of its Game Ratings. The ranking is the teams in order of Team Rating.</p>
   </header>
 
   <section class="panel" id="rules">
-    <h2>The seven rules</h2>
+    <h2>The six rules</h2>
     <ol class="rules">
       <li>A win starts at 70 and a loss at 30.</li>
       <li>Add your opponent's strength, win or lose. Strength is listed beside every team: it is how far the team is rated above or below 50. An FCS opponent counts as a 25, so its strength is −25.</li>
       <li>Add 1 point for every 4 points you win by, up to a 40-point margin (+10). A loss takes off the same: 1 point for every 4 points you lose by, down to −10. A 14-point win adds 3.5. Overtime games count by their final score.</li>
       <li>Add 3 on the road, subtract 3 at home, nothing at a neutral site.</li>
-      <li>Keep the result between 0 and 100. That is the team's Game Rating. A Team Rating is the average of its Game Ratings.</li>
+      <li>Add it up. That is the team's Game Rating: most fall between 0 and 100, and a big road win over the very best team can pass 100. A Team Rating is the average of its Game Ratings.</li>
       <li>Every game has a Matchup Rating: 100 plus both teams' strengths, which is the same as the two Team Ratings added together. Two average teams make a 100. The two best teams make about 155. It is the pot the two teams split: rules 1, 3 and 4 divide the 100 between the winner and the loser, and each team takes the other team's strength.</li>
     </ol>
-    <p class="note">In short: Game Rating = win 70 (or loss 30) + opponent's strength + margin + venue, kept between 0 and 100.</p>
+    <p class="note">In short: Game Rating = win 70 (or loss 30) + opponent's strength + margin + venue. Nothing else.</p>
   </section>
 
   <section class="panel" id="one-game">
     <h2>Rate a game yourself</h2>
-    <p class="note">Set how good the opponent is, where the game is played and what kind of game it is. The lines show the Game Rating for the winner and the loser at each final margin. Bowl and playoff points are added after the 0 to 100 limit.</p>
+    <p class="note">Set how good the opponent is and where the game is played. The lines show the Game Rating for the winner and the loser at each final margin. Every game, bowls and playoff games included, is rated this way.</p>
     <div class="calc">
       <div class="field wide"><label for="opp">Opponent rating: <span id="opp-v">50</span> (strength <span id="opp-b">0</span>)</label><input type="range" id="opp" min="15" max="85" step="1" value="50"></div>
       <div class="field"><span class="lab" id="ven-l">Venue</span>
         <div class="seg" role="group" aria-labelledby="ven-l" id="ven">
           <button type="button" data-v="-1" aria-pressed="false">Home</button><button type="button" data-v="0" aria-pressed="true">Neutral</button><button type="button" data-v="1" aria-pressed="false">Road</button>
         </div>
-      </div>
-      <div class="field"><label for="kind">Game</label>
-        <select id="kind">
-          <option value="reg">Regular season</option>
-          <option value="bowl">Regular bowl</option>
-          <option value="earlier">Playoff, first round</option>
-          <option value="quarterfinal">Playoff, quarterfinal</option>
-          <option value="semifinal">Playoff, semifinal</option>
-          <option value="final">Playoff, final</option>
-        </select>
       </div>
     </div>
     <svg class="chart" id="curve" viewBox="0 0 400 270" role="img" aria-label="Game Rating by final margin for the winner and the loser"></svg>
@@ -110,17 +100,17 @@
 
   <section class="panel" id="anchors">
     <h2>What the scale means</h2>
-    <p class="note">Regular-season games, before any bowl or playoff points.</p>
+    <p class="note">The best and worst teams here are rated about 76 and 18, as at the end of a typical season.</p>
     <div class="tablewrap">
       <table class="t-left">
         <thead><tr><th>Game</th><th>Game Rating</th></tr></thead>
         <tbody>
-          <tr><td>Beat the best team on the road by a lot</td><td class="rt">100</td></tr>
+          <tr><td>Beat the best team on the road by a lot</td><td class="rt">109.3</td></tr>
           <tr><td>Typical win over an average team (by 14), neutral site</td><td class="rt">73.5</td></tr>
           <tr><td>Lose to the best team on the road by 1</td><td class="rt">59</td></tr>
           <tr><td>Beat the worst team at home by 1</td><td class="rt">35</td></tr>
           <tr><td>Typical loss to an average team (by 14)</td><td class="rt">26.5</td></tr>
-          <tr><td>Lose to the worst team at home by a lot</td><td class="rt">0</td></tr>
+          <tr><td>Lose to the worst team at home by a lot</td><td class="rt">−15.3</td></tr>
         </tbody>
       </table>
     </div>
@@ -142,7 +132,7 @@
   <div class="in">
     <span class="wordmark">True<b>CFB</b></span>
     <p>Every FBS team rated on results alone. Every game counts. Open source formula.</p>
-    <p>TrueCFB 2026.3. <a href="/how-it-works">How it works</a> · <a href="/about">About</a> · <a href="https://github.com/danbjimenez/truecfb">Code on GitHub</a></p>
+    <p>TrueCFB 2026.4. <a href="/how-it-works">How it works</a> · <a href="/about">About</a> · <a href="https://github.com/danbjimenez/truecfb">Code on GitHub</a></p>
     <p>Game data from CollegeFootballData.com and ESPN. TrueCFB is not affiliated with the College Football Playoff, the Associated Press, ESPN or any school or conference.</p>
   </div>
 </footer>

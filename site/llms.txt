@@ -1,10 +1,10 @@
 # TrueCFB
 
-> TrueCFB is an open source college football ranking. Every FBS team is rated on game results alone, by a public, deterministic formula (TrueCFB 2026.3; any change to a rule is a new version, with every season re-run). Every game counts. It measures the season that was played; it does not predict games.
+> TrueCFB is an open source college football ranking. Every FBS team is rated on game results alone, by a public, deterministic formula (TrueCFB 2026.4; any change to a rule is a new version, with every season re-run). Every game counts. It measures the season that was played; it does not predict games.
 
 TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28-20); a rating is TrueCFB's measure.
 
-- Game Rating: what one team earns for one game, 0 to 100. A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; add 3 on the road or subtract 3 at home; and keep it within 0 to 100.
+- Game Rating: what one team earns for one game, usually 0 to 100. A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; and add 3 on the road or subtract 3 at home. The sum is the Game Rating, with no limit.
 - Team Rating: the average of a team's Game Ratings. Teams are ranked by it.
 - Strength: what a team adds to anyone who plays it, win or lose: its Team Rating minus 50.
 - Matchup Rating: the pot the two teams in a game split, 100 plus both teams' strengths.
@@ -13,15 +13,15 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 ## Current ranking: 2026 season, through week 13 (games through 28 Nov 2026)
 
 1. [Georgia](https://truecfb.com/team/georgia): Team Rating 75.9, 11-1, SEC
-2. [Texas](https://truecfb.com/team/texas): Team Rating 75.8, 10-2, SEC
+2. [Texas](https://truecfb.com/team/texas): Team Rating 75.7, 10-2, SEC
 3. [Utah](https://truecfb.com/team/utah): Team Rating 75.0, 12-0, Big 12
 4. [Notre Dame](https://truecfb.com/team/notre-dame): Team Rating 73.7, 11-1, FBS Independents
 5. [Miami](https://truecfb.com/team/miami): Team Rating 72.8, 11-1, ACC
 6. [Tennessee](https://truecfb.com/team/tennessee): Team Rating 70.6, 10-2, SEC
 7. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 70.3, 11-1, ACC
-8. [Texas Tech](https://truecfb.com/team/texas-tech): Team Rating 68.8, 11-1, Big 12
-9. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.5, 9-3, SEC
-10. [BYU](https://truecfb.com/team/byu): Team Rating 67.9, 10-2, Big 12
+8. [Texas Tech](https://truecfb.com/team/texas-tech): Team Rating 68.7, 11-1, Big 12
+9. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.4, 9-3, SEC
+10. [BYU](https://truecfb.com/team/byu): Team Rating 67.8, 10-2, Big 12
 11. [Indiana](https://truecfb.com/team/indiana): Team Rating 66.3, 10-2, Big Ten
 12. [Iowa](https://truecfb.com/team/iowa): Team Rating 66.1, 10-2, Big Ten
 13. [UCLA](https://truecfb.com/team/ucla): Team Rating 65.8, 10-2, Big Ten
@@ -29,8 +29,8 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 15. [USC](https://truecfb.com/team/usc): Team Rating 65.4, 9-3, Big Ten
 16. [Oklahoma](https://truecfb.com/team/oklahoma): Team Rating 65.3, 8-4, SEC
 17. [Ole Miss](https://truecfb.com/team/ole-miss): Team Rating 65.1, 8-4, SEC
-18. [Houston](https://truecfb.com/team/houston): Team Rating 64.4, 9-3, Big 12
-19. [Ohio State](https://truecfb.com/team/ohio-state): Team Rating 64.1, 8-4, Big Ten
+18. [Houston](https://truecfb.com/team/houston): Team Rating 64.3, 9-3, Big 12
+19. [Ohio State](https://truecfb.com/team/ohio-state): Team Rating 64.0, 8-4, Big Ten
 20. [LSU](https://truecfb.com/team/lsu): Team Rating 64.0, 7-5, SEC
 21. [Oregon](https://truecfb.com/team/oregon): Team Rating 63.7, 8-4, Big Ten
 22. [Auburn](https://truecfb.com/team/auburn): Team Rating 63.7, 8-4, SEC

@@ -1,4 +1,4 @@
-# TrueCFB 2026.3: why it works the way it does
+# TrueCFB 2026.4: why it works the way it does
 
 The rules and numbers are in the [README](../README.md). This file keeps the reasoning: the goals, why each setting has the value it has, what was tried and dropped, and what the postseason points do. TrueCFB was designed by Dan Jimenez with Claude in November 2026, 2026.1 was released on 21 November 2026, and 2026.2 (the margin rule) on 27 November 2026.
 
@@ -35,7 +35,7 @@ Measured effect (average Game Rating minus the team's own Team Rating, 11 season
 ## One answer, and 2020
 
 - Opponent ratings come from the same calculation: start every team at 50 and repeat until nothing moves. Starting at 50 is part of the rule.
-- Late in every season except 2020, starting anywhere gives the same ratings (checked on all 191 non-2020 snapshots, from starts of 5, 50 and 95; re-checked for 2026.2 on 179 weekly and end-of-season snapshots). The level is held in place by FCS games and the 0 to 100 limits. Since 2026.3 there are no carried-over placeholders, so in the first weeks, groups of teams that have only played each other are not tied to the rest: each such group keeps an average of 50 (weighted by games), which is what starting at 50 gives. Each round of the calculation moves halfway to the new averages, because a pair that has only played each other would otherwise flip back and forth forever; where the answer is unique, halfway steps reach the same answer.
+- Late in every season except 2020, starting anywhere gives the same ratings (checked on all 191 non-2020 snapshots, from starts of 5, 50 and 95; re-checked for 2026.2 on 179 weekly and end-of-season snapshots). The level is held in place by FCS games (and, before 2026.4, the 0 to 100 limits). Since 2026.3 there are no carried-over placeholders, so in the first weeks, groups of teams that have only played each other are not tied to the rest: each such group keeps an average of 50 (weighted by games), which is what starting at 50 gives. Each round of the calculation moves halfway to the new averages, because a pair that has only played each other would otherwise flip back and forth forever; where the answer is unique, halfway steps reach the same answer.
 - 2020: in five late-season snapshots the ratings depend on the starting point (by up to 14.5 points), because conference-only schedules left nothing tying one conference's level to another's. That season is marked unreliable and left out of summary figures. Bonus at 0.9 remains the fallback if a future season is cut into isolated groups.
 
 ## 2026.3: only the scoreboard (28 Nov 2026, Dan's call)
@@ -47,6 +47,10 @@ Dan wanted every game to count the same, with no adjustment a fan has to learn: 
 - Champions finish at 74 to 82 instead of 89 to 98, so year-end ratings read like in-season ratings (the 8-point postseason drift is gone).
 - Early weeks swing a lot. Through week 1 of 2026, USC is at 100 (wins over San José State and Fresno State, in a group of teams not yet tied to the rest) and the average gap to the AP poll is 26 spots in week 2 (was 8). By week 5 the gap is 12 (was 7); from week 6 on it is within about a spot of before. Before any game, every team is 50 and the list is in name order.
 - 2020, already unreliable, gets stranger: Ball State finishes 2nd.
+
+## 2026.4: no 0 to 100 limit (29 Nov 2026, Dan's call)
+
+Dan found the limit arbitrary and wanted the math as simple and consistent as possible: a Game Rating is now exactly win/loss + opponent strength + margin + venue. Once 2026.3 removed postseason points, the limit almost never applied: of 21,111 Game Ratings since 2014, 19 summed above 100 (the highest 104.2, or 107.8 in 2020) and 66 below 0. Without it, top ratings move 0.3 at most and 0 to 4 top-25 teams per season trade places with a neighbor; 2020 (unreliable) moves more. The level is still held by FCS games, and every season still settles. Side effects: the two Game Ratings in a game always add up to the Matchup Rating, and a Team Rating always splits exactly into its four average parts.
 
 ## Considered and rejected
 
@@ -93,7 +97,7 @@ Dan asked for a margin rule that is simple to say and not arbitrary. Every rule 
 - "Higher-ranked team won" slightly favors rules with less margin (no margin scores highest), so it is a check, not a target. Matching the committee is a check too, never a goal.
 - A 100 is still possible: the 80 caps the result part only; the opponent's strength comes on top. #1 beating #2 at a neutral site by 14 or more reaches 100.
 
-## Ideas for a future version (not in 2026.3)
+## Ideas for a future version (not in 2026.4)
 
 Any of these would be a new version, with every season re-run.
 

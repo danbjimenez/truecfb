@@ -54,8 +54,7 @@ def test_parts_add_up_to_every_published_game_rating():
         for gs in BOOK.sched(y).values():
             for g in gs:
                 p = X.parts(BOOK, g)
-                rebuilt = min(100.0, max(0.0, p["before_limit"]))
-                assert abs(rebuilt - g[6]) <= 0.11, (y, g, p)
+                assert abs(p["total"] - g[6]) <= 0.11, (y, g, p)      # no 0-100 limit since 2026.4
                 n += 1
     assert n > 15000, n
 

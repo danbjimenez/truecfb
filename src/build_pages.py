@@ -302,7 +302,7 @@ def rankings_json(S):
         "source": "https://github.com/danbjimenez/truecfb", "license": "MIT",
         "season": int(y), "point": S.snap["label"], "games_through": cur["through"],
         "season_complete": cur["default"] == "final",
-        "fields": {"rank": "TrueCFB rank among FBS teams", "rating": "Team Rating: the average of the team's Game Ratings, 0 to 100",
+        "fields": {"rank": "TrueCFB rank among FBS teams", "rating": "Team Rating: the average of the team's Game Ratings, about 0 to 100",
                    "bonus": "Strength: what the team adds to anyone who plays it, win or lose: Team Rating minus 50 (the key is still named bonus, its name before 27 Nov 2026)",
                    "cfp_rank": "College Football Playoff committee rank at this point, or null", "ap_rank": "AP poll rank at this point, or null"},
         "teams": [{"rank": r[0], "team": r[1], "conference": D["team_conf"][y].get(r[1]), "rating": r[2], "wins": r[3], "losses": r[4],
@@ -320,7 +320,7 @@ def llms_txt(S):
 
 TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28-20); a rating is TrueCFB's measure.
 
-- Game Rating: what one team earns for one game, 0 to 100. A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; add 3 on the road or subtract 3 at home; and keep it within 0 to 100.
+- Game Rating: what one team earns for one game, usually 0 to 100. A win starts at 70 and a loss at 30; add the opponent's strength; add 1 point for every 4 points of margin (up to 10) for a win, or take it off for a loss; and add 3 on the road or subtract 3 at home. The sum is the Game Rating, with no limit.
 - Team Rating: the average of a team's Game Ratings. Teams are ranked by it.
 - Strength: what a team adds to anyone who plays it, win or lose: its Team Rating minus 50.
 - Matchup Rating: the pot the two teams in a game split, 100 plus both teams' strengths.

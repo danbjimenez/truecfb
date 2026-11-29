@@ -1,9 +1,10 @@
-"""TrueCFB rating engine, version 2026.3, 28 Nov 2026  (results only; team-blind; reproducible)
+"""TrueCFB rating engine, version 2026.4, 29 Nov 2026  (results only; team-blind; reproducible)
 Versions are numbered year.release: 2026.1 was the first public version (released as "v1.0" on
 21 Nov 2026); 2026.2 changed the margin rule (1 point per 4 points of margin instead of a curve,
 overtime games count by their final score) and fixed venue at 3. 2026.3 made every game count the
 same: bowl and playoff games earn no extra points, and every team starts each season fresh, with no
-carryover from last season. Every other rule is as in 2026.2.
+carryover from last season. 2026.4 dropped the 0-100 limit on a Game Rating, so a Game Rating is
+exactly the sum of its parts. Every other rule is as in 2026.2.
 Any change to a rule or number below is a new version, with every season re-run.
 
 GAME RATING, computed for each FBS team in each game:
@@ -14,7 +15,8 @@ GAME RATING, computed for each FBS team in each game:
      m is the final score margin, overtime included.
   4. Venue: road team +3, home team -3, neutral site 0 (the measured edge of home teams in
      conference games on this scale, 2.75, rounded).
-  5. Keep the result between 0 and 100.
+  The sum is the Game Rating, with no limit: most fall between 0 and 100, and a big road win over the
+  very best team can pass 100 (before 2026.4 the result was kept between 0 and 100).
   Conference title games, bowls and playoff games are rated exactly like any other game.
 TEAM RATING = average of its Game Ratings this season. Every game counts, and only this season's
   games count: a team that has not played yet is at 50.
@@ -32,7 +34,7 @@ import numpy as np
 import pandas as pd
 
 NAME = "TrueCFB"              # named 22 Nov 2026; the name is not part of the formula
-VERSION = "2026.3"          # year.release; 2026.1 was released as "v1.0"
+VERSION = "2026.4"          # year.release; 2026.1 was released as "v1.0"
 WIN_RANGE = (70.0, 80.0)      # a win before margin .. a win by MARGIN_CAP or more; losses mirror it (30 .. 20)
 VENUE = 3.0                   # road +3, home -3, neutral 0 (the measured edge, 2.75, rounded; 2.86 measured before 2026.2)
 MARGIN_CAP = 40               # margin stops counting here: 1 point per 4 points, at most 10 (2026.1 used a curve)
@@ -122,7 +124,7 @@ def rate(games, F, v, win=WIN_RANGE, b=OPP_WEIGHT, fcs=FCS_RATING, tol=1e-10, st
 
     def game_ratings(rt):
         oq = np.where(opp >= 0, rt[np.clip(opp, 0, None)], fcs)
-        return np.clip(raw + ven + b * (oq - 50.0), 0.0, 100.0), oq
+        return raw + ven + b * (oq - 50.0), oq
 
     for it in range(100000):
         adj, _ = game_ratings(rating)
