@@ -13868,5 +13868,246 @@
    }
   },
   "created": "2026-11-29T03:06:23Z"
+ },
+ "401858538": {
+  "post": "Indiana keeps its #12 spot in the TrueCFB ranking with a 41-14 win over #93-ranked Purdue. Indiana's Team Rating rises 0.2 to 66.1.\n#IUFB #BoilerUp",
+  "length": 147,
+  "alt": "FINAL: Indiana 41, Purdue 14 · home win\nMatchup Rating 110\nIndiana: Game Rating 67.8 · Team Rating 66.1 (+0.2) · #12\nPurdue: Game Rating 42.4 · Team Rating 44.0 (-0.2) · #93",
+  "day": "2026-11-28",
+  "matchup_rating": 110,
+  "teams": [
+   "Indiana",
+   "Purdue"
+  ],
+  "impact": {
+   "game_id": 401858538,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 110,
+   "matchup_pct": 72,
+   "winner": "Indiana",
+   "teams": [
+    {
+     "team": "Indiana",
+     "fbs": true,
+     "points": 41,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -6.0,
+      "margin": 6.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      10,
+      2
+     ],
+     "game_rating_pct": 77,
+     "game_rating": 67.8,
+     "rating_before": 65.9,
+     "rating_after": 66.1,
+     "change": 0.2,
+     "rank_before": 12,
+     "rank_after": 12,
+     "bonus": 16.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Purdue",
+     "fbs": true,
+     "points": 14,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 16.1,
+      "margin": -6.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 39,
+     "game_rating": 42.4,
+     "rating_before": 44.2,
+     "rating_after": 44.0,
+     "change": -0.2,
+     "rank_before": 93,
+     "rank_after": 93,
+     "bonus": -6.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Western Kentucky",
+      "change": 0.02,
+      "rating_after": 34.4,
+      "rank_before": 119,
+      "rank_after": 119,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ohio State",
+      "change": 0.02,
+      "rating_after": 64.4,
+      "rank_before": 19,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Texas",
+      "change": 0.02,
+      "rating_after": 54.0,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Wisconsin",
+      "change": -0.02,
+      "rating_after": 59.4,
+      "rank_before": 29,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Purdue",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Notre Dame",
+      "change": -0.02,
+      "rating_after": 73.7,
+      "rank_before": 4,
+      "rank_after": 4,
+      "link": [
+       {
+        "vs": "Purdue",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wake Forest",
+      "change": -0.02,
+      "rating_after": 70.0,
+      "rank_before": 8,
+      "rank_after": 8,
+      "link": [
+       {
+        "vs": "Purdue",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Wisconsin",
+      "change": -0.02,
+      "rating_after": 59.4,
+      "rank_before": 29,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Purdue",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Notre Dame",
+      "change": -0.02,
+      "rating_after": 73.7,
+      "rank_before": 4,
+      "rank_after": 4,
+      "link": [
+       {
+        "vs": "Purdue",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wake Forest",
+      "change": -0.02,
+      "rating_after": 70.0,
+      "rank_before": 8,
+      "rank_after": 8,
+      "link": [
+       {
+        "vs": "Purdue",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UCLA",
+      "change": -0.02,
+      "rating_after": 65.9,
+      "rank_before": 13,
+      "rank_after": 13,
+      "link": [
+       {
+        "vs": "Purdue",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": 0.02,
+      "rating_after": 34.4,
+      "rank_before": 119,
+      "rank_after": 119,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 0
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T03:31:44Z"
  }
 }
