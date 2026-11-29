@@ -252,7 +252,7 @@ def scatter(snap):
     xs, ys = [p[1] for p in pts], [p[2] for p in pts]
     xlo, xhi = min(xs) - 1.6, max(xs) + 1.6          # room for half a logo at every edge
     ylo, yhi = min(ys) - 1.4, max(ys) + 1.4
-    x0, x1, y0, y1 = 96, 840, 140, 580
+    x0, x1, y0, y1 = 96, W - 48, 140, 580      # the whole width: no side panel (Dan, 29 Nov 2026)
     X = lambda v: x0 + (v - xlo) / (xhi - xlo) * (x1 - x0)
     Y = lambda v: y1 - (v - ylo) / (yhi - ylo) * (y1 - y0)
     d.rectangle([*P(x0, y0), *P(x1, y1)], fill="#ffffff", outline=C.LINE, width=S)
@@ -296,25 +296,6 @@ def scatter(snap):
             img.paste(im, (int(cx * S - im.width / 2), int(cy * S - im.height / 2)), im)
         else:
             d.ellipse([*P(cx - 5, cy - 5), *P(cx + 5, cy + 5)], fill=(182, 193, 186))
-    # Side panel: how to read it, and what the bubble shows
-    px = 876
-    d.text(P(px, 150), "HOW TO READ IT", font=font("body", 600, 13), fill=C.MUTED)
-    lines = ["Up: better record (win/loss and", "margin). Right: tougher schedule.", "Each diagonal line is one",
-             "TrueCFB Team Rating, so two teams", "on the same line are rated the", "same, however they got there."]
-    for i, ln in enumerate(lines):
-        d.text(P(px, 176 + i * 20), ln, font=font("body", 400, 14), fill=C.INK)
-    b = bubble(snap)
-    tough = max(b, key=lambda t: t["parts"][1])
-    soft = min(b, key=lambda t: t["parts"][1])
-    best = max(b, key=lambda t: t["parts"][0] + t["parts"][2])
-    d.text(P(px, 350), "THE BUBBLE (" + ("AP or CFP" if snap["use_cfp"] else "AP") + f" #{BUBBLE.start} to #{BUBBLE.stop - 1})",
-           font=font("body", 600, 13), fill=C.MUTED)
-    facts = [(f"Toughest schedule: {tough['team']}", f"{num(tough['parts'][1], True)} opp. strength, {tough['wins']}-{tough['losses']}"),
-             (f"Easiest schedule: {soft['team']}", f"{num(soft['parts'][1], True)} opp. strength, {soft['wins']}-{soft['losses']}"),
-             (f"Best record: {best['team']}", f"{num(best['parts'][0] + best['parts'][2])} win/loss + margin")]
-    for i, (a, c) in enumerate(facts):
-        d.text(P(px, 378 + i * 46), a, font=font("display", 600, 18), fill=C.INK)
-        d.text(P(px, 400 + i * 46), c, font=font("body", 400, 13), fill=C.MUTED)
     footer(d)
     return img
 
