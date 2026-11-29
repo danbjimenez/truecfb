@@ -18,6 +18,11 @@
           "TrueCFB vs the CFP ranking" post (cfp_card.py) and writes its id to <bot_dir>/new.txt. The
           id is season * 100 + the ranking's week (202613), which can never be a game id, so the same
           Telegram buttons and post-to-x.yml handle it.
+  top25:  bot_drafts.py top25 <site_dir> <bot_dir>
+          When the site's current point is a finished week with no draft yet, drafts the weekly "TrueCFB
+          Top 25" post (top25_card.py) and adds its id to <bot_dir>/new.txt (run it after cfp, which starts
+          the file). The id is season * 1000 + the week (2026013; 900 the regular-season final, 999 the
+          season final). It waits for Dan's tap like the CFP card.
 
 Every number in a draft comes from the engine through game_impact.py. Nothing here changes a rating.
 """
@@ -35,6 +40,7 @@ import engine as E  # noqa: E402
 import game_impact as GI  # noqa: E402
 import card as CARD  # noqa: E402
 import cfp_card as CFP  # noqa: E402
+import top25_card as T25  # noqa: E402
 
 KEEP_DRAFTS = 400        # drafts kept in drafts.json (about five Saturdays)
 SEND_TRIES = 4           # tries per draft when Telegram is busy (waits as asked, up to a minute each)
@@ -100,7 +106,11 @@ def draft(games_csv, src_dir, season, bot_dir, site_dir, given):
 
 def image(d):
     """The draft's card, drawn again from the numbers saved in the draft."""
-    return CFP.render(d["cfp"]) if d.get("kind") == "cfp" else CARD.render(d["impact"])
+    if d.get("kind") == "cfp":
+        return CFP.render(d["cfp"])
+    if d.get("kind") == "top25":
+        return T25.render(d["top25"])
+    return CARD.render(d["impact"])
 
 
 def cfp_week(snap, polls_dir):
@@ -141,10 +151,32 @@ def draft_cfp(site_dir, data_dir, polls_dir, bot_dir):
 
 def auto_ok(d, today=None):
     """A game result recent enough to post without a tap. A backlog after an outage, or a CFP card, is not."""
-    if d.get("kind") == "cfp" or not d.get("impact") or not d.get("day"):
+    if d.get("kind") in ("cfp", "top25") or not d.get("impact") or not d.get("day"):
         return False
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
     return 0 <= (today - date.fromisoformat(d["day"])).days <= AUTO_DAYS
+
+
+def draft_top25(site_dir, bot_dir):
+    snap = T25.snapshot(site_dir)
+    if snap is None:
+        print("the current point is not a finished week: no Top 25 draft")
+        return
+    key = str(T25.key(snap))
+    drafts = load(os.path.join(bot_dir, "drafts.json"), {})
+    if key in drafts or key in load(os.path.join(bot_dir, "posted.json"), {}):
+        print(f"Top 25 draft {key} already made")
+        return
+    text = T25.post_text(snap)
+    drafts[key] = {"kind": "top25", "post": text, "length": GI.weighted_length(text), "alt": T25.alt_text(snap),
+                   "label": f"Top 25, {T25.when(snap)}", "top25": snap,
+                   "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    save(os.path.join(bot_dir, "drafts.json"), drafts)
+    path = os.path.join(bot_dir, "new.txt")
+    ids = [x for x in open(path).read().split() if x] if os.path.exists(path) else []
+    with open(path, "w") as f:
+        f.write("\n".join(ids + [key]))
+    print(f"--- Top 25 draft {key} ({drafts[key]['length']} of {GI.MAX_POST})\n{text}\n")
 
 
 def send_card(gid, d, auto=False):
@@ -234,6 +266,8 @@ def main():
         draft(games_csv, src_dir, int(season), bot_dir, site_dir, given)
     elif cmd == "cfp":
         draft_cfp(*sys.argv[2:6])
+    elif cmd == "top25":
+        draft_top25(*sys.argv[2:4])
     elif cmd == "send":
         send(sys.argv[2], auto=len(sys.argv) > 3 and sys.argv[3] == "auto")
     else:

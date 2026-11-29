@@ -57,3 +57,11 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 - Teams on only one list start or end at a note under that list ("Outside top 25", "Not ranked by CFP").
 - No key: the brackets and lines explain themselves. Footer as on the result card: wordmark, tagline, truecfb.com.
 - "TrueCFB" without the version on the card and in the post.
+
+## Top 25 card (X posts)
+
+2400 × 1350, drawn by `src/top25_card.py` when a week's games are all final (designed 29 Nov 2026).
+- **Header band:** "TrueCFB Top 25 · 2026, games through week 13" and the #1 as the headline ("Georgia stays #1", "… moves up to #1").
+- **Two columns,** 1 to 13 and 14 to 25: rank in green, team in ink, record muted, Team Rating, and a change chip for the move since the week before (▲ blue, ▼ orange, = muted, NEW for a team not ranked before). The arrows are drawn shapes; the card fonts have no ▲ ▼.
+- Plain text only: no logos, no team colors. Teams that fell out are listed under the right column ("Out: Missouri (was 24)").
+- Footer as on the CFP card: wordmark, tagline, truecfb.com.

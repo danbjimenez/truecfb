@@ -73,6 +73,10 @@ jobs:
       - name: Draft the "TrueCFB vs the CFP ranking" post
         run: python src/bot_drafts.py cfp site data data/polls data/bot
 
+      # After cfp, which starts new.txt: a finished week with no Top 25 draft yet gets one.
+      - name: Draft the weekly Top 25 post
+        run: python src/bot_drafts.py top25 site data/bot
+
       - name: Save the new numbers
         run: |
           git add site data/bot/drafts.json
@@ -87,7 +91,7 @@ jobs:
             git push
           fi
 
-      - name: Send the CFP draft to Telegram
+      - name: Send the CFP and Top 25 drafts to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
