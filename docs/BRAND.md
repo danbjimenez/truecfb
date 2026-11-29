@@ -66,3 +66,13 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 - The band's right side says it in words: "Team Rating = the season average of every Game Rating (parts rounded): win 70 or loss 30 + opponent's strength + margin + venue".
 - Plain text only: no logos, no team colors. Teams that fell out are listed under the right column ("Out: Missouri (was 24)").
 - Footer as on the CFP card: wordmark, tagline, truecfb.com.
+
+## TrueCFB bracket card (X posts)
+
+2400 × 1350, drawn by `src/bracket_card.py` late in the season (designed 29 Nov 2026).
+- **Header band:** "The TrueCFB bracket · 2026, games through week 13", the headline "If the CFP used the TrueCFB ranking", and the CFP's rules in one sentence on the right.
+- **Bracket, left to right:** first round (8-9, 5-12, 7-10, 6-11, top to bottom), quarterfinals (each bye team over "Winner of 8-9" and that game's Matchup Rating), two empty semifinal boxes, and the title game box ("Jan 25 · Las Vegas"). No winners are filled in: TrueCFB describes, it does not pick.
+- **Each team box:** seed in green, team, record, how it got in ("SEC champion", "At-large", "Notre Dame, top 12"), its TrueCFB rank only when that differs from its seed, and its Team Rating.
+- An asterisk marks a champion taken from the TrueCFB rank because its title game is not played yet; the footnote says so and that no rating is changed. Teams in the TrueCFB top 12 that miss the field are named in the footnote.
+- Plain text only: no logos or team colors. Footer: wordmark, tagline, truecfb.com.
+

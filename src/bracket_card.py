@@ -1,0 +1,340 @@
+"""The TrueCFB bracket: the College Football Playoff's 2026-27 selection rules applied to the TrueCFB ranking,
+drawn as a card (2400 x 1350) with a short post for X.
+
+The rules (CFP Management Committee, 23 Jan 2026; still 12 teams):
+  - Automatic bids: the ACC, Big 12, Big Ten and SEC champions, wherever they are ranked; the highest-ranked
+    champion of the other six conferences (American, Conference USA, MAC, Mountain West, Pac-12, Sun Belt);
+    Notre Dame if it is ranked in the top 12.
+  - The rest of the 12 spots go to the highest-ranked remaining teams.
+  - Seeds follow the ranking: the top four in the field get byes, champions or not; an automatic qualifier
+    ranked outside the top 12 takes one of the bottom seeds.
+  - First round at the higher seed: 5-12, 6-11, 7-10, 8-9. Quarterfinals: 1 plays the 8/9 winner, 4 the
+    5/12 winner, 2 the 7/10 winner, 3 the 6/11 winner. Never reseeded.
+"The ranking" here is TrueCFB's, at the site's current point. A conference title game that has been played
+counts its real winner (the engine has already rated it). One not yet played is settled, for the bracket
+only, by the TrueCFB rank going in: the higher-ranked team is taken as champion (Dan, 29 Nov 2026). No rating
+or rank is changed for that: TrueCFB does not predict ratings. A title game with an opponent not yet set
+leaves that conference without a champion, and the card says so. No team wins anything past the first
+round on the card: it shows the field and the matchups, not picks.
+
+Everything is drawn from snapshot(), so the same snapshot always gives the same image and text. The bot
+saves the snapshot in the draft and draws the card again from it when posting.
+
+Usage: bracket_card.py <site_dir> <espn_schedule.parquet> <games.csv> <out.png>
+"""
+import json
+import os
+import sys
+
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from card import (W, H, BG, LINE, INK, MUTED, ACCENT, ON_ACCENT, ON_MUTED, PANEL, MINUS, TAGLINE,  # noqa: E402
+                  font as _font)
+import top25_card as T25  # noqa: E402
+
+S = 2
+POWER = ("ACC", "Big 12", "Big Ten", "SEC")
+OTHER = ("American Athletic", "Conference USA", "Mid-American", "Mountain West", "Pac-12", "Sun Belt")
+SHORT = {"American Athletic": "American", "Conference USA": "CUSA", "Mid-American": "MAC", "Mountain West": "Mountain West",
+         "Pac-12": "Pac-12", "Sun Belt": "Sun Belt", "ACC": "ACC", "Big 12": "Big 12", "Big Ten": "Big Ten", "SEC": "SEC"}
+FIELD = 12
+FIRST_ROUND = ((8, 9), (5, 12), (7, 10), (6, 11))       # in bracket order, top to bottom
+BYE_FOR = {(8, 9): 1, (5, 12): 4, (7, 10): 2, (6, 11): 3}
+
+
+# ---------- data ----------
+
+def title_games(espn_path, games_csv, season, conf_of):
+    """This season's conference title games: [{conf, teams: [a, b] (None for a team not set yet), winner}].
+    ESPN's schedule names them ("SEC Championship"); team ids map to TrueCFB names through the games table.
+    A played game's winner comes from the games table (the published results)."""
+    import pandas as pd
+    e = pd.read_parquet(espn_path)
+    g = pd.read_csv(games_csv, low_memory=False)
+    g = g[g.season == season]
+    name = dict(zip(g.home_id, g.home)) | dict(zip(g.away_id, g.away))
+    out = []
+    for r in e.itertuples():
+        note = str(r.notes_headline or "")
+        if "Championship" not in note or "Playoff" in note or "National" in note:
+            continue
+        ids = []
+        for col in ("home_id", "away_id"):
+            try:
+                ids.append(int(getattr(r, col)))
+            except (TypeError, ValueError):
+                ids.append(None)
+        teams = [name.get(i) for i in ids]
+        conf = next((conf_of.get(t) for t in teams if t and conf_of.get(t) in POWER + OTHER), None)
+        if conf is None:
+            continue
+        played = g[g.game_id == int(r.game_id)]
+        winner = None
+        if len(played):
+            p = played.iloc[0]
+            winner = p.home if p.home_pts > p.away_pts else p.away
+        out.append({"conf": conf, "teams": teams, "winner": winner})
+    return out
+
+
+def champion(game, rank):
+    """(champion or None, how): the real winner, or the higher TrueCFB rank going in for a game not played."""
+    if game["winner"]:
+        return game["winner"], "won"
+    a, b = game["teams"]
+    if a is None or b is None:
+        return None, "opponent not set"
+    return (a if rank[a] < rank[b] else b), "assumed"
+
+
+def snapshot(site_dir, espn_path, games_csv):
+    """The field and bracket, or None when the current point is not a finished week or no title game is set."""
+    D = json.load(open(os.path.join(site_dir, "data.json")))
+    cur = D["current"]
+    season = str(cur["season"])
+    snaps = D["seasons"][season]
+    label = next(s["label"] for s in snaps if s["id"] == cur["default"])
+    week = T25.point_week(label)
+    if week is None or week >= 900:
+        return None
+    rows = json.load(open(os.path.join(site_dir, f"rank_{season}.json")))[cur["default"]]
+    conf_of = D["team_conf"][season]
+    rank = {r[1]: r[0] for r in rows}
+    info = {r[1]: {"team": r[1], "rank": r[0], "rating": r[2], "wins": r[3], "losses": r[4],
+                   "conf": conf_of.get(r[1])} for r in rows}
+    games = title_games(espn_path, games_csv, int(season), conf_of)
+    if not games:
+        return None
+    champs, unset = {}, []
+    for gm in games:
+        t, how = champion(gm, rank)
+        if t:
+            champs[gm["conf"]] = (t, how, [x for x in gm["teams"] if x != t][0])
+        else:
+            unset.append(gm["conf"])
+    why = {}
+    for c in POWER:
+        if c in champs:
+            why[champs[c][0]] = c
+    other = sorted((champs[c][0] for c in OTHER if c in champs), key=lambda t: rank[t])
+    if other:
+        why[other[0]] = SHORT[info[other[0]]["conf"]]
+    notes = []
+    for c in unset:   # a title game whose opponent is not set yet: can it change the field?
+        best = min((r[0] for r in rows if conf_of.get(r[1]) == c), default=999)
+        if c in POWER:
+            notes.append(f"{SHORT[c]}: title game opponent not set, so its champion is left out for now")
+        elif other and best > rank[other[0]]:
+            notes.append(f"{SHORT[c]} title game not set yet; no {SHORT[c]} team ranks above {other[0]}")
+        else:
+            notes.append(f"{SHORT[c]} title game not set yet; its champion could take the bid from {other[0] if other else 'no one'}")
+    if rank.get("Notre Dame", 99) <= FIELD:
+        why.setdefault("Notre Dame", "Notre Dame")
+    field = list(why)
+    for r in rows:
+        if len(field) >= FIELD:
+            break
+        if r[1] not in field:
+            field.append(r[1])
+    field.sort(key=lambda t: rank[t])
+    teams = []
+    for seed, t in enumerate(field, 1):
+        tag = why.get(t)
+        how = None
+        if tag in POWER or (tag and tag != "Notre Dame"):
+            conf = info[t]["conf"]
+            how = next((champs[c][1] for c in champs if champs[c][0] == t), None)
+            tag = f"{SHORT[conf]} champion" + ("*" if how == "assumed" else "")
+        elif tag is None:
+            tag = "At-large"
+        else:
+            tag = "Notre Dame, top 12"
+        teams.append(dict(info[t], seed=seed, tag=tag, how=how))
+    assumed = [{"conf": SHORT[c], "champion": champs[c][0], "over": champs[c][2]} for c in POWER + OTHER
+               if c in champs and champs[c][1] == "assumed"]
+    out_of_top = [r[1] for r in rows if r[0] <= FIELD and r[1] not in field]
+    return {"season": int(season), "point": label, "week": week, "teams": teams, "assumed": assumed,
+            "notes": notes, "left_out": out_of_top}
+
+
+def key(snap):
+    """The draft id: season * 10000 + week (20260013). Never a game id (9 digits), a CFP id (6) or a Top 25 id (7)."""
+    return snap["season"] * 10000 + snap["week"]
+
+
+def by_seed(snap):
+    return {t["seed"]: t for t in snap["teams"]}
+
+
+def matchup_rating(a, b):
+    """The pot the two teams would split: 100 plus both strengths, the two Team Ratings added together."""
+    return a["rating"] + b["rating"]
+
+
+def when(snap):
+    return T25.when(snap)
+
+
+# ---------- text ----------
+
+def post_text(snap, limit=280):
+    import game_impact as GI
+    s = by_seed(snap)
+    lines = [f"The TrueCFB bracket: the CFP's rules, our ranking, {when(snap)}.", "",
+             "Byes: " + ", ".join(f"{k} {s[k]['team']}" for k in (1, 2, 3, 4)),
+             "First round: " + "; ".join(f"{s[a]['team']}-{s[b]['team']}" for a, b in ((5, 12), (6, 11), (7, 10), (8, 9)))]
+    tail = []
+    if snap["assumed"]:
+        tail.append("Unplayed title games go to the higher-ranked team; ratings unchanged.")
+    if snap["left_out"]:
+        tail.append("Left out: " + ", ".join(snap["left_out"]) + ".")
+    while tail:
+        text = "\n".join(lines + [""] + tail)
+        if GI.weighted_length(text) <= limit:
+            return text
+        tail.pop()
+    return "\n".join(lines)
+
+
+def alt_text(snap):
+    one = lambda t: f"{t['seed']} {t['team']} ({t['tag']}, TrueCFB #{t['rank']}, {t['rating']:.1f})"
+    s = by_seed(snap)
+    text = (f"The TrueCFB bracket, {snap['season']}, {when(snap)}: the College Football Playoff's selection rules "
+            f"applied to the TrueCFB ranking. Seeds: " + "; ".join(one(t) for t in snap["teams"]) + ". "
+            "Seeds 1 to 4 have byes. First round: " + "; ".join(
+                f"{s[a]['team']} vs {s[b]['team']}" for a, b in ((5, 12), (6, 11), (7, 10), (8, 9))) + ".")
+    if snap["assumed"]:
+        text += " Title games not yet played are given to the higher-ranked team, with no rating changed: " + \
+            ", ".join(f"{a['champion']} over {a['over']} ({a['conf']})" for a in snap["assumed"]) + "."
+    return text[:1000]
+
+
+# ---------- card ----------
+
+def font(kind, weight, size):
+    return _font(kind, weight, size)
+
+
+def P(*v):
+    return tuple(round(x * S) for x in v)
+
+
+def render(snap):
+    img = Image.new("RGB", (W * S, H * S), BG)
+    d = ImageDraw.Draw(img)
+    tl = lambda text, f: d.textlength(text, font=f) / S
+    s = by_seed(snap)
+
+    # Header band
+    d.rectangle([0, 0, W * S, 112 * S], fill=ACCENT)
+    d.text(P(48, 20), f"The TrueCFB bracket · {snap['season']}, {when(snap)}", font=font("body", 600, 18), fill=ON_MUTED)
+    d.text(P(46, 72), "If the CFP used the TrueCFB ranking", font=font("display", 700, 46), fill=ON_ACCENT, anchor="lm")
+    note = font("body", 500, 14)
+    rules = ["The CFP's rules: the ACC, Big 12, Big Ten and SEC champions, the best other",
+             "champion, Notre Dame if top 12, then at-large. Top 4 seeds get byes."]
+    for i, line in enumerate(rules):
+        d.text(P(W - 48, 62 + 20 * i), line, font=note, fill=ON_MUTED, anchor="rm")
+
+    # Columns: first round, quarterfinals, semifinals, final
+    X1, X2, X3, X4 = 48, 352, 656, 912
+    BW, BH = 272, 46                      # a team box
+    top, bottom = 150, 590
+    slot = (bottom - top) / 8             # eight first-round teams, top to bottom
+    head = font("body", 600, 13)
+    for x, text in ((X1, "FIRST ROUND · at the higher seed"), (X2, "QUARTERFINALS"), (X3, "SEMIFINALS"),
+                    (X4, "NATIONAL CHAMPIONSHIP")):
+        d.text(P(x, top - 18), text, font=head, fill=MUTED, anchor="lm")
+
+    def box(x, y, t, w=BW):
+        """One team: seed, name, record, how it got in (and its TrueCFB rank when that is not its seed),
+        Team Rating. y is the box's center."""
+        d.rounded_rectangle([*P(x, y - BH / 2), *P(x + w, y + BH / 2)], radius=6 * S, fill=PANEL, outline=LINE, width=S)
+        d.text(P(x + 26, y), str(t["seed"]), font=font("display", 700, 24), fill=ACCENT, anchor="rm")
+        name_f = font("display", 600, 21)
+        d.text(P(x + 36, y - 8), t["team"], font=name_f, fill=INK, anchor="lm")
+        d.text(P(x + 36 + tl(t["team"], name_f) + 7, y - 7), f"{t['wins']}-{t['losses']}",
+               font=font("body", 400, 12), fill=MUTED, anchor="lm")
+        sub = t["tag"] + (f" · TrueCFB #{t['rank']}" if t["rank"] != t["seed"] else "")
+        d.text(P(x + 36, y + 12), sub, font=font("body", 400, 12), fill=MUTED, anchor="lm")
+        d.text(P(x + w - 10, y), f"{t['rating']:.1f}", font=font("display", 600, 21), fill=INK, anchor="rm")
+
+    def empty(x, y, text, w=BW, right=None):
+        d.rounded_rectangle([*P(x, y - BH / 2), *P(x + w, y + BH / 2)], radius=6 * S, outline=LINE, width=S)
+        d.text(P(x + 14, y), text, font=font("body", 500, 14), fill=MUTED, anchor="lm")
+        if right:
+            d.text(P(x + w - 10, y), right, font=font("body", 500, 12), fill=MUTED, anchor="rm")
+
+    def link(x0, y0, x1, y1):
+        xm = (x0 + x1) / 2
+        d.line([P(x0, y0), P(xm, y0), P(xm, y1), P(x1, y1)], fill=LINE, width=S)
+
+    qf_y, sf_y = [], []
+    for i, (a, b) in enumerate(FIRST_ROUND):
+        ya, yb = top + slot * (2 * i + 0.5), top + slot * (2 * i + 1.5)
+        box(X1, ya, s[a]); box(X1, yb, s[b])
+        mid = (ya + yb) / 2
+        # Quarterfinal: the bye team on top, the first-round winner below (with that game's Matchup Rating)
+        qy = mid
+        box(X2, qy - BH / 2 - 3, s[BYE_FOR[(a, b)]])
+        wy = qy + BH / 2 + 3
+        empty(X2, wy, f"Winner of {a}-{b}", right=f"Matchup Rating {matchup_rating(s[a], s[b]):.1f}")
+        xm = X1 + BW + 16
+        for yy in (ya, yb):
+            d.line([P(X1 + BW, yy), P(xm, yy)], fill=LINE, width=S)
+        d.line([P(xm, ya), P(xm, yb)], fill=LINE, width=S)
+        d.line([P(xm, wy), P(X2, wy)], fill=LINE, width=S)
+        qf_y.append(qy)
+    for i in range(2):
+        y = (qf_y[2 * i] + qf_y[2 * i + 1]) / 2
+        for q in (qf_y[2 * i], qf_y[2 * i + 1]):
+            link(X2 + BW, q, X3, y)
+        empty(X3, y, "Semifinal", w=220)
+        sf_y.append(y)
+    fy = (sf_y[0] + sf_y[1]) / 2
+    for y in sf_y:
+        link(X3 + 220, y, X4, fy)
+    empty(X4, fy, "Jan 25 · Las Vegas", w=240)
+
+    # What was assumed, what is not set, and who missed out
+    foot = []
+    if snap["assumed"]:
+        foot.append("* Title game not yet played: the higher-ranked team is taken as champion. No rating is changed.")
+    more = list(snap["notes"])
+    if snap["left_out"]:
+        more.append("In the TrueCFB top 12 but left out: " + ", ".join(snap["left_out"]))
+    if more:
+        foot.append(". ".join(more) + ".")
+    f = font("body", 400, 13)
+    y = 612
+    for line in foot[:2]:
+        while tl(line, f) > W - 96 and len(line) > 20:
+            line = line.rsplit(" ", 1)[0] + " …"
+        d.text(P(48, y), line, font=f, fill=MUTED, anchor="lm")
+        y += 17
+
+    # Footer
+    fy2 = H - 18
+    wf = font("display", 700, 24)
+    d.text(P(48, fy2), "True", font=wf, fill=INK, anchor="lm")
+    tx = 48 + tl("True", wf)
+    d.text(P(tx, fy2), "CFB", font=wf, fill=ACCENT, anchor="lm")
+    d.text(P(tx + tl("CFB", wf) + 14, fy2 + 1), TAGLINE, font=font("body", 400, 15), fill=MUTED, anchor="lm")
+    d.text(P(W - 48, fy2), "truecfb.com", font=font("body", 600, 17), fill=INK, anchor="rm")
+    return img
+
+
+def main():
+    site_dir, espn_path, games_csv, out = sys.argv[1:5]
+    snap = snapshot(site_dir, espn_path, games_csv)
+    if snap is None:
+        sys.exit("no bracket at the current point")
+    render(snap).save(out, optimize=True)
+    import game_impact as GI
+    text = post_text(snap)
+    print(out, f"(draft {key(snap)})", "\n" + text, f"\n[{GI.weighted_length(text)} of {GI.MAX_POST}]")
+    print(json.dumps({k: snap[k] for k in ("assumed", "notes", "left_out")}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
