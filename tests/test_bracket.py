@@ -89,7 +89,7 @@ def test_projection_reranks():
     assert ("A1", "A2", "neutral", 7) in seen["results"] and ("S1", "S2", "neutral", 1) in seen["results"]
     assert {p["conf"]: p["margin"] for p in snap["projected"]}["ACC"] == 7
     assert {t["team"]: t["seed"] for t in snap["teams"]}["A1"] == 3          # a bye, from the projection
-    assert "Projected: the higher-rated team wins each title game by the betting spread." in BR.post_text(snap)
+    assert "Projected: the higher-rated team wins each title game by the spread." in BR.post_text(snap)
     assert BR.margin_for({"game_id": "9"}, "X", {"9": {"spread": -3.5}}) == (4, 3.5)
     assert BR.margin_for({"game_id": "9"}, "X", {}) == (1, None)
 

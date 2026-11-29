@@ -233,7 +233,7 @@ def post_text(snap, limit=280):
         lines.append("First two out: " + ", ".join(t["team"] for t in snap["first_out"]))
     tail = []
     if snap.get("projected"):
-        tail.append("Projected: the higher-rated team wins each title game by the betting spread.")
+        tail.append("Projected: the higher-rated team wins each title game by the spread.")
     elif snap["assumed"]:
         tail.append("Unplayed title games go to the higher-ranked team; ratings unchanged.")
     while tail:
@@ -245,18 +245,18 @@ def post_text(snap, limit=280):
 
 
 def alt_text(snap):
-    one = lambda t: f"{t['seed']} {t['team']} ({t['tag']}, TrueCFB #{t['rank']}, {t['rating']:.1f})"
+    one = lambda t: f"{t['seed']} {t['team']} ({t['tag']}{', TrueCFB #' + str(t['rank']) if t['rank'] != t['seed'] else ''}, {t['rating']:.1f})"
     s = by_seed(snap)
-    text = (f"The TrueCFB bracket, {snap['season']}, {when(snap)}: the College Football Playoff's selection rules "
-            f"applied to the TrueCFB ranking. Seeds: " + "; ".join(one(t) for t in snap["teams"]) + ". "
+    text = (f"The TrueCFB bracket, {snap['season']}, {when(snap)}: the CFP's selection rules on the TrueCFB "
+            f"ranking. Seeds, with Team Rating: " + "; ".join(one(t) for t in snap["teams"]) + ". "
             "Seeds 1 to 4 have byes. First round: " + "; ".join(
                 f"{s[a]['team']} vs {s[b]['team']}" for a, b in ((5, 12), (6, 11), (7, 10), (8, 9))) + ".")
     if snap.get("first_out"):
         text += " First two out: " + ", ".join(f"{t['team']} (TrueCFB #{t['rank']}, {t['rating']:.1f})"
                                                for t in snap["first_out"]) + "."
     if snap.get("projected"):
-        text += " Projected after the title games, each won by the higher-rated team by the betting spread: " + \
-            ", ".join(f"{p['winner']} over {p['loser']} by {p['margin']}" for p in snap["projected"]) + "."
+        text += " Title games projected, the higher-rated team winning by the betting spread: " + \
+            ", ".join(f"{p['winner']} by {p['margin']}" for p in snap["projected"]) + "."
     elif snap["assumed"]:
         text += " Title games not yet played are given to the higher-ranked team, with no rating changed: " + \
             ", ".join(f"{a['champion']} over {a['over']} ({a['conf']})" for a in snap["assumed"]) + "."
