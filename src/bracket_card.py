@@ -151,9 +151,12 @@ def snapshot(site_dir, espn_path, games_csv):
     assumed = [{"conf": SHORT[c], "champion": champs[c][0], "over": champs[c][2]} for c in POWER + OTHER
                if c in champs and champs[c][1] == "assumed"]
     out_of_top = [r[1] for r in rows if r[0] <= FIELD and r[1] not in field]
+    # The first two out: the two highest-ranked teams not in the field (the next at-large picks).
+    first_out = [dict(info[r[1]]) for r in rows if r[1] not in field][:2]
     colors = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "team_colors.json")))
     return {"season": int(season), "point": label, "week": week, "teams": teams, "assumed": assumed,
-            "notes": notes, "left_out": out_of_top, "colors": {t["team"]: colors.get(t["team"]) for t in teams}}
+            "notes": notes, "left_out": out_of_top, "first_out": first_out,
+            "colors": {t["team"]: colors.get(t["team"]) for t in teams + first_out}}
 
 
 def key(snap):
@@ -179,14 +182,14 @@ def when(snap):
 def post_text(snap, limit=280):
     import game_impact as GI
     s = by_seed(snap)
-    lines = [f"The TrueCFB bracket: the CFP's rules, our ranking, {when(snap)}.", "",
+    lines = [f"The TrueCFB bracket, {when(snap)}.", "",
              "Byes: " + ", ".join(f"{k} {s[k]['team']}" for k in (1, 2, 3, 4)),
              "First round: " + "; ".join(f"{s[a]['team']}-{s[b]['team']}" for a, b in ((5, 12), (6, 11), (7, 10), (8, 9)))]
+    if snap.get("first_out"):
+        lines.append("First two out: " + ", ".join(t["team"] for t in snap["first_out"]))
     tail = []
     if snap["assumed"]:
         tail.append("Unplayed title games go to the higher-ranked team; ratings unchanged.")
-    if snap["left_out"]:
-        tail.append("Left out: " + ", ".join(snap["left_out"]) + ".")
     while tail:
         text = "\n".join(lines + [""] + tail)
         if GI.weighted_length(text) <= limit:
@@ -202,6 +205,9 @@ def alt_text(snap):
             f"applied to the TrueCFB ranking. Seeds: " + "; ".join(one(t) for t in snap["teams"]) + ". "
             "Seeds 1 to 4 have byes. First round: " + "; ".join(
                 f"{s[a]['team']} vs {s[b]['team']}" for a, b in ((5, 12), (6, 11), (7, 10), (8, 9))) + ".")
+    if snap.get("first_out"):
+        text += " First two out: " + ", ".join(f"{t['team']} (TrueCFB #{t['rank']}, {t['rating']:.1f})"
+                                               for t in snap["first_out"]) + "."
     if snap["assumed"]:
         text += " Title games not yet played are given to the higher-ranked team, with no rating changed: " + \
             ", ".join(f"{a['champion']} over {a['over']} ({a['conf']})" for a in snap["assumed"]) + "."
@@ -283,7 +289,7 @@ def render(snap):
     SEED_L, BAR_L, BAR_W = 92, 100, 404                    # first round
     SEED_R, QBAR_L = 688, 698                              # quarterfinals
     QBAR_W = W - 48 - QBAR_L
-    BH, GAP, PAIR_GAP, TOP = 42, 6, 20, 150
+    BH, GAP, PAIR_GAP, TOP = 42, 6, 13, 144
     head = font("body", 600, 13)
     for x, text in ((BAR_L, "FIRST ROUND · at the higher seed"), (QBAR_L, "QUARTERFINALS")):
         d.text(P(x, 128), text, font=head, fill=SOFT, anchor="lm")
@@ -293,11 +299,11 @@ def render(snap):
     NAME, SUB, RATE = font("display", 700, 24), font("body", 500, 11), font("display", 600, 24)
     SEED = font("display", 700, 34)
 
-    def bar(x, y, w, t):
+    def bar(x, y, w, t, bh=BH):
         """One team on a bar in its color: logo on a white disc, name, how it got in, record, Team Rating."""
         c = bar_color(colors.get(t["team"]))
-        d.rounded_rectangle([*P(x, y), *P(x + w, y + BH)], radius=8 * S, fill=c)
-        cx, cy, r = x + 24, y + BH / 2, 16
+        d.rounded_rectangle([*P(x, y), *P(x + w, y + bh)], radius=8 * S, fill=c)
+        cx, cy, r = x + 24, y + bh / 2, 16
         d.ellipse([*P(cx - r, cy - r), *P(cx + r, cy + r)], fill=(255, 255, 255))
         lp = logo_path(t["team"])
         if os.path.exists(lp):
@@ -305,9 +311,12 @@ def render(snap):
             im.thumbnail((int(r * 1.5 * S), int(r * 1.5 * S)), Image.LANCZOS)
             img.paste(im, (int(cx * S - im.width / 2), int(cy * S - im.height / 2)), im)
         d.text(P(x + 50, y + 15), t["team"].upper(), font=NAME, fill=(255, 255, 255), anchor="lm")
-        sub = f"{t['wins']}-{t['losses']} · {t['tag']}" + (f" · TrueCFB #{t['rank']}" if t["rank"] != t["seed"] else "")
+        if "seed" in t:
+            sub = f"{t['wins']}-{t['losses']} · {t['tag']}" + (f" · TrueCFB #{t['rank']}" if t["rank"] != t["seed"] else "")
+        else:
+            sub = f"{t['wins']}-{t['losses']} · TrueCFB #{t['rank']}"
         d.text(P(x + 50, y + 32), sub, font=SUB, fill=tint(c, .72), anchor="lm")
-        d.text(P(x + w - 12, y + BH / 2), f"{t['rating']:.1f}", font=RATE, fill=(255, 255, 255), anchor="rm")
+        d.text(P(x + w - 12, y + bh / 2), f"{t['rating']:.1f}", font=RATE, fill=(255, 255, 255), anchor="rm")
 
     def seed(x, y, n):
         d.text(P(x, y + BH / 2), str(n), font=SEED, fill=(255, 255, 255), anchor="rm")
@@ -339,17 +348,23 @@ def render(snap):
     img.paste(over, (0, 0), over)
     d = ImageDraw.Draw(img)
 
-    # Notes: what was assumed, what is not set, who missed out
+    # The first two out, on bars of their own under the bracket
+    out_y = TOP + 4 * (2 * BH + GAP) + 3 * PAIR_GAP + 12
+    if snap.get("first_out"):
+        d.text(P(SEED_L, out_y + BH / 2 - 7), "FIRST", font=font("body", 600, 12), fill=SOFT, anchor="rm")
+        d.text(P(SEED_L, out_y + BH / 2 + 7), "TWO OUT", font=font("body", 600, 12), fill=SOFT, anchor="rm")
+        OW = (W - 48 - BAR_L - 12) / 2
+        for j, t in enumerate(snap["first_out"]):
+            bar(BAR_L + j * (OW + 12), out_y, OW, t)
+
+    # Notes: what was assumed and what is not set
     foot = []
     if snap["assumed"]:
         foot.append("* Title game not yet played: the higher-ranked team is taken as champion. No rating is changed.")
-    more = list(snap["notes"])
-    if snap["left_out"]:
-        more.append("In the TrueCFB top 12 but left out: " + ", ".join(snap["left_out"]))
-    if more:
-        foot.append(". ".join(more) + ".")
+    if snap["notes"]:
+        foot.append(". ".join(snap["notes"]) + ".")
     f = font("body", 400, 12)
-    yy = 596
+    yy = out_y + BH + 14 if snap.get("first_out") else 596
     for line in foot[:2]:
         while tl(line, f) > W - 96 and len(line) > 20:
             line = line.rsplit(" ", 1)[0] + " …"
@@ -357,8 +372,8 @@ def render(snap):
         yy += 16
 
     # Footer: the CFP's rules in one line, the wordmark and the address
-    d.line([P(48, 632), P(W - 48, 632)], fill=WIRE, width=S)
-    fy = 654
+    d.line([P(48, 638), P(W - 48, 638)], fill=WIRE, width=S)
+    fy = 657
     wf = font("display", 700, 24)
     d.text(P(48, fy), "True", font=wf, fill=(255, 255, 255), anchor="lm")
     tx = 48 + tl("True", wf)

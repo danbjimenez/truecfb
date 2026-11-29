@@ -59,6 +59,7 @@ def test_field_and_seeds():
     assert [seeds[k] for k in (1, 2, 3, 4)] == ["S1", "S2", "B1", "Notre Dame"]
     assert seeds[11] == "A1" and seeds[12] == "P1"
     assert snap["left_out"] == ["S4", "S5"]                            # bumped by A1 and P1, from outside the top 12
+    assert [t["team"] for t in snap["first_out"]] == ["S4", "S5"]      # the two highest-ranked teams not in
     # The open Mountain West game cannot matter: no MW team ranks above P1
     assert snap["notes"] == ["Mountain West title game not set yet; no Mountain West team ranks above P1"]
     # Ratings are the published ones, untouched
@@ -70,6 +71,7 @@ def test_text_and_card():
     text = BR.post_text(snap)
     assert GI.weighted_length(text) <= 280 and "truecfb.com" not in text
     assert "Byes: 1 S1, 2 S2, 3 B1, 4 Notre Dame" in text and "ratings unchanged" in text
+    assert "First two out: S4, S5" in text and "First two out: S4" in BR.alt_text(snap)
     assert len(BR.alt_text(snap)) <= 1000 and BR.render(snap).size == (2400, 1350)
 
 
