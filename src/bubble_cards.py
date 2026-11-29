@@ -1,15 +1,18 @@
 """TrueCFB playoff-bubble graphics (2400 x 1350 each), with short posts for X. Made 29 Nov 2026 for the
 argument over the last playoff spots; drawn by hand for now (no bot step).
 
-  face_off   The bubble side by side: TrueCFB #8 to #14, one column each, with the math (Win/Loss +
-             Opp. strength + Margin + Venue = Team Rating), wins over the TrueCFB top 25, best win, worst
-             loss and AP rank. The best value in a row is blue, the worst orange.
+  face_off   The bubble side by side, one row per team: AP and committee rank, TrueCFB rank and Team Rating
+             with its math (Win/Loss + Opp. strength + Margin + Venue), wins over the TrueCFB top 25, best
+             win and worst loss. The best value in a column is blue, the worst orange.
   scatter    Record or schedule? Every top-25 team placed by schedule (average opponent strength, across)
              and results (win/loss + margin, up). Since a Team Rating is the two added together (plus a
              small venue part), each diagonal line is one Team Rating: a team above a line and to its left
              earned the same rating with more wins and an easier schedule.
   slope      Three rankings at once: the bubble teams' spots in the committee's latest ranking, this week's
              AP poll and TrueCFB, joined by a line per team.
+
+"The bubble" is every team the AP or the committee ranks 8 to 14 in its latest list (Dan, 29 Nov 2026:
+that is the bubble everyone argues about; TrueCFB is the measuring stick, not the definition).
 
 Every number comes from what the engine published (site/rank_<season>.json, sched_<season>.json,
 rankings.json) and the saved polls (data/polls). Team colors and logos mark the teams, as on the bracket card
@@ -28,7 +31,7 @@ import card as C  # noqa: E402
 
 S = 2
 W, H = C.W, C.H
-BUBBLE = range(8, 15)          # TrueCFB #8 to #14 (Dan, 29 Nov 2026)
+BUBBLE = range(8, 15)          # ranked 8 to 14 by the AP or the committee (Dan, 29 Nov 2026)
 
 
 # ---------- data ----------
@@ -62,15 +65,15 @@ def snapshot(site_dir, data_dir):
                 "top25_wins": sum(1 for g in wins if not g[8] and rank.get(g[1], 999) <= 25),
                 "best": game(best), "worst": game(worst), "ap": ap.get(t), "cfp": cfp.get(t)}
     teams = [team(r) for r in rows if r[0] <= 25]
-    bubble_names = {t["team"] for t in teams if t["rank"] in BUBBLE}
-    # The slope chart also takes any team the AP or committee has 8 to 14 (the argument is about their spots too)
-    extra = [team(r) for r in rows if r[1] not in bubble_names and (8 <= ap.get(r[1], 99) <= 14 or 8 <= cfp.get(r[1], 99) <= 14)]
-    return {"season": int(season), "point": point, "teams": teams, "extra": extra,
+    # The bubble: ranked 8 to 14 by the AP or the committee, in AP order, then the committee's
+    pick = [team(r) for r in rows if ap.get(r[1], 99) in BUBBLE or cfp.get(r[1], 99) in BUBBLE]
+    pick.sort(key=lambda t: (t["ap"] or 99, t["cfp"] or 99))
+    return {"season": int(season), "point": point, "teams": teams, "bubble": pick,
             "cfp_week": cfp_week, "ap_week": ap_week}
 
 
 def bubble(snap):
-    return [t for t in snap["teams"] if t["rank"] in BUBBLE]
+    return snap["bubble"]
 
 
 def when(snap):
@@ -158,78 +161,71 @@ def logo(img, d, team, cx, cy, r):
 
 def face_off(snap):
     teams = bubble(snap)
-    img, d = canvas(f"TrueCFB · {snap['season']}, {when(snap)}", "The bubble, side by side")
-    d.text(P(W - 48, 72), "TrueCFB #8 to #14: who has the better case?", font=font("body", 500, 17),
+    img, d = canvas(f"TrueCFB · {snap['season']}, {when(snap)}", "The bubble, measured")
+    d.text(P(W - 48, 64), "Every team the AP or the committee ranks 8 to 14,", font=font("body", 500, 16),
            fill=C.ON_MUTED, anchor="rm")
-    L, X0 = 48, 232
-    cw = (W - 48 - X0) / len(teams)
-    cx = lambda i: X0 + cw * i + cw / 2
-    # Column heads: rank, then the team on a bar in its color with its logo
-    for i, t in enumerate(teams):
-        d.text(P(cx(i), 140), f"#{t['rank']}", font=font("display", 700, 30), fill=C.ACCENT, anchor="mm")
-        c = under_white(t["color"])
-        x0, x1 = X0 + cw * i + 4, X0 + cw * (i + 1) - 4
-        d.rounded_rectangle([*P(x0, 160), *P(x1, 198)], radius=7 * S, fill=c)
-        logo(img, d, t["team"], x0 + 18, 179, 13)
-        name = t["team"].upper()
-        f = font("display", 700, 17)
-        while d.textlength(name, font=f) / S > x1 - x0 - 40 and f.size > 12 * S:
-            f = font("display", 700, f.size / S - 1)
-        d.text(P(x0 + 36, 179), name, font=f, fill="#ffffff", anchor="lm")
+    d.text(P(W - 48, 86), "by the TrueCFB numbers", font=font("body", 500, 16), fill=C.ON_MUTED, anchor="rm")
+    tl = lambda text, f: d.textlength(text, font=f) / S
 
     def colored(vals, better_high=True):
-        """Blue for the group's best value, orange for its worst (none when all are equal)."""
+        """Blue for the group's best value, orange for its worst (ink when all are equal)."""
         good = [v for v in vals if v is not None]
         if not good or max(good) == min(good):
             return [C.INK] * len(vals)
         hi, lo = (max(good), min(good)) if better_high else (min(good), max(good))
         return [C.UP if v == hi else C.DOWN if v == lo else C.INK for v in vals]
 
-    rows = [
-        ("Team Rating", [t["rating"] for t in teams], lambda t: num(t["rating"]), True, ("display", 700, 26)),
-        ("Record", [t["wins"] - t["losses"] for t in teams], lambda t: f"{t['wins']}-{t['losses']}", True, ("display", 600, 22)),
-        ("Win/Loss", [t["parts"][0] for t in teams], lambda t: num(t["parts"][0]), True, ("display", 600, 22)),
-        ("+ Opp. strength", [t["parts"][1] for t in teams], lambda t: num(t["parts"][1], True), True, ("display", 600, 22)),
-        ("+ Margin", [t["parts"][2] for t in teams], lambda t: num(t["parts"][2], True), True, ("display", 600, 22)),
-        ("+ Venue", [None] * len(teams), lambda t: num(t["parts"][3], True), True, ("display", 600, 22)),
-        ("Wins over the TrueCFB top 25", [t["top25_wins"] for t in teams], lambda t: str(t["top25_wins"]), True, ("display", 600, 22)),
+    # Columns: (heading, right edge or left edge, align, value text, value for color, higher is better)
+    pr = lambda r: f"#{r}" if r else "NR"
+    cols = [
+        ("AP", 268, "rm", lambda t: pr(t["ap"]), None, None),
+        ("CFP", 318, "rm", lambda t: pr(t["cfp"]), None, None),
+        ("TrueCFB", 388, "rm", lambda t: f"#{t['rank']}", lambda t: -t["rank"], True),
+        ("Team Rating", 470, "rm", lambda t: num(t["rating"]), lambda t: t["rating"], True),
+        ("Record", 530, "rm", lambda t: f"{t['wins']}-{t['losses']}", lambda t: t["wins"] - t["losses"], True),
+        ("Win/ Loss", 588, "rm", lambda t: num(t["parts"][0]), lambda t: t["parts"][0], True),
+        ("Opp. strength", 652, "rm", lambda t: num(t["parts"][1], True), lambda t: t["parts"][1], True),
+        ("Margin", 712, "rm", lambda t: num(t["parts"][2], True), lambda t: t["parts"][2], True),
+        ("Top-25 wins", 772, "rm", lambda t: str(t["top25_wins"]), lambda t: t["top25_wins"], True),
     ]
-    y = 226
-    for k, (label, vals, text, high, fspec) in enumerate(rows):
-        if k:
-            d.line([P(L, y - 18), P(W - 48, y - 18)], fill=C.LINE, width=S)
-        d.text(P(L, y), label, font=font("body", 500, 14), fill=C.MUTED, anchor="lm")
-        cols = colored(vals, high)
-        for i, t in enumerate(teams):
-            d.text(P(cx(i), y), text(t), font=font(*fspec), fill=C.ACCENT if k == 0 else cols[i], anchor="mm")
-        y += 36
-
-    def game_cell(i, g, y, won):
-        if not g:
-            d.text(P(cx(i), y), "none", font=font("body", 400, 13), fill=C.MUTED, anchor="mm")
-            return
-        opp = g["opp"] + ("" if g["fcs"] or g["opp_rank"] is None else f" (#{g['opp_rank']})")
-        f = font("display", 600, 16)
-        while d.textlength(opp, font=f) / S > cw - 8 and f.size > 11 * S:
-            f = font("display", 600, f.size / S - 1)
-        d.text(P(cx(i), y - 9), opp, font=f, fill=C.INK, anchor="mm")
-        score = f"{max(g['pf'], g['pa'])}-{min(g['pf'], g['pa'])} · {num(g['gr'])}"
-        d.text(P(cx(i), y + 10), ("W " if won else "L ") + score, font=font("body", 500, 12), fill=C.MUTED, anchor="mm")
-
-    for label, key, won in (("Best win", "best", True), ("Worst loss", "worst", False)):
-        d.line([P(L, y - 18), P(W - 48, y - 18)], fill=C.LINE, width=S)
-        d.text(P(L, y - 8), label, font=font("body", 500, 14), fill=C.MUTED, anchor="lm")
-        d.text(P(L, y + 10), "(Game Rating)", font=font("body", 400, 12), fill=C.MUTED, anchor="lm")
-        for i, t in enumerate(teams):
-            game_cell(i, t[key], y, won)
-        y += 44
-    d.line([P(L, y - 20), P(W - 48, y - 20)], fill=C.LINE, width=S)
-    d.text(P(L, y), "AP poll", font=font("body", 500, 14), fill=C.MUTED, anchor="lm")
-    vals = [t["ap"] for t in teams]
-    cols = colored([-v if v else None for v in vals], True)
+    TOP, ROW = 176, 41
+    HEAD = font("body", 600, 12)
+    for head, x, anchor, *_ in cols:
+        words = head.split(" ", 1) if len(head) > 7 else [head]
+        for j, wd in enumerate(words):
+            d.text(P(x, TOP - 30 + 13 * j - 6 * (len(words) - 1)), wd, font=HEAD, fill=C.MUTED, anchor="rm")
+    d.text(P(800, TOP - 30), "Best win · Game Rating", font=HEAD, fill=C.MUTED, anchor="lm")
+    d.text(P(985, TOP - 30), "Worst loss · Game Rating", font=HEAD, fill=C.MUTED, anchor="lm")
+    colors = [colored([fn(t) for t in teams], hi) if fn else [C.INK] * len(teams) for _, _, _, _, fn, hi in cols]
     for i, t in enumerate(teams):
-        d.text(P(cx(i), y), f"#{t['ap']}" if t["ap"] else "NR", font=font("display", 600, 22), fill=cols[i], anchor="mm")
-    footer(d, "Blue: best on the bubble · orange: worst · Team Rating = Win/Loss + Opp. strength + Margin + Venue")
+        y = TOP + i * ROW + ROW / 2 - 6
+        if i:
+            d.line([P(48, y - ROW / 2), P(W - 48, y - ROW / 2)], fill=C.LINE, width=S)
+        # The team on a bar in its color with its logo
+        c = under_white(t["color"])
+        d.rounded_rectangle([*P(48, y - 15), *P(222, y + 15)], radius=6 * S, fill=c)
+        logo(img, d, t["team"], 64, y, 11)
+        name, f = t["team"].upper(), font("display", 700, 17)
+        while tl(name, f) > 138 and f.size > 12 * S:
+            f = font("display", 700, f.size / S - 1)
+        d.text(P(82, y), name, font=f, fill="#ffffff", anchor="lm")
+        for k, (head, x, anchor, text, fn, hi) in enumerate(cols):
+            big = head in ("TrueCFB", "Team Rating")
+            fill = C.ACCENT if head == "Team Rating" else colors[k][i]
+            d.text(P(x, y), text(t), font=font("display", 700 if big else 600, 21 if big else 19), fill=fill, anchor="rm")
+        for x, key, won in ((800, "best", True), (985, "worst", False)):
+            g = t[key]
+            if not g:
+                d.text(P(x, y), "none", font=font("body", 400, 13), fill=C.MUTED, anchor="lm")
+                continue
+            opp = g["opp"] + ("" if g["fcs"] or g["opp_rank"] is None else f" (#{g['opp_rank']})")
+            fo = font("display", 600, 16)
+            while tl(opp, fo) > 175 and fo.size > 11 * S:
+                fo = font("display", 600, fo.size / S - 1)
+            d.text(P(x, y - 8), opp, font=fo, fill=C.INK, anchor="lm")
+            d.text(P(x, y + 10), f"{'W' if won else 'L'} {max(g['pf'], g['pa'])}-{min(g['pf'], g['pa'])} · {num(g['gr'])}",
+                   font=font("body", 500, 12), fill=C.MUTED, anchor="lm")
+    footer(d, "Blue: best of the group · orange: worst · Team Rating = Win/Loss + Opp. strength + Margin + Venue")
     return img
 
 
@@ -317,7 +313,7 @@ def scatter(snap):
     tough = max(b, key=lambda t: t["parts"][1])
     soft = min(b, key=lambda t: t["parts"][1])
     best = max(b, key=lambda t: t["parts"][0] + t["parts"][2])
-    d.text(P(px, 320), "THE BUBBLE (TrueCFB #8 to #14)", font=font("body", 600, 13), fill=C.MUTED)
+    d.text(P(px, 320), "THE BUBBLE (AP or CFP #8 to #14)", font=font("body", 600, 13), fill=C.MUTED)
     facts = [(f"Toughest schedule: {tough['team']}", f"{num(tough['parts'][1], True)} opp. strength, {tough['wins']}-{tough['losses']}"),
              (f"Easiest schedule: {soft['team']}", f"{num(soft['parts'][1], True)} opp. strength, {soft['wins']}-{soft['losses']}"),
              (f"Best results: {best['team']}", f"{num(best['parts'][0] + best['parts'][2])} win/loss + margin")]
@@ -331,7 +327,7 @@ def scatter(snap):
 # ---------- 3. three rankings at once ----------
 
 def slope(snap):
-    teams = bubble(snap) + snap["extra"]
+    teams = bubble(snap)
     img, d = canvas(f"The bubble in three rankings · {snap['season']}", "Committee, AP, TrueCFB")
     tl = lambda text, f: d.textlength(text, font=f) / S
     cols = [("CFP committee", "cfp", f"week {snap['cfp_week']} ranking, before rivalry week"),
@@ -385,7 +381,7 @@ def slope(snap):
             y += 17
         used.append(y)
         d.text(P(xs[0] - 50, y), t["team"], font=font("display", 600, 16), fill=C.INK, anchor="rm")
-    footer(d, "TrueCFB #8 to #14, plus teams the committee or AP has 8 to 14")
+    footer(d, "The bubble: every team the committee or the AP ranks 8 to 14")
     return img
 
 
@@ -395,34 +391,34 @@ def posts(snap):
     b = bubble(snap)
     tough = max(b, key=lambda t: t["parts"][1])
     soft = min(b, key=lambda t: t["parts"][1])
-    face = (f"The playoff bubble, side by side: TrueCFB #8 to #14.\n\n"
-            + "\n".join(f"#{t['rank']} {t['team']} {t['wins']}-{t['losses']}, {num(t['rating'])}" for t in b)
-            + "\n\nWho has the better case?")
+    pr = lambda r: str(r) if r else "NR"
+    face = ("The playoff bubble, measured. AP/CFP rank \u2192 TrueCFB:\n\n"
+            + "\n".join(f"{t['team']} {pr(t['ap'])}/{pr(t['cfp'])} \u2192 {t['rank']}" for t in b))
     scat = (f"Record or schedule? Every TrueCFB top-25 team by results (up) and schedule (right). "
             f"Same diagonal line, same Team Rating.\n\n"
-            f"Toughest bubble schedule: {tough['team']} ({num(tough['parts'][1], True)}). "
+            f"Toughest schedule on the bubble: {tough['team']} ({num(tough['parts'][1], True)}). "
             f"Easiest: {soft['team']} ({num(soft['parts'][1], True)}).")
-    allt = b + snap["extra"]
-    gaps = sorted(allt, key=lambda t: -abs((t["cfp"] or 26) - t["rank"]))[:3]
+    gaps = sorted(b, key=lambda t: (-abs((t["ap"] or 26) - t["rank"]), t["rank"]))[:3]
     slp = ("The bubble in three rankings: the committee (before rivalry week), this week's AP poll and TrueCFB.\n\n"
-           "Biggest gaps between the committee and TrueCFB: "
-           + ", ".join(f"{t['team']} {t['cfp'] or 'NR'}/{t['rank']}" for t in gaps) + " (CFP/TrueCFB).")
+           "Biggest gaps between the AP and TrueCFB: "
+           + ", ".join(f"{t['team']} {pr(t['ap'])}/{t['rank']}" for t in gaps) + " (AP/TrueCFB).")
     return {"face_off": face, "scatter": scat, "slope": slp}
 
 
 def alts(snap):
     """Every number on each card in words, within X's 1,000-character limit for alt text."""
     b = bubble(snap)
-    face = ("The playoff bubble side by side, TrueCFB #8 to #14, " + when(snap) + ": " + "; ".join(
-        f"#{t['rank']} {t['team']} {t['wins']}-{t['losses']}, Team Rating {num(t['rating'])} = {num(t['parts'][0])} win/loss "
-        f"{num(t['parts'][1], True)} opp. strength {num(t['parts'][2], True)} margin {num(t['parts'][3], True)} venue, "
-        f"{t['top25_wins']} win{'' if t['top25_wins'] == 1 else 's'} over the TrueCFB top 25, AP {('#' + str(t['ap'])) if t['ap'] else 'NR'}" for t in b) + ".")
+    pr = lambda r: f"#{r}" if r else "NR"
+    face = ("The playoff bubble, every team the AP or the committee ranks 8 to 14, by the TrueCFB numbers, " + when(snap) + ": "
+            + "; ".join(f"{t['team']} AP {pr(t['ap'])}, CFP {pr(t['cfp'])}, TrueCFB #{t['rank']}, {t['wins']}-{t['losses']}, "
+                        f"Team Rating {num(t['rating'])} = {num(t['parts'][0])} {num(t['parts'][1], True)} "
+                        f"{num(t['parts'][2], True)} {num(t['parts'][3], True)}, {t['top25_wins']} top-25 "
+                        f"win{'' if t['top25_wins'] == 1 else 's'}" for t in b) + ".")
     scat = ("Scatter of the TrueCFB top 25 by schedule (average opponent strength, across) and results (win/loss plus "
             "margin, up), with diagonal Team Rating lines. Bubble teams: " + "; ".join(
                 f"{t['team']} schedule {num(t['parts'][1], True)}, results {num(t['parts'][0] + t['parts'][2])}" for t in b) + ".")
-    allt = b + snap["extra"]
     slp = ("The bubble in three rankings (committee before rivalry week / AP this week / TrueCFB): " + "; ".join(
-        f"{t['team']} {t['cfp'] or 'NR'}/{t['ap'] or 'NR'}/{t['rank']}" for t in sorted(allt, key=lambda t: t['rank'])) + ".")
+        f"{t['team']} {t['cfp'] or 'NR'}/{t['ap'] or 'NR'}/{t['rank']}" for t in b) + ".")
     return {"face_off": face[:1000], "scatter": scat[:1000], "slope": slp[:1000]}
 
 

@@ -87,9 +87,9 @@ Dan asked for the site to use what the X cards settled:
 
 ## Playoff-bubble cards (X posts, 29 Nov 2026)
 
-Three cards for the argument over the last playoff spots, drawn by `src/bubble_cards.py` (by hand for now). "The bubble" is TrueCFB #8 to #14 (Dan).
-- **The bubble, side by side:** one column per team under a bar in its color with its logo; rows for Team Rating (green), record, the four parts, wins over the TrueCFB top 25, best win and worst loss (opponent, score, Game Rating) and AP rank. In each row the best value is blue and the worst orange.
+Three cards for the argument over the last playoff spots, drawn by `src/bubble_cards.py` (by hand for now). "The bubble" is every team the AP or the committee ranks 8 to 14 in its latest list (Dan: that is the bubble people argue about; TrueCFB is the measuring stick).
+- **The bubble, measured:** one row per team (in AP order), the team on a bar in its color with its logo, then AP and CFP rank, TrueCFB rank, Team Rating (green), record, Win/Loss, Opp. strength, Margin, wins over the TrueCFB top 25, best win and worst loss (opponent, score, Game Rating). In each column the best value is blue and the worst orange.
 - **Record or schedule?** The TrueCFB top 25 by schedule (average opponent strength, across) and results (win/loss + margin, up). Diagonal lines are Team Ratings (a rating is the two added, plus a small venue part). Bubble teams are dots in their team color with bold names; the rest are gray. A side panel says how to read it and names the bubble's toughest and easiest schedules and best results.
-- **Committee, AP, TrueCFB:** a slope chart of the bubble teams (plus any team the committee or the AP has 8 to 14) across the committee's latest ranking, the AP poll and TrueCFB, one line per team in its color, the rank inside each dot.
+- **Committee, AP, TrueCFB:** a slope chart of the bubble teams across the committee's latest ranking, the AP poll and TrueCFB, one line per team in its color, the rank inside each dot.
 - These extend the jersey exception (Dan, 29 Nov 2026): team colors and logos mark the teams on these cards as on the bracket card; nothing but results goes into a rating.
 

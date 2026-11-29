@@ -12,7 +12,7 @@ import game_impact as GI  # noqa: E402
 def test_cards():
     snap = B.snapshot(os.path.join(ROOT, "site"), os.path.join(ROOT, "data"))
     b = B.bubble(snap)
-    assert [t["rank"] for t in b] == list(range(8, 15))
+    assert all(8 <= (t["ap"] or 99) <= 14 or 8 <= (t["cfp"] or 99) <= 14 for t in b) and len(b) >= 7
     for t in b:   # the four parts add up to the published Team Rating (each rounded to 0.1)
         assert abs(sum(t["parts"]) - t["rating"]) <= 0.21, t
     posts, alts = B.posts(snap), B.alts(snap)
