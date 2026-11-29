@@ -11699,5 +11699,969 @@
    }
   },
   "created": "2026-11-28T23:56:29Z"
+ },
+ "401858316": {
+  "post": "Stanford upsets #39-ranked SMU 35-34 and moves up to #49 in the TrueCFB ranking. Stanford's Team Rating rises 1.6 to 52.8. SMU falls to #46.\n#Stanford #PonyUp",
+  "length": 158,
+  "alt": "FINAL: Stanford 35, SMU 34 · home win\nMatchup Rating 106\nStanford: Game Rating 70.6 · Team Rating 52.8 (+1.7) · #57 → #49\nSMU: Game Rating 35.6 · Team Rating 53.4 (-1.7) · #39 → #46\nRipple: Hawai'i +0.2 (lost to Stanford) · Missouri State -0.2 (lost to SMU)",
+  "day": "2026-11-28",
+  "matchup_rating": 106,
+  "teams": [
+   "Stanford",
+   "SMU"
+  ],
+  "impact": {
+   "game_id": 401858316,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 106,
+   "matchup_pct": 66,
+   "winner": "Stanford",
+   "teams": [
+    {
+     "team": "Stanford",
+     "fbs": true,
+     "points": 35,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 3.4,
+      "margin": 0.25,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 82,
+     "game_rating": 70.6,
+     "rating_before": 51.2,
+     "rating_after": 52.8,
+     "change": 1.7,
+     "rank_before": 57,
+     "rank_after": 49,
+     "bonus": 2.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "SMU",
+     "fbs": true,
+     "points": 34,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 2.8,
+      "margin": -0.25,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 32,
+     "game_rating": 35.6,
+     "rating_before": 55.1,
+     "rating_after": 53.4,
+     "change": -1.7,
+     "rank_before": 39,
+     "rank_after": 46,
+     "bonus": 3.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Hawai'i",
+      "change": 0.17,
+      "rating_after": 31.4,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Duke",
+      "change": 0.16,
+      "rating_after": 56.7,
+      "rank_before": 33,
+      "rank_after": 33,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia Tech",
+      "change": 0.15,
+      "rating_after": 42.1,
+      "rank_before": 99,
+      "rank_after": 99,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Missouri State",
+      "change": -0.16,
+      "rating_after": 31.6,
+      "rank_before": 123,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "SMU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.16,
+      "rating_after": 46.1,
+      "rank_before": 83,
+      "rank_after": 83,
+      "link": [
+       {
+        "vs": "SMU",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Florida State",
+      "change": -0.15,
+      "rating_after": 48.3,
+      "rank_before": 71,
+      "rank_after": 73,
+      "link": [
+       {
+        "vs": "SMU",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Hawai'i",
+      "change": 0.17,
+      "rating_after": 31.4,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Missouri State",
+      "change": -0.16,
+      "rating_after": 31.6,
+      "rank_before": 123,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "SMU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Duke",
+      "change": 0.16,
+      "rating_after": 56.7,
+      "rank_before": 33,
+      "rank_after": 33,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.16,
+      "rating_after": 46.1,
+      "rank_before": 83,
+      "rank_after": 83,
+      "link": [
+       {
+        "vs": "SMU",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia Tech",
+      "change": 0.15,
+      "rating_after": 42.1,
+      "rank_before": 99,
+      "rank_after": 99,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 10
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T00:17:04Z"
+ },
+ "401858539": {
+  "post": "Penn State moves up to #44 in the TrueCFB ranking with a 27-26 road win over #93-ranked Maryland. Penn State's Team Rating rises 1.2 to 53.8. Maryland falls to #96.\n#WeAre #GoTerps",
+  "length": 180,
+  "alt": "FINAL: Penn State 27, Maryland 26 · road win\nMatchup Rating 97\nPenn State: Game Rating 66.4 · Team Rating 53.8 (+1.2) · #49 → #44\nMaryland: Game Rating 30.5 · Team Rating 43.1 (-1.2) · #93 → #96\nRipple: Minnesota +0.1 (lost to Penn State) · Virginia Tech -0.1 (beat Maryland)",
+  "day": "2026-11-28",
+  "matchup_rating": 97,
+  "teams": [
+   "Maryland",
+   "Penn State"
+  ],
+  "impact": {
+   "game_id": 401858539,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 97,
+   "matchup_pct": 49,
+   "winner": "Penn State",
+   "teams": [
+    {
+     "team": "Maryland",
+     "fbs": true,
+     "points": 26,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 3.8,
+      "margin": -0.25,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      4,
+      8
+     ],
+     "game_rating_pct": 25,
+     "game_rating": 30.5,
+     "rating_before": 44.3,
+     "rating_after": 43.1,
+     "change": -1.2,
+     "rank_before": 93,
+     "rank_after": 96,
+     "bonus": -6.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Penn State",
+     "fbs": true,
+     "points": 27,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -6.9,
+      "margin": 0.25,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 75,
+     "game_rating": 66.4,
+     "rating_before": 52.6,
+     "rating_after": 53.8,
+     "change": 1.2,
+     "rank_before": 49,
+     "rank_after": 44,
+     "bonus": 3.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Minnesota",
+      "change": 0.13,
+      "rating_after": 50.5,
+      "rank_before": 61,
+      "rank_after": 61,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington",
+      "change": 0.12,
+      "rating_after": 55.2,
+      "rank_before": 39,
+      "rank_after": 38,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Buffalo",
+      "change": 0.12,
+      "rating_after": 48.1,
+      "rank_before": 77,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Virginia Tech",
+      "change": -0.12,
+      "rating_after": 47.3,
+      "rank_before": 79,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Maryland",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": -0.12,
+      "rating_after": 52.1,
+      "rank_before": 52,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Maryland",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Nebraska",
+      "change": -0.1,
+      "rating_after": 55.1,
+      "rank_before": 38,
+      "rank_after": 39,
+      "link": [
+       {
+        "vs": "Maryland",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Minnesota",
+      "change": 0.13,
+      "rating_after": 50.5,
+      "rank_before": 61,
+      "rank_after": 61,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington",
+      "change": 0.12,
+      "rating_after": 55.2,
+      "rank_before": 39,
+      "rank_after": 38,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Buffalo",
+      "change": 0.12,
+      "rating_after": 48.1,
+      "rank_before": 77,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Virginia Tech",
+      "change": -0.12,
+      "rating_after": 47.3,
+      "rank_before": 79,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Maryland",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Marshall",
+      "change": 0.12,
+      "rating_after": 41.3,
+      "rank_before": 102,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 13
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T00:17:04Z"
+ },
+ "401862839": {
+  "post": "South Florida upsets #90-ranked Tulane 34-24 and moves up to #91 in the TrueCFB ranking. South Florida's Team Rating rises 1.8 to 44.8. Tulane falls to #95.\n#GoBulls #RollWave",
+  "length": 175,
+  "alt": "FINAL: South Florida 34, Tulane 24 · home win\nMatchup Rating 88\nSouth Florida: Game Rating 62.7 · Team Rating 44.8 (+1.7)\nTulane: Game Rating 25.3 · Team Rating 43.2 (-1.8)\nRipple: Bowling Green +0.2 (lost to South Florida) · North Texas -0.2 (lost to Tulane)",
+  "day": "2026-11-28",
+  "matchup_rating": 88,
+  "teams": [
+   "South Florida",
+   "Tulane"
+  ],
+  "impact": {
+   "game_id": 401862839,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 88,
+   "matchup_pct": 33,
+   "winner": "South Florida",
+   "teams": [
+    {
+     "team": "South Florida",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -6.8,
+      "margin": 2.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 70,
+     "game_rating": 62.7,
+     "rating_before": 43.0,
+     "rating_after": 44.8,
+     "change": 1.7,
+     "rank_before": 96,
+     "rank_after": 91,
+     "bonus": -5.2,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Tulane",
+     "fbs": true,
+     "points": 24,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -5.2,
+      "margin": -2.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 15,
+     "game_rating": 25.3,
+     "rating_before": 44.9,
+     "rating_after": 43.2,
+     "change": -1.8,
+     "rank_before": 90,
+     "rank_after": 95,
+     "bonus": -6.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Bowling Green",
+      "change": 0.19,
+      "rating_after": 28.5,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "South Florida",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kent State",
+      "change": 0.18,
+      "rating_after": 27.0,
+      "rank_before": 132,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "South Florida",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Florida International",
+      "change": 0.17,
+      "rating_after": 36.1,
+      "rank_before": 113,
+      "rank_after": 112,
+      "link": [
+       {
+        "vs": "South Florida",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "North Texas",
+      "change": -0.2,
+      "rating_after": 53.1,
+      "rank_before": 48,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Southern Miss",
+      "change": -0.19,
+      "rating_after": 33.3,
+      "rank_before": 120,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": -0.19,
+      "rating_after": 48.4,
+      "rank_before": 71,
+      "rank_after": 71,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "North Texas",
+      "change": -0.2,
+      "rating_after": 53.1,
+      "rank_before": 48,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Southern Miss",
+      "change": -0.19,
+      "rating_after": 33.3,
+      "rank_before": 120,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": -0.19,
+      "rating_after": 48.4,
+      "rank_before": 71,
+      "rank_after": 71,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Alabama",
+      "change": -0.19,
+      "rating_after": 44.9,
+      "rank_before": 88,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Bowling Green",
+      "change": 0.19,
+      "rating_after": 28.5,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "South Florida",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 24
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T00:17:04Z"
+ },
+ "401864550": {
+  "post": "Northern Illinois moves up to #136 in the TrueCFB ranking with a 31-24 win over #134-ranked UTEP. Northern Illinois's Team Rating rises 1.8 to 22.5. UTEP falls to #135.\n#NIU #UTEP",
+  "length": 179,
+  "alt": "FINAL: Northern Illinois 31, UTEP 24 · home win\nMatchup Rating 45\nNorthern Illinois: Game Rating 41.3 · Team Rating 22.5 (+1.8) · #138 → #136\nUTEP: Game Rating 3.7 · Team Rating 22.5 (-1.8) · #134 → #135\nRipple: Arizona +0.2 (beat Northern Illinois) · Oklahoma -0.2 (beat UTEP)",
+  "day": "2026-11-28",
+  "matchup_rating": 45,
+  "teams": [
+   "Northern Illinois",
+   "UTEP"
+  ],
+  "impact": {
+   "game_id": 401864550,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 45,
+   "matchup_pct": 0,
+   "winner": "Northern Illinois",
+   "teams": [
+    {
+     "team": "Northern Illinois",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -27.5,
+      "margin": 1.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      1,
+      11
+     ],
+     "game_rating_pct": 38,
+     "game_rating": 41.3,
+     "rating_before": 20.7,
+     "rating_after": 22.5,
+     "change": 1.8,
+     "rank_before": 138,
+     "rank_after": 136,
+     "bonus": -27.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "UTEP",
+     "fbs": true,
+     "points": 24,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -27.5,
+      "margin": -1.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      1,
+      11
+     ],
+     "game_rating_pct": 1,
+     "game_rating": 3.7,
+     "rating_before": 24.3,
+     "rating_after": 22.5,
+     "change": -1.8,
+     "rank_before": 134,
+     "rank_after": 135,
+     "bonus": -27.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Arizona",
+      "change": 0.18,
+      "rating_after": 60.4,
+      "rank_before": 28,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "Northern Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.17,
+      "rating_after": 37.6,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Northern Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UNLV",
+      "change": 0.14,
+      "rating_after": 48.2,
+      "rank_before": 77,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Northern Illinois",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Oklahoma",
+      "change": -0.22,
+      "rating_after": 63.6,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "UTEP",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Oregon State",
+      "change": -0.18,
+      "rating_after": 48.8,
+      "rank_before": 68,
+      "rank_after": 68,
+      "link": [
+       {
+        "vs": "UTEP",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Michigan",
+      "change": -0.17,
+      "rating_after": 52.5,
+      "rank_before": 50,
+      "rank_after": 50,
+      "link": [
+       {
+        "vs": "UTEP",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oklahoma",
+      "change": -0.22,
+      "rating_after": 63.6,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "UTEP",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Arizona",
+      "change": 0.18,
+      "rating_after": 60.4,
+      "rank_before": 28,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "Northern Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Oregon State",
+      "change": -0.18,
+      "rating_after": 48.8,
+      "rank_before": 68,
+      "rank_after": 68,
+      "link": [
+       {
+        "vs": "UTEP",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.17,
+      "rating_after": 37.6,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Northern Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Michigan",
+      "change": -0.17,
+      "rating_after": 52.5,
+      "rank_before": 50,
+      "rank_after": 50,
+      "link": [
+       {
+        "vs": "UTEP",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 8
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T00:17:04Z"
  }
 }
