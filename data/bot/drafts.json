@@ -13386,5 +13386,246 @@
    }
   },
   "created": "2026-11-29T00:46:20Z"
+ },
+ "401860926": {
+  "post": "Boise State moves up to #25 in the TrueCFB ranking with a 49-28 road win over #115-ranked Colorado State. Boise State's Team Rating rises 0.3 to 60.8. Colorado State falls to #116.\n#BoiseState #CSURams",
+  "length": 201,
+  "alt": "FINAL: Boise State 49, Colorado State 28 · road win\nMatchup Rating 96\nBoise State: Game Rating 63.8 · Team Rating 60.8 (+0.3) · #26 → #25\nColorado State: Game Rating 32.5 · Team Rating 35.5 (-0.3) · #115 → #116",
+  "day": "2026-11-28",
+  "matchup_rating": 96,
+  "teams": [
+   "Colorado State",
+   "Boise State"
+  ],
+  "impact": {
+   "game_id": 401860926,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 96,
+   "matchup_pct": 48,
+   "winner": "Boise State",
+   "teams": [
+    {
+     "team": "Colorado State",
+     "fbs": true,
+     "points": 28,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 10.8,
+      "margin": -5.25,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      3,
+      9
+     ],
+     "game_rating_pct": 28,
+     "game_rating": 32.5,
+     "rating_before": 35.8,
+     "rating_after": 35.5,
+     "change": -0.3,
+     "rank_before": 115,
+     "rank_after": 116,
+     "bonus": -14.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Boise State",
+     "fbs": true,
+     "points": 49,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -14.5,
+      "margin": 5.25,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      10,
+      2
+     ],
+     "game_rating_pct": 72,
+     "game_rating": 63.8,
+     "rating_before": 60.5,
+     "rating_after": 60.8,
+     "change": 0.3,
+     "rank_before": 26,
+     "rank_after": 25,
+     "bonus": 10.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Oregon",
+      "change": 0.03,
+      "rating_after": 66.5,
+      "rank_before": 11,
+      "rank_after": 11,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Michigan",
+      "change": 0.02,
+      "rating_after": 48.3,
+      "rank_before": 75,
+      "rank_after": 75,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": 0.02,
+      "rating_after": 49.9,
+      "rank_before": 66,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "BYU",
+      "change": -0.02,
+      "rating_after": 67.8,
+      "rank_before": 10,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "Colorado State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wyoming",
+      "change": -0.02,
+      "rating_after": 42.8,
+      "rank_before": 97,
+      "rank_after": 97,
+      "link": [
+       {
+        "vs": "Colorado State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UTSA",
+      "change": -0.02,
+      "rating_after": 60.5,
+      "rank_before": 25,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Colorado State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oregon",
+      "change": 0.03,
+      "rating_after": 66.5,
+      "rank_before": 11,
+      "rank_after": 11,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "BYU",
+      "change": -0.02,
+      "rating_after": 67.8,
+      "rank_before": 10,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "Colorado State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Michigan",
+      "change": 0.02,
+      "rating_after": 48.3,
+      "rank_before": 75,
+      "rank_after": 75,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wyoming",
+      "change": -0.02,
+      "rating_after": 42.8,
+      "rank_before": 97,
+      "rank_after": 97,
+      "link": [
+       {
+        "vs": "Colorado State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": 0.02,
+      "rating_after": 49.9,
+      "rank_before": 66,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 0
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T02:41:24Z"
  }
 }
