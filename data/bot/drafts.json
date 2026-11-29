@@ -16760,5 +16760,683 @@
    }
   },
   "created": "2026-11-29T07:21:31Z"
+ },
+ "2026013": {
+  "kind": "top25",
+  "post": "Week 13 Rankings are live!\n\nLosers:\n- Oregon 12th ➡️ 21st\n- UCLA 8th ➡️ 13th\n- Louisville 21st ➡️ 25th\n\nWinners:\n- USC 22nd ➡️ 15th\n- Auburn 26th ➡️ 22nd\n- Iowa & Arizona both +3 spots\n\nCategory Kings 👑\nRecord: Utah\nOpponent Strength: Texas\nMargin of Victory: Georgia\n\n#CFP #CFB #CFBPlayoff",
+  "length": 301,
+  "alt": "TrueCFB Top 25, 2026, games through week 13, Team Rating and move since last week: 1 Georgia 75.9 (=); 2 Texas 75.7 (=); 3 Utah 75.0 (=); 4 Notre Dame 73.7 (up 1); 5 Miami 72.8 (down 1); 6 Tennessee 70.6 (up 1); 7 Wake Forest 70.3 (up 2); 8 Texas Tech 68.7 (up 2); 9 Alabama 68.4 (down 3); 10 BYU 67.8 (up 1); 11 Indiana 66.3 (up 2); 12 Iowa 66.1 (up 3); 13 UCLA 65.8 (down 5); 14 Florida 65.7 (=); 15 USC 65.4 (up 7); 16 Oklahoma 65.3 (up 1); 17 Ole Miss 65.1 (down 1); 18 Houston 64.3 (=); 19 Ohio State 64.0 (up 1); 20 LSU 64.0 (down 1); 21 Oregon 63.7 (down 9); 22 Auburn 63.7 (up 4); 23 Kentucky 63.0 (=); 24 Arizona 61.8 (up 3); 25 Louisville 60.8 (down 4). Each Team Rating is the season average of Win/Loss (70 a win, 30 a loss) + opponent strength + margin + venue: Georgia 66.7 +3.6 +6.4 −0.8; Texas 63.3 +9.8 +3.4 −0.8; Utah 70.0 +0.7 +4.7 −0.5; Notre Dame 66.7 +1.5 +6.0 −0.5; Miami 66.7 +1.5 +5.1 −0.5. Out: Missouri (was 24), Boise State (was 25).",
+  "post_short": "Week 13 Rankings are live!\n\nLosers:\n- Oregon 12th ➡️ 21st\n- UCLA 8th ➡️ 13th\n- Louisville 21st ➡️ 25th\n\nWinners:\n- USC 22nd ➡️ 15th\n- Auburn 26th ➡️ 22nd\n- Iowa & Arizona both +3 spots\n\n#CFP #CFB #CFBPlayoff",
+  "label": "Top 25, games through week 13",
+  "top25": {
+   "season": 2026,
+   "point": "Through week 13",
+   "before": "Through week 12",
+   "week": 13,
+   "teams": [
+    {
+     "rank": 1,
+     "team": "Georgia",
+     "rating": 75.9,
+     "wins": 11,
+     "losses": 1,
+     "was": 1,
+     "parts": {
+      "result": 66.67,
+      "strength": 3.56,
+      "margin": 6.44,
+      "venue": -0.75
+     }
+    },
+    {
+     "rank": 2,
+     "team": "Texas",
+     "rating": 75.7,
+     "wins": 10,
+     "losses": 2,
+     "was": 2,
+     "parts": {
+      "result": 63.33,
+      "strength": 9.78,
+      "margin": 3.38,
+      "venue": -0.75
+     }
+    },
+    {
+     "rank": 3,
+     "team": "Utah",
+     "rating": 75.0,
+     "wins": 12,
+     "losses": 0,
+     "was": 3,
+     "parts": {
+      "result": 70.0,
+      "strength": 0.74,
+      "margin": 4.71,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 4,
+     "team": "Notre Dame",
+     "rating": 73.7,
+     "wins": 11,
+     "losses": 1,
+     "was": 5,
+     "parts": {
+      "result": 66.67,
+      "strength": 1.48,
+      "margin": 6.04,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 5,
+     "team": "Miami",
+     "rating": 72.8,
+     "wins": 11,
+     "losses": 1,
+     "was": 4,
+     "parts": {
+      "result": 66.67,
+      "strength": 1.53,
+      "margin": 5.12,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 6,
+     "team": "Tennessee",
+     "rating": 70.6,
+     "wins": 10,
+     "losses": 2,
+     "was": 7,
+     "parts": {
+      "result": 63.33,
+      "strength": 3.74,
+      "margin": 4.0,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 7,
+     "team": "Wake Forest",
+     "rating": 70.3,
+     "wins": 11,
+     "losses": 1,
+     "was": 9,
+     "parts": {
+      "result": 66.67,
+      "strength": -2.14,
+      "margin": 5.77,
+      "venue": 0.0
+     }
+    },
+    {
+     "rank": 8,
+     "team": "Texas Tech",
+     "rating": 68.7,
+     "wins": 11,
+     "losses": 1,
+     "was": 10,
+     "parts": {
+      "result": 66.67,
+      "strength": -1.12,
+      "margin": 3.69,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 9,
+     "team": "Alabama",
+     "rating": 68.4,
+     "wins": 9,
+     "losses": 3,
+     "was": 6,
+     "parts": {
+      "result": 60.0,
+      "strength": 4.74,
+      "margin": 4.21,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 10,
+     "team": "BYU",
+     "rating": 67.8,
+     "wins": 10,
+     "losses": 2,
+     "was": 11,
+     "parts": {
+      "result": 63.33,
+      "strength": 2.08,
+      "margin": 2.92,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 11,
+     "team": "Indiana",
+     "rating": 66.3,
+     "wins": 10,
+     "losses": 2,
+     "was": 13,
+     "parts": {
+      "result": 63.33,
+      "strength": -0.26,
+      "margin": 4.23,
+      "venue": -1.0
+     }
+    },
+    {
+     "rank": 12,
+     "team": "Iowa",
+     "rating": 66.1,
+     "wins": 10,
+     "losses": 2,
+     "was": 15,
+     "parts": {
+      "result": 63.33,
+      "strength": -0.63,
+      "margin": 3.9,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 13,
+     "team": "UCLA",
+     "rating": 65.8,
+     "wins": 10,
+     "losses": 2,
+     "was": 8,
+     "parts": {
+      "result": 63.33,
+      "strength": 0.17,
+      "margin": 2.81,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 14,
+     "team": "Florida",
+     "rating": 65.7,
+     "wins": 8,
+     "losses": 4,
+     "was": 14,
+     "parts": {
+      "result": 56.67,
+      "strength": 8.04,
+      "margin": 1.25,
+      "venue": -0.25
+     }
+    },
+    {
+     "rank": 15,
+     "team": "USC",
+     "rating": 65.4,
+     "wins": 9,
+     "losses": 3,
+     "was": 22,
+     "parts": {
+      "result": 60.0,
+      "strength": 3.57,
+      "margin": 2.27,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 16,
+     "team": "Oklahoma",
+     "rating": 65.3,
+     "wins": 8,
+     "losses": 4,
+     "was": 17,
+     "parts": {
+      "result": 56.67,
+      "strength": 7.88,
+      "margin": 0.96,
+      "venue": -0.25
+     }
+    },
+    {
+     "rank": 17,
+     "team": "Ole Miss",
+     "rating": 65.1,
+     "wins": 8,
+     "losses": 4,
+     "was": 16,
+     "parts": {
+      "result": 56.67,
+      "strength": 6.53,
+      "margin": 2.65,
+      "venue": -0.75
+     }
+    },
+    {
+     "rank": 18,
+     "team": "Houston",
+     "rating": 64.3,
+     "wins": 9,
+     "losses": 3,
+     "was": 18,
+     "parts": {
+      "result": 60.0,
+      "strength": 2.41,
+      "margin": 1.92,
+      "venue": 0.0
+     }
+    },
+    {
+     "rank": 19,
+     "team": "Ohio State",
+     "rating": 64.0,
+     "wins": 8,
+     "losses": 4,
+     "was": 20,
+     "parts": {
+      "result": 56.67,
+      "strength": 4.27,
+      "margin": 3.6,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 20,
+     "team": "LSU",
+     "rating": 64.0,
+     "wins": 7,
+     "losses": 5,
+     "was": 19,
+     "parts": {
+      "result": 53.33,
+      "strength": 7.7,
+      "margin": 3.44,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 21,
+     "team": "Oregon",
+     "rating": 63.7,
+     "wins": 8,
+     "losses": 4,
+     "was": 12,
+     "parts": {
+      "result": 56.67,
+      "strength": 5.02,
+      "margin": 2.5,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 22,
+     "team": "Auburn",
+     "rating": 63.7,
+     "wins": 8,
+     "losses": 4,
+     "was": 26,
+     "parts": {
+      "result": 56.67,
+      "strength": 5.96,
+      "margin": 1.27,
+      "venue": -0.25
+     }
+    },
+    {
+     "rank": 23,
+     "team": "Kentucky",
+     "rating": 63.0,
+     "wins": 8,
+     "losses": 4,
+     "was": 23,
+     "parts": {
+      "result": 56.67,
+      "strength": 6.46,
+      "margin": 0.4,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 24,
+     "team": "Arizona",
+     "rating": 61.8,
+     "wins": 9,
+     "losses": 3,
+     "was": 27,
+     "parts": {
+      "result": 60.0,
+      "strength": -0.95,
+      "margin": 3.25,
+      "venue": -0.5
+     }
+    },
+    {
+     "rank": 25,
+     "team": "Louisville",
+     "rating": 60.8,
+     "wins": 8,
+     "losses": 4,
+     "was": 21,
+     "parts": {
+      "result": 56.67,
+      "strength": 1.06,
+      "margin": 3.31,
+      "venue": -0.25
+     }
+    }
+   ],
+   "out": [
+    {
+     "team": "Missouri",
+     "was": 24,
+     "rank": 28
+    },
+    {
+     "team": "Boise State",
+     "was": 25,
+     "rank": 26
+    }
+   ]
+  },
+  "created": "2026-11-29T18:46:01Z"
+ },
+ "20260013": {
+  "kind": "bracket",
+  "post": "TrueCFB Projected CFP Bracket, games through week 13.\n\nByes: 1 Georgia, 2 Utah, 3 Texas, 4 Miami\nFirst round: Notre Dame-Boise State; Tennessee-Texas Tech; Wake Forest-Indiana; Alabama-BYU\nFirst two out: Iowa, Florida\n\nTitle games: the higher-rated team wins by the spread.",
+  "alt": "TrueCFB Projected CFP Bracket, 2026, games through week 13: the CFP's selection rules on the TrueCFB ranking. Seeds, with Team Rating: 1 Georgia (Projected SEC champion, 77.6); 2 Utah (Projected Big 12 champion, 76.0); 3 Texas (At-large, 74.2); 4 Miami (Projected ACC champion, 74.0); 5 Notre Dame (Notre Dame, top 12, 73.8); 6 Tennessee (At-large, 70.5); 7 Wake Forest (At-large, 69.0); 8 Alabama (At-large, 68.6); 9 BYU (At-large, 67.9); 10 Indiana (Projected Big Ten champion, 67.9); 11 Texas Tech (At-large, 67.7); 12 Boise State (Projected Pac-12 champion, TrueCFB #25, 61.0). Seeds 1 to 4 have byes. First round: Notre Dame vs Boise State; Tennessee vs Texas Tech; Wake Forest vs Indiana; Alabama vs BYU. First two out: Iowa (TrueCFB #12, 66.0), Florida (TrueCFB #13, 65.8). Title games projected, the higher-rated team winning by the betting spread: Liberty by 14, Louisiana Tech by 4, Utah by 3, Boise State by 17, Miami by 3, Toledo by 8, Georgia by 9, Indiana by 14, UTSA by 8.",
+  "label": "Projected CFP Bracket, games through week 13",
+  "bracket": {
+   "season": 2026,
+   "point": "Through week 13",
+   "week": 13,
+   "teams": [
+    {
+     "team": "Georgia",
+     "rank": 1,
+     "rating": 77.6,
+     "wins": 12,
+     "losses": 1,
+     "conf": "SEC",
+     "seed": 1,
+     "tag": "Projected SEC champion",
+     "how": "assumed"
+    },
+    {
+     "team": "Utah",
+     "rank": 2,
+     "rating": 76.0,
+     "wins": 13,
+     "losses": 0,
+     "conf": "Big 12",
+     "seed": 2,
+     "tag": "Projected Big 12 champion",
+     "how": "assumed"
+    },
+    {
+     "team": "Texas",
+     "rank": 3,
+     "rating": 74.2,
+     "wins": 10,
+     "losses": 3,
+     "conf": "SEC",
+     "seed": 3,
+     "tag": "At-large",
+     "how": null
+    },
+    {
+     "team": "Miami",
+     "rank": 4,
+     "rating": 74.0,
+     "wins": 12,
+     "losses": 1,
+     "conf": "ACC",
+     "seed": 4,
+     "tag": "Projected ACC champion",
+     "how": "assumed"
+    },
+    {
+     "team": "Notre Dame",
+     "rank": 5,
+     "rating": 73.8,
+     "wins": 11,
+     "losses": 1,
+     "conf": "FBS Independents",
+     "seed": 5,
+     "tag": "Notre Dame, top 12",
+     "how": null
+    },
+    {
+     "team": "Tennessee",
+     "rank": 6,
+     "rating": 70.5,
+     "wins": 10,
+     "losses": 2,
+     "conf": "SEC",
+     "seed": 6,
+     "tag": "At-large",
+     "how": null
+    },
+    {
+     "team": "Wake Forest",
+     "rank": 7,
+     "rating": 69.0,
+     "wins": 11,
+     "losses": 2,
+     "conf": "ACC",
+     "seed": 7,
+     "tag": "At-large",
+     "how": null
+    },
+    {
+     "team": "Alabama",
+     "rank": 8,
+     "rating": 68.6,
+     "wins": 9,
+     "losses": 3,
+     "conf": "SEC",
+     "seed": 8,
+     "tag": "At-large",
+     "how": null
+    },
+    {
+     "team": "BYU",
+     "rank": 9,
+     "rating": 67.9,
+     "wins": 10,
+     "losses": 2,
+     "conf": "Big 12",
+     "seed": 9,
+     "tag": "At-large",
+     "how": null
+    },
+    {
+     "team": "Indiana",
+     "rank": 10,
+     "rating": 67.9,
+     "wins": 11,
+     "losses": 2,
+     "conf": "Big Ten",
+     "seed": 10,
+     "tag": "Projected Big Ten champion",
+     "how": "assumed"
+    },
+    {
+     "team": "Texas Tech",
+     "rank": 11,
+     "rating": 67.7,
+     "wins": 11,
+     "losses": 2,
+     "conf": "Big 12",
+     "seed": 11,
+     "tag": "At-large",
+     "how": null
+    },
+    {
+     "team": "Boise State",
+     "rank": 25,
+     "rating": 61.0,
+     "wins": 11,
+     "losses": 2,
+     "conf": "Pac-12",
+     "seed": 12,
+     "tag": "Projected Pac-12 champion",
+     "how": "assumed"
+    }
+   ],
+   "assumed": [
+    {
+     "conf": "ACC",
+     "champion": "Miami",
+     "over": "Wake Forest"
+    },
+    {
+     "conf": "Big 12",
+     "champion": "Utah",
+     "over": "Texas Tech"
+    },
+    {
+     "conf": "Big Ten",
+     "champion": "Indiana",
+     "over": "UCLA"
+    },
+    {
+     "conf": "SEC",
+     "champion": "Georgia",
+     "over": "Texas"
+    },
+    {
+     "conf": "American",
+     "champion": "UTSA",
+     "over": "North Texas"
+    },
+    {
+     "conf": "CUSA",
+     "champion": "Liberty",
+     "over": "Jacksonville State"
+    },
+    {
+     "conf": "MAC",
+     "champion": "Toledo",
+     "over": "Buffalo"
+    },
+    {
+     "conf": "Pac-12",
+     "champion": "Boise State",
+     "over": "San Diego State"
+    },
+    {
+     "conf": "Sun Belt",
+     "champion": "Louisiana Tech",
+     "over": "Georgia Southern"
+    }
+   ],
+   "notes": [
+    "Mountain West title game not set yet; no Mountain West team ranks above Boise State"
+   ],
+   "left_out": [
+    "Iowa"
+   ],
+   "first_out": [
+    {
+     "team": "Iowa",
+     "rank": 12,
+     "rating": 66.0,
+     "wins": 10,
+     "losses": 2,
+     "conf": "Big Ten"
+    },
+    {
+     "team": "Florida",
+     "rank": 13,
+     "rating": 65.8,
+     "wins": 8,
+     "losses": 4,
+     "conf": "SEC"
+    }
+   ],
+   "projected": [
+    {
+     "conf": "CUSA",
+     "winner": "Liberty",
+     "loser": "Jacksonville State",
+     "margin": 14,
+     "spread": 13.5
+    },
+    {
+     "conf": "Sun Belt",
+     "winner": "Louisiana Tech",
+     "loser": "Georgia Southern",
+     "margin": 4,
+     "spread": 3.5
+    },
+    {
+     "conf": "Big 12",
+     "winner": "Utah",
+     "loser": "Texas Tech",
+     "margin": 3,
+     "spread": 2.5
+    },
+    {
+     "conf": "Pac-12",
+     "winner": "Boise State",
+     "loser": "San Diego State",
+     "margin": 17,
+     "spread": 16.5
+    },
+    {
+     "conf": "ACC",
+     "winner": "Miami",
+     "loser": "Wake Forest",
+     "margin": 3,
+     "spread": 3.0
+    },
+    {
+     "conf": "MAC",
+     "winner": "Toledo",
+     "loser": "Buffalo",
+     "margin": 8,
+     "spread": 7.5
+    },
+    {
+     "conf": "SEC",
+     "winner": "Georgia",
+     "loser": "Texas",
+     "margin": 9,
+     "spread": 9.25
+    },
+    {
+     "conf": "Big Ten",
+     "winner": "Indiana",
+     "loser": "UCLA",
+     "margin": 14,
+     "spread": 14.0
+    },
+    {
+     "conf": "American",
+     "winner": "UTSA",
+     "loser": "North Texas",
+     "margin": 8,
+     "spread": 7.5
+    }
+   ],
+   "colors": {
+    "Georgia": "#cc0000",
+    "Utah": "#890012",
+    "Texas": "#ee7524",
+    "Miami": "#004325",
+    "Notre Dame": "#00122b",
+    "Tennessee": "#ee9627",
+    "Wake Forest": "#9e7e38",
+    "Alabama": "#690014",
+    "BYU": "#001e4c",
+    "Indiana": "#7d110c",
+    "Texas Tech": "#c80025",
+    "Boise State": "#09347a",
+    "Iowa": "#000000",
+    "Florida": "#0021a5"
+   }
+  },
+  "length": 273,
+  "created": "2026-11-29T18:46:01Z"
  }
 }
