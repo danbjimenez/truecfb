@@ -18,10 +18,10 @@ import game_impact as GI  # noqa: E402
 SITE, DATA = os.path.join(ROOT, "site"), os.path.join(ROOT, "data")
 
 
-def snap():
-    s = C.snapshot(SITE, DATA)
-    if s is None:   # the current point has no CFP ranking (before the first one, or a week between)
-        print("skipped: no CFP ranking at the current point")
+def snap(poll="cfp"):
+    s = C.snapshot(SITE, DATA, poll)
+    if s is None:   # the current point has no ranking from that poll (before the first one, or a week between)
+        print(f"skipped: no {poll.upper()} ranking at the current point")
     return s
 
 
@@ -29,15 +29,15 @@ def published(s):
     R = json.load(open(os.path.join(SITE, "rankings.json")))
     out = {str(R["season"]), "12", "25"} | set(re.findall(r"\d+", R["point"]))
     for t in R["teams"]:
-        for k in ("rank", "cfp_rank", "wins", "losses"):
+        for k in ("rank", "cfp_rank", "ap_rank", "wins", "losses"):
             if t[k] is not None:
                 out.add(str(t[k]))
         out.add(f"{t['rating']:.1f}")
     return out
 
 
-def test_post_and_alt():
-    s = snap()
+def test_post_and_alt(poll="cfp"):
+    s = snap(poll)
     if s is None:
         return
     post, alt = C.post_text(s), C.alt_text(s)
@@ -55,8 +55,8 @@ def test_post_and_alt():
         assert not re.search(r"\bscore", text, re.I)
 
 
-def test_render_is_deterministic():
-    s = snap()
+def test_render_is_deterministic(poll="cfp"):
+    s = snap(poll)
     if s is None:
         return
     a, b = C.render(s), C.render(json.loads(json.dumps(s)))   # as saved in drafts.json and read back
@@ -64,7 +64,28 @@ def test_render_is_deterministic():
     assert a.tobytes() == b.tobytes()
 
 
+def test_ap():
+    test_post_and_alt("ap")
+    test_render_is_deterministic("ap")
+    s = snap("ap")
+    if s is not None:
+        assert s["poll"] == "ap" and C.post_text(s).startswith("TrueCFB vs this week's AP poll:")
+        assert "committee" not in C.post_text(s) + C.alt_text(s) + C.headline(s)
+
+
+def test_font_scale():
+    """Text is drawn at the card's 6x scale: a 10px font is 60px (it was 120px after card.py's change)."""
+    assert C.font("display", 700, 10).size == 60
+    # The headline fits the band at full size.
+    from PIL import Image, ImageDraw
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    long_head = "11 of the TrueCFB top 12 are in the committee's top 12"
+    assert d.textlength(long_head, font=C.font("display", 700, 56)) / C.S <= C.W - 96
+
+
 if __name__ == "__main__":
     test_post_and_alt()
     test_render_is_deterministic()
+    test_ap()
+    test_font_scale()
     print("ok")

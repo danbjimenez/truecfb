@@ -23,6 +23,10 @@
           drafts the "TrueCFB Projected CFP Bracket" (bracket_card.py: the CFP's selection rules on the TrueCFB ranking,
           with unplayed title games projected as wins for the higher-ranked team by the betting spread) and adds its id
           to <bot_dir>/new.txt. Id: season * 10000 + the week (20260013). It waits for Dan's tap.
+  ap:     bot_drafts.py ap <site_dir> <data_dir> <polls_dir> <bot_dir>
+          When the current point carries an AP poll with no draft yet, drafts "TrueCFB vs the AP poll" (the CFP
+          card's design, cfp_card.py with poll="ap"; since 29 Nov 2026) and adds its id to new.txt (run it after
+          cfp, which starts the file). Id: season * 100 + 50 + the poll's week (202664). Waits for Dan's tap.
   top25:  bot_drafts.py top25 <site_dir> <bot_dir>
           When the site's current point is a finished week with no draft yet, drafts the weekly "TrueCFB
           Top 25" post (top25_card.py) and adds its id to <bot_dir>/new.txt (run it after cfp, which starts
@@ -113,6 +117,8 @@ def image(d):
     """The draft's card, drawn again from the numbers saved in the draft."""
     if d.get("kind") == "cfp":
         return CFP.render(d["cfp"])
+    if d.get("kind") == "ap":
+        return CFP.render(d["poll"])
     if d.get("kind") == "top25":
         return T25.render(d["top25"])
     if d.get("kind") == "bracket":
@@ -120,15 +126,30 @@ def image(d):
     return CARD.render(d["impact"])
 
 
-def cfp_week(snap, polls_dir):
-    """The week of the saved CFP ranking the snapshot shows, or None when it matches none of them."""
+def cfp_week(snap, polls_dir, poll="cfp"):
+    """The week of the saved ranking (CFP, or AP) the snapshot shows, or None when it matches none of them.
+    The snapshot's "cfp_rank" holds that poll's rank (cfp_card.snapshot)."""
     path = os.path.join(polls_dir, f"{snap['season']}.json")
     regular = load(path, {}).get("regular", {})
     shown = sorted((t["cfp_rank"], t["team"]) for t in snap["teams"] if t["cfp_rank"])
     for w in sorted(regular, key=int, reverse=True):
-        if sorted((int(rk), team) for rk, team in regular[w].get("cfp", [])) == shown:
+        if sorted((int(rk), team) for rk, team in regular[w].get(poll, [])) == shown:
             return int(w)
     return None
+
+
+def draft_ap(site_dir, data_dir, polls_dir, bot_dir):
+    snap = CFP.snapshot(site_dir, data_dir, poll="ap")
+    if snap is None:
+        print("no AP poll at the current point: no AP draft")
+        return
+    week = cfp_week(snap, polls_dir, "ap")
+    if week is None:
+        print("the AP poll on the site matches no saved week: no AP draft")
+        return
+    add_draft(bot_dir, str(snap["season"] * 100 + 50 + week),
+              {"kind": "ap", "post": CFP.post_text(snap), "alt": CFP.alt_text(snap),
+               "label": f"AP poll, week {week}", "poll": snap})
 
 
 def draft_cfp(site_dir, data_dir, polls_dir, bot_dir):
@@ -158,7 +179,7 @@ def draft_cfp(site_dir, data_dir, polls_dir, bot_dir):
 
 def auto_ok(d, today=None):
     """A game result recent enough to post without a tap. A backlog after an outage, or a CFP card, is not."""
-    if d.get("kind") in ("cfp", "top25", "bracket") or not d.get("impact") or not d.get("day"):
+    if d.get("kind") in ("cfp", "ap", "top25", "bracket") or not d.get("impact") or not d.get("day"):
         return False
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
     return 0 <= (today - date.fromisoformat(d["day"])).days <= AUTO_DAYS
@@ -300,6 +321,8 @@ def main():
         games_csv, src_dir, season, bot_dir, site_dir = sys.argv[2:7]
         given = set(int(x) for x in (sys.argv[7] if len(sys.argv) > 7 else "").replace(" ", "").split(",") if x)
         draft(games_csv, src_dir, int(season), bot_dir, site_dir, given)
+    elif cmd == "ap":
+        draft_ap(*sys.argv[2:6])
     elif cmd == "cfp":
         draft_cfp(*sys.argv[2:6])
     elif cmd == "bracket":

@@ -1,5 +1,9 @@
-"""TrueCFB vs the CFP ranking: a card (2400 x 1350) and a short post for X, made each week the
-committee publishes a ranking.
+"""TrueCFB vs the CFP ranking, or vs the AP poll: a card (2400 x 1350) and a short post for X, made each
+week the committee publishes a ranking (and, since 29 Nov 2026, each week's AP poll, in the same design).
+
+snapshot(..., poll="cfp" or "ap") picks the poll. In the snapshot each team's "cfp_rank" holds the compared
+poll's rank (the key keeps its first name so CFP drafts saved before then still redraw), and "poll" says
+which poll it is; a snapshot without "poll" is a CFP one.
 
 The left column is the TrueCFB top 25 (rank, team, Team Rating, record), the right column is the
 committee's 25 (rank, team, and in a right-aligned column how many spots higher (+) or lower (−) the
@@ -14,16 +18,27 @@ Everything is drawn from snapshot(), which reads only the engine's site/rankings
 snapshot always gives the same image and text. The bot saves the snapshot in the draft and draws the
 card again from it when posting.
 
-Usage: cfp_card.py <site_dir> <data_dir> <out.png>     (prints the post and its length)
+Usage: cfp_card.py <site_dir> <data_dir> <out.png> [cfp|ap]     (prints the post and its length)
 """
 import json
 import os
 import sys
 
+# The words for each poll: (column title, short name, the poll in a sentence, the post's opener, off-list note)
+LABELS = {"cfp": {"col": "CFP committee", "short": "CFP", "the": "the CFP ranking", "new": "the new CFP ranking",
+                  "whose": "the committee's", "who": "the committee", "not": "Not ranked by CFP"},
+          "ap": {"col": "AP poll", "short": "AP", "the": "the AP poll", "new": "this week's AP poll",
+                 "whose": "the AP's", "who": "the AP", "not": "Not in the AP top 25"}}
+
+
+def lab(snap):
+    return LABELS[snap.get("poll", "cfp")]
+
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from card import W, H, BG, LINE, INK, MUTED, ACCENT, ON_ACCENT, UP, DOWN, TAGLINE, font as _font  # noqa: E402
+from card import S as CARD_S  # noqa: E402   card.font scales every size by its own S (2) since 27 Nov 2026
 
 S = 6      # drawn at 6x the 1200 x 675 layout (smooth line edges)...
 OUT = 2    # ...and saved at 2x (2400 x 1350), so it stays sharp on phones and when zoomed
@@ -32,19 +47,22 @@ BAND_FILL = "#e6ede7"
 
 # ---------- data ----------
 
-def snapshot(site_dir, data_dir):
+def snapshot(site_dir, data_dir, poll="cfp"):
     """The numbers the card and post need, from site/rankings.json, or None when the current point has no
-    full CFP ranking. Holds the teams in either top 25, with their colors, so a redraw is identical."""
+    full ranking from that poll. Holds the teams in either top 25, with their colors, so a redraw is identical."""
     R = json.load(open(os.path.join(site_dir, "rankings.json")))
     colors = json.load(open(os.path.join(data_dir, "team_colors.json")))
     teams = R["teams"]
-    cfp = [t for t in teams if t.get("cfp_rank")]
-    if len(cfp) != 25 or sorted(t["cfp_rank"] for t in cfp) != list(range(1, 26)):
+    key = f"{poll}_rank"
+    ranked = [t for t in teams if t.get(key)]
+    ranks = sorted(t[key] for t in ranked)
+    # The committee never ties; the AP can, so it only needs 25 teams ranked 1 to 25.
+    if len(ranked) != 25 or (ranks != list(range(1, 26)) if poll == "cfp" else max(ranks) > 25):
         return None
-    keep = [t for t in teams if t["rank"] <= 25 or t["cfp_rank"]]
-    return {"season": R["season"], "point": R["point"],
+    keep = [t for t in teams if t["rank"] <= 25 or t.get(key)]
+    return {"season": R["season"], "point": R["point"], "poll": poll,
             "teams": [{"rank": t["rank"], "team": t["team"], "rating": t["rating"], "wins": t["wins"],
-                       "losses": t["losses"], "cfp_rank": t["cfp_rank"], "color": colors.get(t["team"])}
+                       "losses": t["losses"], "cfp_rank": t.get(key), "color": colors.get(t["team"])}
                       for t in keep]}
 
 
@@ -59,14 +77,14 @@ def lists(snap):
 
 
 def headline(snap):
-    same12 = lists(snap)[4]
+    same12, L = lists(snap)[4], lab(snap)
     if same12 == 12:
-        return "Same top 12 as the committee. Different order."
-    return f"{same12} of the TrueCFB top 12 are in the committee's top 12"
+        return f"Same top 12 as {L['who']}. Different order."
+    return f"{same12} of the TrueCFB top 12 are in {L['whose']} top 12"
 
 
 def cfp_gap(t):
-    """How many spots higher (+) or lower (−) the committee has the team than TrueCFB."""
+    """How many spots higher (+) or lower (−) the poll has the team than TrueCFB."""
     return t["rank"] - t["cfp_rank"]
 
 
@@ -82,16 +100,18 @@ def post_text(snap):
     by_gap = sorted(cfp, key=cfp_gap)
     higher = [t for t in reversed(by_gap) if cfp_gap(t) > 0][:2]
     lower = [t for t in by_gap if cfp_gap(t) < 0][:2]
+    L = lab(snap)
     pair = lambda t: f"{t['team']} {t['rank']}/{t['cfp_rank']}"
-    lines = ["TrueCFB vs the new CFP ranking: " + ("same top 12, different order." if same12 == 12
-                                                  else f"{same12} of the top 12 match."), "",
-             f"{in_both} of the TrueCFB top 25 are in the CFP's."]
+    lines = [f"TrueCFB vs {L['new']}: " + ("same top 12, different order." if same12 == 12
+                                          else f"{same12} of the top 12 match."), "",
+             f"{in_both} of the TrueCFB top 25 are in the {L['short']}'s."]
     if higher:
-        lines.append("CFP higher (TrueCFB/CFP): " + ", ".join(pair(t) for t in higher))
+        lines.append(f"{L['short']} higher (TrueCFB/{L['short']}): " + ", ".join(pair(t) for t in higher))
     if lower:
-        lines.append(("CFP lower: " if higher else "CFP lower (TrueCFB/CFP): ") + ", ".join(pair(t) for t in lower))
+        lines.append((f"{L['short']} lower: " if higher else f"{L['short']} lower (TrueCFB/{L['short']}): ")
+                     + ", ".join(pair(t) for t in lower))
     if not_ranked:
-        lines.append("Not ranked by CFP: " + ", ".join(t["team"] for t in not_ranked))
+        lines.append(L["not"] + ": " + ", ".join(t["team"] for t in not_ranked))
     # No link, not even a bare "truecfb.com": X turns it into a link and charges $0.20 a post.
     # The address is on the card.
     return "\n".join(lines)
@@ -103,14 +123,17 @@ def alt_text(snap):
     def one(t):
         return f"{t['team']} {t['rank']}/{t['cfp_rank'] or 'NR'} ({t['rating']:.1f})"
     rows = [one(t) for t in ours] + [one(t) for t in outside]
-    return (f"TrueCFB top 25 beside the CFP committee's 25, {snap['season']}, games {snap['point'].lower()}. "
-            + headline(snap) + " Ranks as TrueCFB/CFP, Team Rating in brackets: " + "; ".join(rows) + ".")
+    L = lab(snap)
+    return (f"TrueCFB top 25 beside the {L['col']}'s 25, {snap['season']}, games {snap['point'].lower()}. "
+            + headline(snap) + f" Ranks as TrueCFB/{L['short']}, Team Rating in brackets: " + "; ".join(rows) + ".")
 
 
 # ---------- card ----------
 
 def font(kind, weight, size):
-    return _font(kind, weight, int(round(size * S)))
+    """A font for the 1x layout size, at this card's drawing scale (S). card.font already multiplies by its
+    own scale, so divide that out (without this, text came out at 12x after card.py changed on 27 Nov 2026)."""
+    return _font(kind, weight, size * S / CARD_S)
 
 
 def P(*v):
@@ -167,7 +190,7 @@ def render(snap):
 
     # Header band
     d.rectangle([0, 0, W * S, 112 * S], fill=ACCENT)
-    d.text(P(48, 20), f"TrueCFB vs the CFP ranking · {snap['season']}, games {snap['point'].lower()}",
+    d.text(P(48, 20), f"TrueCFB vs {lab(snap)['the']} · {snap['season']}, games {snap['point'].lower()}",
            font=font("body", 600, 18), fill="#cfe3d7")
     d.text(P(46, 42), headline(snap), font=font("display", 700, 56), fill=ON_ACCENT)
 
@@ -186,7 +209,7 @@ def render(snap):
     for text, c in (("True", INK), ("CFB", ACCENT)):
         d.text(P(tx, TOP - 33), text, font=TF, fill=c, anchor="lm")
         tx += tl(text, TF)
-    d.text(P(XR + 54, TOP - 33), "CFP committee", font=TF, fill=INK, anchor="lm")
+    d.text(P(XR + 54, TOP - 33), lab(snap)["col"], font=TF, fill=INK, anchor="lm")
 
     # Top 12 panels
     for x0, x1 in ((L_RANK - 34, XL + 8), (XR - 8, W - 46)):
@@ -233,7 +256,7 @@ def render(snap):
         d.text(P(XL - 12, y_off), "Outside top 25: " + ", ".join(f"{t['team']} {t['rank']}" for t in outside),
                font=note, fill=MUTED, anchor="rm")
     if not_ranked:
-        d.text(P(XR + 12, y_off), "Not ranked by CFP: " + ", ".join(t["team"] for t in not_ranked),
+        d.text(P(XR + 12, y_off), lab(snap)["not"] + ": " + ", ".join(t["team"] for t in not_ranked),
                font=note, fill=MUTED, anchor="lm")
 
     # Footer: wordmark, tagline, address (as on the result card)
@@ -251,9 +274,10 @@ def render(snap):
 
 def main():
     site_dir, data_dir, out = sys.argv[1:4]
-    snap = snapshot(site_dir, data_dir)
+    poll = sys.argv[4] if len(sys.argv) > 4 else "cfp"
+    snap = snapshot(site_dir, data_dir, poll)
     if snap is None:
-        sys.exit("the current point has no full CFP ranking")
+        sys.exit(f"the current point has no full {poll.upper()} ranking")
     render(snap).save(out, optimize=True)
     import game_impact as GI
     text = post_text(snap)

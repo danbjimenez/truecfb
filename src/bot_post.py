@@ -99,7 +99,7 @@ def main():
     auth = OAuth1(os.environ["X_API_KEY"], os.environ["X_API_SECRET"],
                   os.environ["X_ACCESS_TOKEN"], os.environ["X_ACCESS_SECRET"])
     body = {"text": d["post"]}
-    if d.get("impact") or d.get("cfp") or d.get("top25") or d.get("bracket"):
+    if d.get("impact") or d.get("cfp") or d.get("poll") or d.get("top25") or d.get("bracket"):
         try:
             body["media"] = {"media_ids": [upload_card(auth, d)]}
         except Exception as err:
