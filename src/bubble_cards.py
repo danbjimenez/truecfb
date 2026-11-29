@@ -409,11 +409,12 @@ def alts(snap):
     """Every number on each card in words, within X's 1,000-character limit for alt text."""
     b = bubble(snap)
     pr = lambda r: f"#{r}" if r else "NR"
-    face = ("The playoff bubble, every team the AP or the committee ranks 8 to 14, by the TrueCFB numbers, " + when(snap) + ": "
-            + "; ".join(f"{t['team']} AP {pr(t['ap'])}, CFP {pr(t['cfp'])}, TrueCFB #{t['rank']}, {t['wins']}-{t['losses']}, "
-                        f"Team Rating {num(t['rating'])} = {num(t['parts'][0])} {num(t['parts'][1], True)} "
-                        f"{num(t['parts'][2], True)} {num(t['parts'][3], True)}, {t['top25_wins']} top-25 "
-                        f"win{'' if t['top25_wins'] == 1 else 's'}" for t in b) + ".")
+    face = ("The playoff bubble (every team the AP or the committee ranks 8 to 14), by the TrueCFB numbers, " + when(snap)
+            + ". Each team: AP/CFP/TrueCFB rank, record, Team Rating = win/loss + opp. strength + margin + venue, "
+            "wins over the TrueCFB top 25. " + "; ".join(
+                f"{t['team']} {pr(t['ap'])}/{pr(t['cfp'])}/#{t['rank']}, {t['wins']}-{t['losses']}, {num(t['rating'])} = "
+                f"{num(t['parts'][0])} {num(t['parts'][1], True)} {num(t['parts'][2], True)} {num(t['parts'][3], True)}, "
+                f"{t['top25_wins']}" for t in b) + ".")
     scat = ("Scatter of the TrueCFB top 25 by schedule (average opponent strength, across) and results (win/loss plus "
             "margin, up), with diagonal Team Rating lines. Bubble teams: " + "; ".join(
                 f"{t['team']} schedule {num(t['parts'][1], True)}, results {num(t['parts'][0] + t['parts'][2])}" for t in b) + ".")
