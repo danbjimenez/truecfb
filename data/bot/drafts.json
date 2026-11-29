@@ -14832,5 +14832,246 @@
    }
   },
   "created": "2026-11-29T04:06:18Z"
+ },
+ "401856757": {
+  "post": "Auburn upsets #6-ranked Alabama 30-23 on the road and moves up to #21 in the TrueCFB ranking. Auburn's Team Rating rises 2.8 to 63.8. Alabama falls to #8.\n#WarEagle #RollTide",
+  "length": 174,
+  "alt": "FINAL: Auburn 30, Alabama 23 · road win\nMatchup Rating 132\nAuburn: Game Rating 93.3 · Team Rating 63.8 (+2.8) · #23 → #21\nAlabama: Game Rating 39.0 · Team Rating 68.5 (-2.8) · #6 → #8\nRipple: Baylor +0.3 (lost to Auburn) · Kentucky -0.3 (lost to Alabama)",
+  "day": "2026-11-28",
+  "matchup_rating": 132,
+  "teams": [
+   "Alabama",
+   "Auburn"
+  ],
+  "impact": {
+   "game_id": 401856757,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 132,
+   "matchup_pct": 96,
+   "winner": "Auburn",
+   "teams": [
+    {
+     "team": "Alabama",
+     "fbs": true,
+     "points": 23,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 13.8,
+      "margin": -1.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      9,
+      3
+     ],
+     "game_rating_pct": 35,
+     "game_rating": 39.0,
+     "rating_before": 71.3,
+     "rating_after": 68.5,
+     "change": -2.8,
+     "rank_before": 6,
+     "rank_after": 8,
+     "bonus": 18.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Auburn",
+     "fbs": true,
+     "points": 30,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": 18.5,
+      "margin": 1.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 99,
+     "game_rating": 93.3,
+     "rating_before": 61.0,
+     "rating_after": 63.8,
+     "change": 2.8,
+     "rank_before": 23,
+     "rank_after": 21,
+     "bonus": 13.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Baylor",
+      "change": 0.3,
+      "rating_after": 55.9,
+      "rank_before": 38,
+      "rank_after": 35,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Southern Miss",
+      "change": 0.26,
+      "rating_after": 33.5,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ole Miss",
+      "change": 0.25,
+      "rating_after": 65.2,
+      "rank_before": 18,
+      "rank_after": 18,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Kentucky",
+      "change": -0.26,
+      "rating_after": 63.1,
+      "rank_before": 21,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.26,
+      "rating_after": 49.8,
+      "rank_before": 62,
+      "rank_after": 65,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "South Carolina",
+      "change": -0.25,
+      "rating_after": 55.7,
+      "rank_before": 35,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Baylor",
+      "change": 0.3,
+      "rating_after": 55.9,
+      "rank_before": 38,
+      "rank_after": 35,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kentucky",
+      "change": -0.26,
+      "rating_after": 63.1,
+      "rank_before": 21,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.26,
+      "rating_after": 49.8,
+      "rank_before": 62,
+      "rank_after": 65,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Southern Miss",
+      "change": 0.26,
+      "rating_after": 33.5,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "South Carolina",
+      "change": -0.25,
+      "rating_after": 55.7,
+      "rank_before": 35,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 19
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T04:21:25Z"
  }
 }
