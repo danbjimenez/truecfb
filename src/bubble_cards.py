@@ -4,8 +4,8 @@ argument over the last playoff spots; drawn by hand for now (no bot step).
   face_off   The bubble side by side, one row per team: AP and committee rank, TrueCFB rank and Team Rating
              with its math (Win/Loss + Opp. strength + Margin + Venue), wins over the TrueCFB top 25, best
              win and worst loss. The best value in a column is blue, the worst orange.
-  scatter    Record vs Strength: the AP top 25 placed by the TrueCFB numbers, strength of schedule (average
-             opponent strength, across) and record (win/loss + margin, up). Since a Team Rating is the two added together (plus a
+  scatter    Record vs Strength: the AP top 25, each team shown by its logo alone, placed by the TrueCFB numbers:
+             strength of schedule (average opponent strength, across) and record (win/loss + margin, up). Since a Team Rating is the two added together (plus a
              small venue part), each diagonal line is one Team Rating: a team above a line and to its left
              earned the same rating with more wins and an easier schedule.
 
@@ -250,8 +250,8 @@ def scatter(snap):
     tl = lambda text, f: d.textlength(text, font=f) / S
     pts = [(t, t["parts"][1], t["parts"][0] + t["parts"][2]) for t in teams if t["parts"]]
     xs, ys = [p[1] for p in pts], [p[2] for p in pts]
-    xlo, xhi = int(min(xs)) - 1.5, int(max(xs)) + 1.5
-    ylo, yhi = int(min(ys)) - 1.5, int(max(ys)) + 1.5
+    xlo, xhi = min(xs) - 1.6, max(xs) + 1.6          # room for half a logo at every edge
+    ylo, yhi = min(ys) - 1.4, max(ys) + 1.4
     x0, x1, y0, y1 = 96, 840, 140, 580
     X = lambda v: x0 + (v - xlo) / (xhi - xlo) * (x1 - x0)
     Y = lambda v: y1 - (v - ylo) / (yhi - ylo) * (y1 - y0)
@@ -284,42 +284,23 @@ def scatter(snap):
     ImageDraw.Draw(lab).text((0, 0), "Record: win/loss + margin (better going up)", font=font("body", 600, 13), fill=C.INK)
     lab = lab.rotate(90, expand=True)
     img.paste(lab, (int(30 * S), int(((y0 + y1) / 2) * S - lab.height / 2)), lab)
-    # Points: the rest first, then the bubble on top; labels placed where they do not overlap
-    boxes = []
-
-    def place(x, y, text, f, r):
-        w, h = tl(text, f), 14
-        for dx, dy, anchor in ((r + 4, 0, "lm"), (-r - 4, 0, "rm"), (0, -r - 9, "mm"), (0, r + 9, "mm"),
-                               (r + 4, -12, "lm"), (r + 4, 12, "lm"), (-r - 4, -12, "rm"), (-r - 4, 12, "rm")):
-            bx = x + dx if anchor == "lm" else x + dx - w if anchor == "rm" else x + dx - w / 2
-            box = (bx - 2, y + dy - h / 2, bx + w + 2, y + dy + h / 2)
-            if box[0] < x0 + 2 or box[2] > x1 - 2 or box[1] < y0 + 2 or box[3] > y1 - 2:
-                continue
-            if all(box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3] for b in boxes):
-                boxes.append(box)
-                return x + dx, y + dy, anchor
-        return None
-
-    order = sorted(pts, key=lambda p: p[0]["team"] in hot)
-    for t, xv, yv in order:
-        is_hot = t["team"] in hot
-        r = 8 if is_hot else 4.5
-        boxes.append((X(xv) - r, Y(yv) - r, X(xv) + r, Y(yv) + r))
-    for t, xv, yv in sorted(pts, key=lambda p: (p[0]["team"] not in hot, p[0]["ap"])):
-        is_hot = t["team"] in hot
-        r = 8 if is_hot else 4.5
-        fill = on_white(t["color"]) if is_hot else (182, 193, 186)
-        d.ellipse([*P(X(xv) - r, Y(yv) - r), *P(X(xv) + r, Y(yv) + r)], fill=fill, outline="#ffffff", width=S)
-        f = font("display", 600 if is_hot else 500, 15 if is_hot else 12)
-        spot = place(X(xv), Y(yv), f"{t['ap']} {t['team']}", f, r)
-        if spot:
-            d.text(P(spot[0], spot[1]), f"{t['ap']} {t['team']}", font=f, fill=C.INK if is_hot else C.MUTED, anchor=spot[2])
+    # Each team is its logo, nothing else (Dan, 29 Nov 2026). Lower AP ranks first, so a higher-ranked team's
+    # logo sits on top where two overlap. A team with no logo file gets a small gray dot.
+    LOGO = 30
+    for t, xv, yv in sorted(pts, key=lambda p: -(p[0]["ap"] or 99)):
+        path = os.path.join(C.LOGO_DIR, C.slug(t["team"]) + ".png")
+        cx, cy = X(xv), Y(yv)
+        if os.path.exists(path):
+            im = Image.open(path).convert("RGBA")
+            im.thumbnail((int(LOGO * S), int(LOGO * S)), Image.LANCZOS)
+            img.paste(im, (int(cx * S - im.width / 2), int(cy * S - im.height / 2)), im)
+        else:
+            d.ellipse([*P(cx - 5, cy - 5), *P(cx + 5, cy + 5)], fill=(182, 193, 186))
     # Side panel: how to read it, and what the bubble shows
     px = 876
     d.text(P(px, 150), "HOW TO READ IT", font=font("body", 600, 13), fill=C.MUTED)
     lines = ["Up: better record (win/loss and", "margin). Right: tougher schedule.", "Each diagonal line is one",
-             "TrueCFB Team Rating, so two teams", "on the same line are rated the", "same, however they got there.",
-             "Number by each team: AP rank."]
+             "TrueCFB Team Rating, so two teams", "on the same line are rated the", "same, however they got there."]
     for i, ln in enumerate(lines):
         d.text(P(px, 176 + i * 20), ln, font=font("body", 400, 14), fill=C.INK)
     b = bubble(snap)
@@ -366,7 +347,7 @@ def alts(snap):
                 f"{t['team']} {rk(t)}, {t['wins']}-{t['losses']}, {num(t['rating'])} = "
                 f"{num(t['parts'][0])} {num(t['parts'][1], True)} {num(t['parts'][2], True)} {num(t['parts'][3], True)}, "
                 f"{t['top25_wins']}" for t in b) + ".")
-    scat = ("Record vs Strength: the AP top 25 placed by strength of schedule (average opponent strength, across) and "
+    scat = ("Record vs Strength: the AP top 25, each team shown by its logo, placed by strength of schedule (average opponent strength, across) and "
             "record (win/loss plus margin, up), from the TrueCFB numbers, with diagonal TrueCFB Team Rating lines. "
             "AP rank, team, strength/record: " + "; ".join(
                 f"{t['ap']} {t['team']} {num(t['parts'][1], True)}/{num(t['parts'][0] + t['parts'][2])}"
