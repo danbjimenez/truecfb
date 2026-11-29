@@ -3,7 +3,7 @@
 Every FBS team rated on results alone. Every game counts. Open source formula.
 
 - Site: [truecfb.com](https://truecfb.com)
-- Formula: 2026.2, 27 November 2026 (versions are numbered year.release; 2026.1 was released as v1.0 on 21 November 2026)
+- Formula: 2026.3, 28 November 2026 (versions are numbered year.release; 2026.1 was released as v1.0 on 21 November 2026)
 - Covers every FBS season from 2014 to now
 
 TrueCFB measures the season that was played. It does not predict games. It knows nothing about a team except its results: no reputation, no recruiting rankings, no preseason poll.
@@ -15,8 +15,7 @@ TrueCFB measures the season that was played. It does not predict games. It knows
 3. Add 1 point for every 4 points you win by, up to a 40-point margin (+10). A loss takes off the same: 1 point for every 4 points you lose by, down to −10. A 14-point win adds 3.5. Overtime games count by their final score.
 4. Add 3 on the road, subtract 3 at home, nothing at a neutral site.
 5. Keep the result between 0 and 100. That is the team's **Game Rating**. A **Team Rating** is the average of its Game Ratings.
-6. Postseason games are worth more, and their Game Ratings can go above 100. A regular bowl adds 10 for both teams. A playoff game adds 15 for both teams, and the winner adds 10 more in the first round, 20 in a quarterfinal, 30 in a semifinal and 40 in the final.
-7. Every game has a **Matchup Rating**: 100 plus both teams' strengths, which is the same as the two Team Ratings added together. Two average teams make a 100. The two best teams make about 155. It is the pot the two teams split: rules 1, 3 and 4 divide the 100 between the winner and the loser, and each team takes the other team's strength.
+6. Every game has a **Matchup Rating**: 100 plus both teams' strengths, which is the same as the two Team Ratings added together. Two average teams make a 100. The two best teams make about 155. It is the pot the two teams split: rules 1, 3 and 4 divide the 100 between the winner and the loser, and each team takes the other team's strength.
 
 In short: **Game Rating = win 70 (or loss 30) + opponent's strength + margin + venue**, kept between 0 and 100.
 
@@ -24,10 +23,10 @@ A **Conference Rating** is the plain average of its members' Team Ratings. It is
 
 ### How a season runs
 
-- **Start.** A team starts at last season's final rating, after all bowl and playoff games. Think of it as six placeholder games at that rating.
-- **Each game.** Each real game replaces one placeholder. After six games the placeholders are gone and the Team Rating is the plain average of this season's Game Ratings. Weeks 1 to 6 are provisional. A team new to FBS starts at 25.
+- **Start.** Every team starts each season at 50, with nothing carried over from last season. A team that has not played yet sits at 50.
+- **Each game.** The Team Rating is the plain average of this season's Game Ratings. Early weeks swing a lot: until the schedule links every team, usually by about week 4, a group of teams that has only played each other averages 50 between them.
 - **Re-rating.** Strengths update as results come in, so an old game is worth more if that opponent keeps winning. A team's rating can move in a week it does not play.
-- **Postseason.** Every bowl and playoff game counts like any other game, plus the extra points in rule 6.
+- **Postseason.** Conference title games, bowls and playoff games count exactly like any other game. No extra points.
 - **Solving it.** A team's rating depends on its opponents' ratings, and theirs depend on its rating. So start every team at 50, rate every game, average, and repeat with the new ratings until no rating moves.
 - **Tiebreak.** In the two end-of-season rankings only (regular season final and season final): if two neighbors are within 1 point and the lower one beat the higher one, without also losing to it, they swap.
 
@@ -35,27 +34,9 @@ A **Conference Rating** is the plain average of its members' Team Ratings. It is
 
 Utah, 2026. Home win 66-14 over Idaho (FCS): 70 − 25 + 10 − 3 = 52. Home win 28-20 over BYU, rated 67.1 through week 12: 70 for the win, +17.1 for BYU's strength, +2 for an 8-point margin, −3 at home = 86.1 (the parts are rounded). That number moves whenever BYU's rating does.
 
-### The postseason, round by round
+### The postseason
 
-A bowl or playoff game is rated like any other game first, kept between 0 and 100. Then the postseason points are added on top.
-
-| Game | Both teams | Winner adds | Most a win can earn |
-|---|---|---|---|
-| Regular bowl | +10 | none | 110 |
-| Playoff, first round | +15 | +10 | 125 |
-| Playoff, quarterfinal | +15 | +20 | 135 |
-| Playoff, semifinal | +15 | +30 | 145 |
-| Playoff, final | +15 | +40 | 155 |
-
-- Every playoff game pays both teams 15 for playing it, win or lose.
-- Each round pays its winner more than the last. A team earns the winner's points for every round it wins.
-- The loser of a round still gets its 15 for that game and keeps everything from the rounds it won.
-- A bye is not a game, so it earns nothing.
-- The points go into the average like any Game Rating. A playoff win is one more game in that average, at 125 to 155.
-- Conference championship games are regular-season games and get no extra points.
-- From 2014 to 2023 the playoff was a semifinal and a final, at the same values. Any round before the quarterfinals uses the first-round value.
-
-Example, the 2025 season: Indiana went from 78.8 before the playoff to 98.0 after three wins worth 135, 145 and 155. Miami went from 69.4 to 89.3 with wins worth 125, 135 and 145 and a loss in the final worth 90.5.
+Bowl and playoff games are rated like any other game, with no extra points (since 2026.3). A playoff run still lifts a team, because each win comes against a strong opponent. Example, the 2025 season: Indiana went from 77.6 after the regular season to 82.1 after three playoff wins. Miami, which lost the final, went from #11 to #4.
 
 ## Exact definitions
 
@@ -67,11 +48,9 @@ Example, the 2025 season: Indiana went from 78.8 before the playoff to 98.0 afte
 | Venue | 3 (road +, home −, neutral 0) |
 | Opponent strength | opponent's rating − 50 |
 | FCS opponent rating | 25 |
-| Game Rating limits | 0 to 100, applied before postseason points |
-| Regular bowl | +10 to both teams |
-| Playoff game | +15 to both teams |
-| Playoff winner, by round | +10 before the quarterfinals, +20 quarterfinal, +30 semifinal, +40 final |
-| Carryover | Last season's final rating stands in for each of the first 6 games not yet played; a team new to FBS starts at 25 |
+| Game Rating limits | 0 to 100 |
+| Postseason games | Rated like any other game; conference title games, bowls and playoff games earn no extra points |
+| Season start | Every team at 50; nothing carries over from last season |
 | Head-to-head window | 1.0 rating point, neighbors only, end of season only |
 | Starting point for the calculation | Every team at 50 |
 
@@ -103,7 +82,7 @@ Regular-season final TrueCFB ranking against the final College Football Playoff 
 | 2017 | 3.4 | 23 | Clemson, Georgia, Ohio State, Wisconsin | Clemson, Oklahoma, Georgia, Alabama |
 | 2018 | 3.2 | 22 | Alabama, Clemson, Notre Dame, Georgia | Alabama, Clemson, Notre Dame, Oklahoma |
 | 2019 | 3.6 | 23 | Ohio State, LSU, Clemson, Oklahoma | LSU, Ohio State, Clemson, Oklahoma |
-| 2020 (unreliable) | 9.0 | 17 | Alabama, Ohio State, USC, Oregon | Alabama, Clemson, Ohio State, Notre Dame |
+| 2020 (unreliable) | 7.0 | 20 | Alabama, Ohio State, Cincinnati, Clemson | Alabama, Clemson, Ohio State, Notre Dame |
 | 2021 | 2.9 | 21 | Michigan, Georgia, Alabama, Ohio State | Alabama, Michigan, Georgia, Cincinnati |
 | 2022 | 2.3 | 23 | Georgia, TCU, Michigan, Ohio State | Georgia, Michigan, TCU, Ohio State |
 | 2023 | 2.6 | 23 | Michigan, Washington, Texas, Ohio State | Michigan, Washington, Texas, Alabama |
@@ -111,7 +90,7 @@ Regular-season final TrueCFB ranking against the final College Football Playoff 
 | 2025 | 2.9 | 23 | Indiana, Ohio State, Texas Tech, Georgia | Indiana, Ohio State, Georgia, Texas Tech |
 
 - The same four teams as the committee in 6 of 12 seasons. The average gap is 3.0 spots without 2020.
-- After the postseason, the champion finishes 1st in every season. The runner-up finishes 2nd in all but one (in 2019, 13-1 Ohio State stays ahead of Clemson).
+- After the postseason, the champion finishes 1st in 9 of 11 seasons, 2020 left out (in 2016 Alabama stays ahead of champion Clemson; in 2017 Ohio State and Wisconsin stay ahead of champion Alabama). The runner-up finishes 2nd in 4.
 
 A gap from the committee is not an error in either direction. It is only a measure of how far the two differ.
 
@@ -119,8 +98,8 @@ A gap from the committee is not an error in either direction. It is only a measu
 
 - **2020 is unreliable.** Most conferences played only themselves, so nothing ties one conference's level to another's. In five late-season snapshots the ratings depend on the starting point. The formula is not adjusted for that season.
 - **A blowout of a weak team can lower a top team's rating.** A Team Rating is an average. A home blowout of an FCS team earns a Game Rating of about 52, and a top team's average is in the mid-70s. The game takes nothing away; it earns less than the team's usual game.
-- **Year-end ratings run high.** Postseason points pass through opponents' strengths, so ratings drift up by about 8 points for a typical top-40 team during the postseason.
-- **The playoff field is chosen by the committee,** so playoff points go to teams the committee picked.
+- **Early weeks swing a lot.** Every team starts at 50 with nothing carried over, so after one or two games a team can sit near the top or bottom on a single result. Ratings settle once the schedule links every team, usually by about week 4.
+- **The playoff field is chosen by the committee,** so only the teams it picked get those extra games against strong opponents.
 - **Poll comparison has gaps.** Weekly poll ranks come from that week's games, so a ranked team on a bye is missing that week. Final AP polls, after the bowls, are not in the data.
 - **Overtime flags are missing for some older games** (2013, 2015, 2016, 2018 and 2022). Since 2026.2 the flag only adds "(OT)" to the score; every game counts by its final score.
 
@@ -132,6 +111,7 @@ The rules and numbers are fixed like a rulebook. They are not tuned to playoff r
 |---|---|---|
 | 2026.1 | 21 Nov 2026 | First public version (released as v1.0). |
 | 2026.2 | 27 Nov 2026 | Margin is 1 point for every 4 points of final margin, up to 40 (2026.1 used the share of 2014 to 2025 games decided by fewer points, which gave a similar curve). Overtime games count by their final score (2026.1 counted them as a 1-point margin). Venue is 3 (2026.1 used the measured 2.86; on the new scale it measures 2.75). The opponent's "bonus" is renamed strength. Every season re-run. |
+| 2026.3 | 28 Nov 2026 | Every game counts the same: bowl and playoff games earn no extra points (2026.1 and 2026.2 added 10 for a bowl, 15 for a playoff game and up to 40 more for the winner). Every team starts each season at 50 with nothing carried over (before, last season's final rating filled in for each of a team's first 6 games). Exact ties are ordered by name, so every computer gives the same order. Every season re-run; the 2026 ranking after week 14 is unchanged. |
 
 Before the public release the formula went through two drafts, numbered 1.0 and 1.1 while it was being built. Older commits use those numbers; they are not releases. The first draft set the opponent's strength (then called the bonus) at 0.9 × (rating − 50). The second set it at the full value, and that second draft is what was released as v1.0 (now called 2026.1).
 

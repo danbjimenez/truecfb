@@ -5,9 +5,9 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 ## Words
 
 - **The name is always written TrueCFB**: capital T, lowercase "rue", capital CFB. Everywhere: titles, headings, labels, navigation, body text, posts and cards. Never all capitals, even inside a heading that is otherwise uppercase by style (the stylesheet's `.nm` class keeps the name's capitals).
-- **The version is written 2026.2**: year.release, no "v" (2026.1 was released as "v1.0"), in copy, code and docs.
+- **The version is written 2026.3**: year.release, no "v" (2026.1 was released as "v1.0"), in copy, code and docs.
 - **Every TrueCFB number is a rating, never a score.** "Score" only means points on the scoreboard (28-20).
-  - **Game Rating**: what one team earns for one game, 0 to 100 (above 100 in the postseason).
+  - **Game Rating**: what one team earns for one game, 0 to 100.
   - **Team Rating**: the average of a team's Game Ratings.
   - **Conference Rating**: the plain average of its members' Team Ratings.
   - **Matchup Rating**: the pot the two teams in a game split, 100 plus both teams' strengths.

@@ -59,25 +59,23 @@ def parts(book, g):
     venue = {"H": -S["venue"], "A": S["venue"]}.get(g[2], 0.0)
     bonus = S["b"] * (g[7] - 50.0)
     before_limit = result + venue + bonus
-    post = g[9] + (g[10] if won else 0.0)
     return {"won": won, "margin": margin, "ot": ot, "result": result, "venue": venue, "bonus": bonus,
             "before_limit": before_limit, "limited": before_limit > 100 or before_limit < 0,
-            "post_both": g[9], "post_win": g[10] if won else 0.0, "post": post,
             "game_rating": g[6], "fcs": bool(g[8])}
 
 
 PART_NAMES = (("result", "win/loss"), ("strength", "opponent strength"), ("margin", "margin"), ("venue", "venue"),
-              ("limit", "the 0-100 limit"), ("post", "postseason points"), ("other", "last season's carryover"))
+              ("limit", "the 0-100 limit"), ("other", "rounding"))
 
 
 def breakdown(book, t, y):
-    """A Team Rating split into its average parts, the same four (plus the limit and postseason points) that
-    every Game Rating adds up: win/loss (70 a win, 30 a loss), opponent strength, margin, venue. "other" is
-    what the season's own games do not cover (last season's carryover early on, and rounding)."""
+    """A Team Rating split into its average parts, the same four (plus the 0-100 limit) that every Game
+    Rating adds up: win/loss (70 a win, 30 a loss), opponent strength, margin, venue. "other" is rounding:
+    since 2026.3 a Team Rating is only this season's games, with nothing carried over."""
     gs = book.games(t, y)
     if not gs:
         return None
-    tot = dict.fromkeys(("result", "strength", "margin", "venue", "limit", "post"), 0.0)
+    tot = dict.fromkeys(("result", "strength", "margin", "venue", "limit"), 0.0)
     for g in gs:
         p = parts(book, g)
         base = 70.0 if p["won"] else 30.0
@@ -85,7 +83,6 @@ def breakdown(book, t, y):
         tot["margin"] += p["result"] - base
         tot["strength"] += p["bonus"]
         tot["venue"] += p["venue"]
-        tot["post"] += p["post"]
         if p["limited"]:
             tot["limit"] += min(100.0, max(0.0, p["before_limit"])) - p["before_limit"]
     n = len(gs)
@@ -157,9 +154,6 @@ def game_line(book, team, g, y):
              f"{venue}")
     if p["limited"]:
         split += f", kept between 0 and 100 ({r1(p['before_limit'])} before the limit)"
-    if p["post"]:
-        extra = f"postseason +{r1(p['post_both'])}" + (f" +{r1(p['post_win'])} for the win" if p["post_win"] else "")
-        split += f", {extra}"
     after = f" · Team Rating after {r1(g[11])} (#{g[12]})" if g[11] is not None else ""
     return (f"- {date(g[0])} {where} {who}{site}: {res} {max(g[3], g[4])}-{min(g[3], g[4])}{ot} · "
             f"Game Rating {r1(g[6])} = {split}{after}")
@@ -174,18 +168,12 @@ def team_block(book, t, y):
     lines = [f"{t}: #{info['rank']} · Team Rating {r1(info['rating'])} · {info['wins']}-{info['losses']}"
              + (f" · {conf}" if conf else "")
              + f" · strength {signed(info['rating'] - 50)} (what {t} adds to an opponent's Game Rating)"]
-    carry = book.data["settings"]["carry"]
-    start = load_start(book, y).get(t)
-    if len(gs) < carry:
-        if start:
-            lines.append(f"{t} has played {len(gs)} games: its {y - 1} final Team Rating, {r1(start[0])}, "
-                         f"still fills {carry - len(gs)} of the {carry} placeholder games.")
-        else:
-            lines.append(f"{t} is new to FBS: it started at {r1(book.data['settings']['fcs'])}, "
-                         f"which still fills {carry - len(gs)} of the {carry} placeholder games.")
-    elif start:
-        lines.append(f"{t} started {y} at its {y - 1} final Team Rating, {r1(start[0])} (#{start[1]}); "
-                     f"after {carry} games only this season's games count.")
+    if not gs:
+        lines.append(f"{t} has not played yet this season: like every team, it starts at 50 "
+                     "(nothing carries over from last season).")
+    elif len(gs) < 4:
+        lines.append(f"{t} has played {len(gs)} games. Every team starts the season fresh, so early "
+                     "Team Ratings swing a lot until the schedule links every team, usually by about week 4.")
     if gs:
         lines.append(f"{t}'s games, oldest first:")
         lines += [game_line(book, t, g, y) for g in gs]
@@ -206,16 +194,6 @@ def team_block(book, t, y):
                          f"{signed(last[11] - gs[-2][11])} ({r1(gs[-2][11])} to {r1(last[11])}). This is not what "
                          "the latest game alone did" + ("; use the line above for that." if side else "."))
     return lines
-
-
-def load_start(book, y):
-    if not hasattr(book, "_start"):
-        book._start = {}
-    if y not in book._start:
-        import json
-        path = os.path.join(book.site_dir, f"sched_{y}.json")
-        book._start[y] = json.load(open(path)).get("start", {}) if os.path.exists(path) else {}
-    return book._start[y]
 
 
 def neighbors(book, t, y):
@@ -832,7 +810,7 @@ NUMBER = re.compile(r"(?<![\w.])([+\-−]?)(\d+(?:\.\d+)?)")
 
 def numbers(text):
     """The numbers in a text as (sign, digits): "−25.0" -> ("−", "25.0"), "28-20" -> ("", "28"), ("", "20").
-    "2026.2" is the version, not a number."""
+    "2026.3" is the version, not a number."""
     text = text.replace(VERSION, " ")
     out = []
     for m in NUMBER.finditer(text):

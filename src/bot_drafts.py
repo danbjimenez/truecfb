@@ -73,11 +73,10 @@ def draft(games_csv, src_dir, season, bot_dir, site_dir, given):
     made = []
     if new:
         F = E.margin_curve(g); V = E.home_edge(g, F)
-        prior = GI.prior_for(g, F, V, season)
         teams = GI.season_teams(s)
         for gid in new:
             row = s[s.game_id == gid].iloc[0]
-            res = GI.impact(s[s.day <= row.day], gid, F, V, prior, teams)
+            res = GI.impact(s[s.day <= row.day], gid, F, V, teams)
             text = GI.short_post(res, GI.team_tags(res))
             # The card is drawn again from "impact" when it is posted, so the same image goes out.
             drafts[str(gid)] = {"post": text, "length": GI.weighted_length(text), "alt": GI.post_text(res),

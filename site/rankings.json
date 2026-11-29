@@ -1,6 +1,6 @@
 {
  "name": "TrueCFB",
- "version": "2026.2",
+ "version": "2026.3",
  "url": "https://truecfb.com/",
  "about": "Every FBS team rated on results alone. Every game counts. Open source formula.",
  "source": "https://github.com/danbjimenez/truecfb",
@@ -11,7 +11,7 @@
  "season_complete": false,
  "fields": {
   "rank": "TrueCFB rank among FBS teams",
-  "rating": "Team Rating: the average of the team's Game Ratings, 0 to 100 (above 100 is possible after the postseason)",
+  "rating": "Team Rating: the average of the team's Game Ratings, 0 to 100",
   "bonus": "Strength: what the team adds to anyone who plays it, win or lose: Team Rating minus 50 (the key is still named bonus, its name before 27 Nov 2026)",
   "cfp_rank": "College Football Playoff committee rank at this point, or null",
   "ap_rank": "AP poll rank at this point, or null"

@@ -1,6 +1,6 @@
 # TrueCFB: working notes for Claude
 
-TrueCFB is Dan Jimenez's open-source college football ranking: every FBS team rated on results alone, with a public, deterministic formula (2026.2, 27 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
+TrueCFB is Dan Jimenez's open-source college football ranking: every FBS team rated on results alone, with a public, deterministic formula (2026.3, 28 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
 
 Read before changing things:
 - `README.md`: the rules, exact definitions, anchor games, how to run it.
@@ -10,8 +10,8 @@ Read before changing things:
 
 ## Rules that never bend
 
-- **The formula is fixed at 2026.2.** No change to a rule or a number without a new version, recorded in the README's version history, with every season re-run. Display, data plumbing and site work are not formula changes, but must leave every published number unchanged; check that before calling it done.
-- **Write the name TrueCFB** (never all capitals) and the version as **2026.2** (year.release, no "v"; code reads it from `engine.VERSION`).
+- **The formula is fixed at 2026.3.** No change to a rule or a number without a new version, recorded in the README's version history, with every season re-run. Display, data plumbing and site work are not formula changes, but must leave every published number unchanged; check that before calling it done.
+- **Write the name TrueCFB** (never all capitals) and the version as **2026.3** (year.release, no "v"; code reads it from `engine.VERSION`).
 - **Rating, never score.** Game Rating (one team, one game), Team Rating, Conference Rating, Matchup Rating (the pot two teams split). "Score" means points on the scoreboard only.
 - **Blind to the jersey:** nothing but results goes into a rating. No mascots; team logos only beside team names on the result card (Dan, 27 Nov 2026); team colors only as each team's line on the Top 25 chart and the CFP comparison card. Blue = higher, orange = lower; never red/green as a verdict (the better/worse standard is in `docs/BRAND.md`).
 - **Every number in a post or card comes from the engine.** Result posts and cards use fixed templates. Replies (since 24 Nov 2026, Dan's call) are written by a model that looks up the engine's published numbers (any college football question since 25 Nov), and code rejects any reply with a number those lookups did not return. No model ever decides a number.
@@ -49,7 +49,7 @@ python src/game_impact.py data/games.csv src 2026 --text      # latest game day'
 
 A full re-run takes about 15 seconds. After changing anything in `src/`, re-run and confirm the site's data files are unchanged (`git diff --stat site/`) unless a change was intended. Team pages and the generated parts of `index.html` and `team.html` are rewritten on every run: edit `src/templates/team.html` or `src/build_pages.py`, not the output.
 
-Known local difference: on an Apple Silicon Mac, the week-1 order of teams tied at exactly 25.0 (teams new to FBS) can differ from what the GitHub jobs publish, because `sort_values("rating")` uses numpy's default sort, which does not keep ties in a fixed order across CPUs. Ratings are identical. Only `rank_{year}.json` week 1, `sched_{year}.json` `start` and `history.json` show it; anything else in the diff is real.
+Since 2026.3 exact ties are ordered by name (`engine.by_rating`, a stable sort), so local runs should match what the GitHub jobs publish; before that, the order of tied teams could differ on an Apple Silicon Mac.
 
 ## How we work
 
@@ -63,7 +63,6 @@ Known local difference: on an Apple Silicon Mac, the week-1 order of teams tied 
 - **Reply bot:** live since 26 Nov 2026 (`REPLIES_LIVE` on; every reply still needs Dan's Post reply tap). Dan chose not to file X's written-approval request (X's 17 Nov developer docs say none is needed). Next: push mentions to the Worker (X Activity API) instead of polling.
 - **Security settings (Dan, from the 23 Nov 2026 review):** in GitHub, an `x-bot` environment limited to `main` holding the four `X_*` secrets (then add `environment: x-bot` to post-to-x.yml), a ruleset on `main` blocking force-push and deletion, GitHub-owned actions only with SHA pinning required, email privacy, Dependabot alerts on. In Cloudflare, a WAF rule allowing `/hooks/telegram` only from Telegram's IP ranges (`149.154.160.0/20`, `91.108.4.0/22`).
 - **Site content from the agent** (later): beyond X posts, Dan wants the agent to write content for the site and keep the data fresh. Setup stays Claude + Cloudflare + GitHub Actions; self-hosting on a Mac mini was considered and dropped.
-- **Preseason tie order:** fix the unstable sort above (`kind="stable"` or a name tiebreak) so local runs match the jobs. It changes the published order of tied teams once, so it needs Dan's OK.
 - **Hashtags:** review the flagged teams in `data/team_hashtags.json`.
 - **"Predict" page** (later epic): enter future results and see how the rankings would change.
 - **Design system:** add the site's header band, nav and footer as components.

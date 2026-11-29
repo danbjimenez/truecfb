@@ -1,4 +1,4 @@
-# TrueCFB 2026.2: why it works the way it does
+# TrueCFB 2026.3: why it works the way it does
 
 The rules and numbers are in the [README](../README.md). This file keeps the reasoning: the goals, why each setting has the value it has, what was tried and dropped, and what the postseason points do. TrueCFB was designed by Dan Jimenez with Claude in November 2026, 2026.1 was released on 21 November 2026, and 2026.2 (the margin rule) on 27 November 2026.
 
@@ -35,17 +35,18 @@ Measured effect (average Game Rating minus the team's own Team Rating, 11 season
 ## One answer, and 2020
 
 - Opponent ratings come from the same calculation: start every team at 50 and repeat until nothing moves. Starting at 50 is part of the rule.
-- In every season except 2020, starting anywhere gives the same ratings (checked on all 191 non-2020 snapshots, from starts of 5, 50 and 95; re-checked for 2026.2 on 179 weekly and end-of-season snapshots). The level is held in place by FCS games, the 0 to 100 limits and the carried-over placeholders.
+- Late in every season except 2020, starting anywhere gives the same ratings (checked on all 191 non-2020 snapshots, from starts of 5, 50 and 95; re-checked for 2026.2 on 179 weekly and end-of-season snapshots). The level is held in place by FCS games and the 0 to 100 limits. Since 2026.3 there are no carried-over placeholders, so in the first weeks, groups of teams that have only played each other are not tied to the rest: each such group keeps an average of 50 (weighted by games), which is what starting at 50 gives. Each round of the calculation moves halfway to the new averages, because a pair that has only played each other would otherwise flip back and forth forever; where the answer is unique, halfway steps reach the same answer.
 - 2020: in five late-season snapshots the ratings depend on the starting point (by up to 14.5 points), because conference-only schedules left nothing tying one conference's level to another's. That season is marked unreliable and left out of summary figures. Bonus at 0.9 remains the fallback if a future season is cut into isolated groups.
 
-## What the postseason points do (11 seasons, 2020 left out)
+## 2026.3: only the scoreboard (28 Nov 2026, Dan's call)
 
-- The champion finishes 1st in every season. The runner-up finishes 2nd in all but one (in 2019, 13-0 Ohio State stays ahead of Clemson).
-- Playoff teams are ordered by how far they advanced in 95% of pairings.
-- Ranking spots for top-25 teams, on average: a bowl win gains about 2.4, a bowl loss costs about 4.7, no postseason game costs about 3 (only two cases), a close loss in a first playoff game costs about 1.3, and a first-game loss by 15 or more about 2.6.
-- No team that plays a postseason game ends with a lower rating than it had before, because every team's rating drifts up over the postseason, by about 8 points for a typical top-40 team. The postseason points pass through opponents' strengths at full value.
-- Champions' season-final ratings run from 89 to 98, so year-end ratings sit higher than in-season ratings, and next season's preseason list is led by last year's playoff teams until the six games fade.
-- Caveat: the playoff field is picked by the committee, so the playoff points go to teams the committee chose.
+Dan wanted every game to count the same, with no adjustment a fan has to learn: conference title games (already regular-season games), bowls and playoff games all rated like any other game, and every team starting each season at 50 with nothing carried over. Both had been rejected for 2026.1 (the old reasons are below); Dan chose simplicity over those costs. What it does, every season 2014 to 2025 re-run, 2020 left out:
+
+- The regular-season final is unchanged in every season (no team has fewer than 6 games by then, and there are no postseason games yet). The 2026 ranking after week 14 is unchanged.
+- Season finals: the champion finishes 1st in 9 of 11 (was 11 of 11). In 2016 Alabama (77.6) stays ahead of champion Clemson (76.5); in 2017 Ohio State and Wisconsin stay ahead of champion Alabama, which is 3rd. The runner-up finishes 2nd in 4 of 11 (was 10 of 11): a team that loses its last playoff game no longer keeps points for reaching it.
+- Champions finish at 74 to 82 instead of 89 to 98, so year-end ratings read like in-season ratings (the 8-point postseason drift is gone).
+- Early weeks swing a lot. Through week 1 of 2026, USC is at 100 (wins over San José State and Fresno State, in a group of teams not yet tied to the rest) and the average gap to the AP poll is 26 spots in week 2 (was 8). By week 5 the gap is 12 (was 7); from week 6 on it is within about a spot of before. Before any game, every team is 50 and the list is in name order.
+- 2020, already unreliable, gets stranger: Ball State finishes 2nd.
 
 ## Considered and rejected
 
@@ -64,8 +65,8 @@ Measured effect (average Game Rating minus the team's own Team Rating, 11 season
 | Lowest-scoring win not counted | Every game should count |
 | Bigger win shrinks a weak opponent's penalty | Never reaches zero; rewards running up the score on weak teams |
 | Explicit scheduling or conference-loyalty bonuses | Need conference membership as an input; less blind, easier to game |
-| Fresh start each season (no carryover) | A month of noise; the six-game fade-out was kept |
-| Postseason games counting with no extra points | Teams that reach the playoff and lose finish below where they ended the regular season |
+| Fresh start each season (no carryover), rejected for 2026.1 and 2026.2 | A month of noise; the six-game fade-out was kept. Adopted in 2026.3 (above) |
+| Postseason games counting with no extra points, rejected for 2026.1 and 2026.2 | Teams that reach the playoff and lose can finish below where they ended the regular season. Adopted in 2026.3 (above) |
 | Postseason games that can only help (losses never count) | Breaks "every game counts" |
 | Flat playoff points kept under the 100 limit | The limit absorbs the winner's points, so the champion is not always 1st |
 | Opponent strength at 0.9 (the first draft) | Replaced before release for a simpler rule |
@@ -92,11 +93,11 @@ Dan asked for a margin rule that is simple to say and not arbitrary. Every rule 
 - "Higher-ranked team won" slightly favors rules with less margin (no margin scores highest), so it is a check, not a target. Matching the committee is a check too, never a goal.
 - A 100 is still possible: the 80 caps the result part only; the opponent's strength comes on top. #1 beating #2 at a neutral site by 14 or more reaches 100.
 
-## Ideas for a future version (not in 2026.2)
+## Ideas for a future version (not in 2026.3)
 
 Any of these would be a new version, with every season re-run.
 
-1. Year-end ratings run about 8 points above in-season ratings because postseason points pass through opponents' strengths. Tested fix: postseason points count only for the team that earned them. Same order (champion 1st in all 11 seasons, bracket order 95%), drift under 1 point, champions averaging about 87.
+1. (Done in 2026.3: postseason points are gone, and with them the year-end drift.)
 2. Whether a first-round playoff loss should cost no ranking spots at all (today about 1 to 3).
 3. Whether to stretch the scale for display so the best regular-season teams read in the 90s.
 
