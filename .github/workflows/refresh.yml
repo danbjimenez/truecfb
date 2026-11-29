@@ -63,6 +63,16 @@ jobs:
       - name: Run every season
         run: python src/run_all.py data/games.csv src data/latest_poll.json site data/cfp_final.json data/polls
 
+      # The Projected CFP Bracket page (site/bracket.json, site/bracket.png): betting lines first, then the bracket.
+      - name: Publish the Projected CFP Bracket
+        continue-on-error: true   # a bracket problem must never stop the ratings from being saved
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          SEASON=$(python -c 'import json; print(json.load(open("site/data.json"))["current"]["season"])')
+          python src/fetch_lines.py "$SEASON" data/lines.json
+          python src/build_bracket.py site "data/espn/cfb_schedule_$SEASON.parquet" data/games.csv data/lines.json
+
       - name: Flag changes to finished seasons
         run: |
           changed=$(git diff --name-only -- site | grep -E 'sched_20(1[4-9]|2[0-5])\.json' || true)
@@ -80,11 +90,8 @@ jobs:
       # Late season, once conference title games are on the schedule: the CFP's rules on the TrueCFB ranking,
       # with unplayed title games projected by the betting spread (lines from CollegeFootballData).
       - name: Draft the TrueCFB bracket post
-        env:
-          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
         run: |
           SEASON=$(python -c 'import json; print(json.load(open("site/data.json"))["current"]["season"])')
-          python src/fetch_lines.py "$SEASON" data/lines.json
           python src/bot_drafts.py bracket site "data/espn/cfb_schedule_$SEASON.parquet" data/games.csv data/lines.json data/bot
 
       - name: Save the new numbers

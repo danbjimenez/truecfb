@@ -75,8 +75,16 @@ def snapshot(sid, label, games, teams, poll, poll_name, h2h, ap=None, cfp=None):
     seen = {t: p for t, p in poll.items() if t in rank}
     gap = float(np.mean([abs(rank[t] - p) for t, p in seen.items()])) if seen else None
     row = lambda t: [rank[t], t, round(float(tab.rating[t]), 1), int(tab.wins[t]), int(tab.losses[t]), seen.get(t)]
+    # The math behind each Team Rating, as season averages of its Game Ratings' parts (display only; they add
+    # up to the rating since 2026.4): win/loss (70 or 30), opponent strength, margin, venue.
+    parts = {}
+    if det is not None:
+        base = np.where(det.margin > 0, 70.0, 30.0)
+        m = pd.DataFrame({"team": det.team, "result": base, "strength": det.opp_rating - 50.0,
+                          "margin": det.raw - base, "venue": det.venue}).groupby("team").mean()
+        parts = {t: [round(float(m.at[t, k]), 1) for k in ("result", "strength", "margin", "venue")] for t in m.index}
     full = [[rank[t], t, round(float(tab.rating[t]), 1), int(tab.wins[t]), int(tab.losses[t]),
-             (cfp or {}).get(t), (ap or {}).get(t)] for t in order]
+             (cfp or {}).get(t), (ap or {}).get(t)] + parts.get(t, [None] * 4) for t in order]
     for name, p in (("CFP", cfp), ("AP", ap)):
         lost = sorted(t for t in (p or {}) if t not in rank)
         if lost: print(f"  note: {name} teams not matched to an FBS team in {sid}: {lost}")

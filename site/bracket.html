@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projected CFP Bracket · TrueCFB</title>
+<meta name="description" content="The TrueCFB Projected CFP Bracket: the College Football Playoff's selection rules applied to the TrueCFB ranking, with the conference title games projected.">
+<meta property="og:title" content="TrueCFB Projected CFP Bracket">
+<meta property="og:description" content="The College Football Playoff's selection rules applied to the TrueCFB ranking, with the conference title games projected.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://truecfb.com/bracket">
+<meta property="og:site_name" content="TrueCFB">
+<meta property="og:image" content="https://truecfb.com/bracket.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@truecfb">
+<link rel="canonical" href="https://truecfb.com/bracket">
+<meta name="theme-color" content="#1f6b45">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="in">
+    <a class="home" href="/" aria-label="TrueCFB home"><span class="wordmark on-accent">TrueCFB</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Rankings</a>
+      <a href="/bracket" aria-current="page">CFP Bracket</a>
+      <a href="/team">Teams</a>
+      <a href="/conferences">Conferences</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page wide">
+<header>
+    <h1><span class="nm">TrueCFB</span> Projected CFP Bracket</h1>
+    <p class="status" id="b-status">&nbsp;</p>
+    <p class="sub">If the College Football Playoff committee used the TrueCFB ranking. The bracket follows the CFP's own selection rules; only the ranking is ours.</p>
+  </header>
+
+  <p class="note" id="b-none" hidden>The projected bracket appears late in the season, once the conference title games are on the schedule.</p>
+
+  <section class="bk" id="b-box" hidden aria-label="Projected bracket">
+    <div class="bk-heads"><span>First round · at the higher seed</span><span>Quarterfinals</span></div>
+    <div id="b-groups"></div>
+    <div class="bk-out" id="b-out"></div>
+  </section>
+
+  <section class="panel" id="b-proj" hidden>
+    <h2>How it's projected</h2>
+    <p class="note" id="b-proj-note"></p>
+    <div class="tablewrap">
+      <table class="t-left">
+        <thead><tr><th>Title game</th><th>Projected</th><th>Spread</th></tr></thead>
+        <tbody id="b-proj-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>The CFP's rules</h2>
+    <ul class="plain">
+      <li><b>Automatic bids:</b> the ACC, Big 12, Big Ten and SEC champions, wherever they're ranked; the highest-ranked champion of the American, Conference USA, the MAC, the Mountain West, the Pac-12 and the Sun Belt; and Notre Dame if it's ranked in the top 12.</li>
+      <li><b>At-large:</b> the rest of the 12 spots go to the highest-ranked remaining teams.</li>
+      <li><b>Seeds follow the ranking.</b> The top 4 get first-round byes, champions or not. An automatic qualifier from outside the top 12 takes one of the bottom seeds.</li>
+      <li><b>First round</b> at the higher seed: 5–12, 6–11, 7–10, 8–9. <b>Quarterfinals:</b> 1 plays the 8/9 winner, 4 the 5/12 winner, 2 the 7/10 winner, 3 the 6/11 winner. The bracket is never reseeded.</li>
+    </ul>
+    <p class="note">The 2026–27 format, as the CFP Management Committee set it on 23 Jan 2026. TrueCFB describes; it does not pick winners, so the bracket stops at the field and its matchups.</p>
+    <p class="cta"><a href="/bracket.png" id="b-png">The graphic, as posted on X</a> <a href="/">The full ranking</a></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span class="wordmark">True<b>CFB</b></span>
+    <p>Every FBS team rated on results alone. Every game counts. Open source formula.</p>
+    <p>TrueCFB 2026.4. <a href="/how-it-works">How it works</a> · <a href="/about">About</a> · <a href="https://github.com/danbjimenez/truecfb">Code on GitHub</a></p>
+    <p>Game data from CollegeFootballData.com and ESPN. Betting lines from CollegeFootballData.com, used only to project unplayed title games, never in a rating. TrueCFB is not affiliated with the College Football Playoff, the Associated Press, ESPN or any school or conference.</p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/bracket.js"></script>
+</body>
+</html>

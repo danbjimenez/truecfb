@@ -10,13 +10,38 @@
   function where(g){
     return g[2] === "H" ? "vs " : g[2] === "A" ? "at " : "vs (N) ";
   }
+  // One part of the math: 66.7, +3.6, −0.8
+  function part(x, signed){
+    const v = x.toFixed(1);
+    if(!signed) return v;
+    return v === "0.0" || v === "-0.0" ? "0.0" : v.charAt(0) === "-" ? "\u2212" + v.slice(1) : "+" + v;
+  }
+  // A Game Rating's parts: [win/loss 70 or 30, opponent strength, margin, venue]; they add up to it.
+  // Same as game_parts in src/build_pages.py.
+  function gameParts(g){
+    const S = D.settings, F = D.F, won = g[3] > g[4], m = Math.abs(g[3] - g[4]);
+    const w = S.win[0] + (S.win[1] - S.win[0]) * F[Math.min(m, F.length - 1)];
+    // A win is w (70 to 80); a loss mirrors it, 100 - w (30 to 20), so its margin part is 70 - w.
+    return [won ? 70 : 30, S.b * (g[7] - 50), won ? w - 70 : 70 - w, g[2] === "H" ? -S.venue : g[2] === "A" ? S.venue : 0];
+  }
+  function mathLine(g){
+    const p = gameParts(g), w = g[2] === "H" ? "home" : g[2] === "A" ? "road" : "neutral";
+    return '<span class="gmath">' + [p[0] + (p[0] === 70 ? " win" : " loss"), part(p[1], true) + " opp. strength",
+      part(p[2], true) + " margin", part(p[3], true) + " " + w].map(b => "<span>" + b + "</span>").join(" ") + "</span>";
+  }
+  function seasonMath(games, rating){
+    if(!games.length) return "";
+    const sum = [0, 0, 0, 0];
+    games.forEach(g => gameParts(g).forEach((x, i) => { sum[i] += x; }));
+    const avg = sum.map(x => x / games.length);
+    const cells = [["Win/Loss", part(avg[0])], ["Opp. strength", part(avg[1], true)], ["Margin", part(avg[2], true)], ["Venue", part(avg[3], true)]];
+    return cells.map((c, i) => "<div><b>" + c[1] + "</b><span>" + (i ? "+ " : "") + c[0] + "</span></div>").join("") +
+      '<div class="eqc"><b>' + rating.toFixed(1) + "</b><span>= Team Rating</span></div>";
+  }
 
   // Where a team's first rating of a season came from.
-  function startNote(t, y, rating){
-    if(D.history[t] && D.history[t][String(+y - 1)]) return "Last season's final Team Rating";
-    // The first season shown starts from the season before it, which is run only to set this number.
-    const first = Object.keys(D.seasons).sort()[0];
-    return y === first && rating !== D.settings.fcs ? "The final " + (+y - 1) + " Team Rating" : "A team new to FBS starts at " + D.settings.fcs;
+  function startNote(){
+    return "Every team starts the season at 50, with nothing carried over (since 2026.3)";
   }
 
   // Team Rating History: one point for every snapshot of every season.
@@ -84,7 +109,7 @@
       : "with this week still being played");
     $("t-rank").textContent = "#" + info[1];
     $("t-rank-l").textContent = "of " + nTeams + " FBS teams";
-    $("t-carry").hidden = info[2] + info[3] >= D.settings.carry;
+    $("t-early").hidden = info[2] + info[3] >= 4;
 
     drawHistory(t, y);
 
@@ -112,6 +137,7 @@
     delete sch.dataset.built;
     if(!built){
       $("t-tiles").innerHTML = "";
+      $("t-math").innerHTML = "";
       sch.innerHTML = '<tr><td colspan="4">Loading the games…</td></tr>';
     }
     loadSched(y).then(all => {
@@ -124,15 +150,15 @@
         esc(startNote(t, y, start[0])) +
         '</span></td><td></td><td></td><td class="rt">' + start[0].toFixed(1) + '<span class="sub2">#' + start[1] + "</span></td></tr>" : "";
       const rows = games.map(g => {
-        const pot = matchup(D, info[0], g);
-        const post = g[9] ? " \u00b7 " + (g[9] === 15 ? "playoff" : "bowl") + " +" + (g[9] + (g[3] > g[4] ? g[10] : 0)) : "";
         const opp = g[8] ? esc(g[1]) + ' <span class="rec">FCS</span>' : teamLink(g[1], isCurrent ? null : y);
         const after = g[11] == null ? "" : g[11].toFixed(1) + '<span class="sub2">' + move(g[11], prev) + (g[12] ? " #" + g[12] : "") + "</span>";
         if(g[11] != null) prev = g[11];
-        return "<tr><td>" + where(g) + opp + '<span class="sub2"><span>' + day(g[0]) + " \u00b7 strength " + bonus(D, g[7]) + " \u00b7</span> <span>Matchup Rating " + pot + post +
-          "</span></span></td><td>" + resultText(g) + "</td><td>" + g[6].toFixed(1) + '</td><td class="rt">' + after + "</td></tr>";
+        return "<tr><td>" + where(g) + opp + '<span class="sub2">' + day(g[0]) + "</span>" + mathLine(g) +
+          "</td><td>" + resultText(g) + '</td><td class="gr">' + g[6].toFixed(1) + '</td><td class="rt">' + after + "</td></tr>";
       }).join("");
       $("t-sched").innerHTML = first + (rows || '<tr><td colspan="4">No games played yet this season.</td></tr>');
+      $("t-math").innerHTML = seasonMath(games, info[0]);
+      $("t-math").hidden = !games.length;
 
       const tiles = [[bonus(D, info[0]), "Strength: what " + t + " adds to anyone who plays it, win or lose"]];
       if(games.length){
