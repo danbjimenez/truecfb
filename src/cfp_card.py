@@ -125,7 +125,7 @@ def alt_text(snap):
     rows = [one(t) for t in ours] + [one(t) for t in outside]
     L = lab(snap)
     return (f"TrueCFB top 25 beside the {L['col']}'s 25, {snap['season']}, games {snap['point'].lower()}. "
-            + headline(snap) + f" Ranks as TrueCFB/{L['short']}, Team Rating in brackets: " + "; ".join(rows) + ".")
+            + headline(snap).rstrip(".") + f". Ranks as TrueCFB/{L['short']}, Team Rating in brackets: " + "; ".join(rows) + ".")
 
 
 # ---------- card ----------
