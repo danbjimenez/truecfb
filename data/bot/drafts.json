@@ -15555,5 +15555,246 @@
    }
   },
   "created": "2026-11-29T05:11:26Z"
+ },
+ "401856873": {
+  "post": "Arizona moves up to #24 in the TrueCFB ranking with a 42-21 win over #59-ranked Arizona State. Arizona's Team Rating rises 1.0 to 61.7. Arizona State falls to #65.\n#BearDown #ForksUp",
+  "length": 182,
+  "alt": "FINAL: Arizona 42, Arizona State 21 · home win\nMatchup Rating 111\nArizona: Game Rating 71.9 · Team Rating 61.7 (+1.0) · #25 → #24\nArizona State: Game Rating 39.5 · Team Rating 49.6 (-1.0) · #59 → #65\nRipple: Cincinnati +0.1 (lost to Arizona) · Baylor -0.1 (beat Arizona State)",
+  "day": "2026-11-28",
+  "matchup_rating": 111,
+  "teams": [
+   "Arizona",
+   "Arizona State"
+  ],
+  "impact": {
+   "game_id": 401856873,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 111,
+   "matchup_pct": 73,
+   "winner": "Arizona",
+   "teams": [
+    {
+     "team": "Arizona",
+     "fbs": true,
+     "points": 42,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -0.4,
+      "margin": 5.25,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      9,
+      3
+     ],
+     "game_rating_pct": 83,
+     "game_rating": 71.9,
+     "rating_before": 60.7,
+     "rating_after": 61.7,
+     "change": 1.0,
+     "rank_before": 25,
+     "rank_after": 24,
+     "bonus": 11.7,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Arizona State",
+     "fbs": true,
+     "points": 21,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 11.7,
+      "margin": -5.25,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 36,
+     "game_rating": 39.5,
+     "rating_before": 50.6,
+     "rating_after": 49.6,
+     "change": -1.0,
+     "rank_before": 59,
+     "rank_after": 65,
+     "bonus": -0.4,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Cincinnati",
+      "change": 0.1,
+      "rating_after": 52.4,
+      "rank_before": 51,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": 0.1,
+      "rating_after": 35.9,
+      "rank_before": 115,
+      "rank_after": 114,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Utah",
+      "change": 0.1,
+      "rating_after": 74.6,
+      "rank_before": 3,
+      "rank_after": 3,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Baylor",
+      "change": -0.1,
+      "rating_after": 55.8,
+      "rank_before": 36,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.1,
+      "rating_after": 49.7,
+      "rank_before": 65,
+      "rank_after": 64,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UCF",
+      "change": -0.1,
+      "rating_after": 49.9,
+      "rank_before": 63,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Cincinnati",
+      "change": 0.1,
+      "rating_after": 52.4,
+      "rank_before": 51,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": 0.1,
+      "rating_after": 35.9,
+      "rank_before": 115,
+      "rank_after": 114,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Utah",
+      "change": 0.1,
+      "rating_after": 74.6,
+      "rank_before": 3,
+      "rank_after": 3,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": 0.1,
+      "rating_after": 48.5,
+      "rank_before": 72,
+      "rank_after": 72,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Baylor",
+      "change": -0.1,
+      "rating_after": 55.8,
+      "rank_before": 36,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 14
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T05:51:25Z"
  }
 }
