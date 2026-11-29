@@ -12,7 +12,7 @@ import game_impact as GI  # noqa: E402
 def test_cards():
     snap = B.snapshot(os.path.join(ROOT, "site"), os.path.join(ROOT, "data"))
     b = B.bubble(snap)
-    assert all(8 <= (t["ap"] or 99) <= 14 or 8 <= (t["cfp"] or 99) <= 14 for t in b) and len(b) >= 7
+    assert all(7 <= (t["ap"] or 99) <= 14 or 7 <= (t["cfp"] or 99) <= 14 for t in b) and len(b) >= 7
     if snap["ap_week"] and (snap["cfp_week"] or 0) < snap["ap_week"]:   # a stale committee ranking is left out
         assert not snap["use_cfp"] and all(t["cfp"] is None for t in b)
     for t in b:   # the four parts add up to the published Team Rating (each rounded to 0.1)

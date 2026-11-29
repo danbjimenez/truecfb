@@ -9,7 +9,7 @@ argument over the last playoff spots; drawn by hand for now (no bot step).
              small venue part), each diagonal line is one Team Rating: a team above a line and to its left
              earned the same rating with more wins and an easier schedule.
 
-"The bubble" is every team the AP or the committee ranks 8 to 14 in its latest list (Dan, 29 Nov 2026:
+"The bubble" is every team the AP or the committee ranks 7 to 14 in its latest list (Dan, 29 Nov 2026:
 that is the bubble everyone argues about; TrueCFB is the measuring stick, not the definition). The committee's
 ranking counts only when it is as current as the AP poll (the same week or later); a CFP ranking from before
 the latest games is stale, so the cards leave it out until the next one (Dan, 29 Nov 2026).
@@ -31,7 +31,8 @@ import card as C  # noqa: E402
 
 S = 2
 W, H = C.W, C.H
-BUBBLE = range(8, 15)          # ranked 8 to 14 by the AP or the committee (Dan, 29 Nov 2026)
+BUBBLE = range(7, 15)          # ranked 7 to 14 by the AP or the committee (Dan, 29 Nov 2026; 7 added for Wake Forest)
+SPAN = f"{BUBBLE.start} to {BUBBLE.stop - 1}"
 
 
 # ---------- data ----------
@@ -69,7 +70,7 @@ def snapshot(site_dir, data_dir):
                 "best": game(best), "worst": game(worst), "ap": ap.get(t), "cfp": cfp.get(t)}
     teams = [team(r) for r in rows if r[0] <= 25]
     ap25 = sorted((team(r) for r in rows if ap.get(r[1])), key=lambda t: t["ap"])   # the AP top 25, for the scatter
-    # The bubble: ranked 8 to 14 by the AP or the committee, in AP order, then the committee's
+    # The bubble: ranked 7 to 14 by the AP or the committee, in AP order, then the committee's
     pick = [team(r) for r in rows if ap.get(r[1], 99) in BUBBLE or cfp.get(r[1], 99) in BUBBLE]
     pick.sort(key=lambda t: (t["ap"] or 99, t["cfp"] or 99))
     return {"season": int(season), "point": point, "teams": teams, "ap25": ap25, "bubble": pick, "use_cfp": use_cfp,
@@ -170,7 +171,7 @@ def logo(img, d, team, cx, cy, r):
 def face_off(snap):
     teams = bubble(snap)
     img, d = canvas(f"TrueCFB · {snap['season']}, {when(snap)}", "The bubble, measured")
-    d.text(P(W - 48, 64), f"Every team {who(snap)} ranks 8 to 14,", font=font("body", 500, 16),
+    d.text(P(W - 48, 64), f"Every team {who(snap)} ranks {SPAN},", font=font("body", 500, 16),
            fill=C.ON_MUTED, anchor="rm")
     d.text(P(W - 48, 86), "by the TrueCFB numbers", font=font("body", 500, 16), fill=C.ON_MUTED, anchor="rm")
     tl = lambda text, f: d.textlength(text, font=f) / S
@@ -325,7 +326,7 @@ def scatter(snap):
     tough = max(b, key=lambda t: t["parts"][1])
     soft = min(b, key=lambda t: t["parts"][1])
     best = max(b, key=lambda t: t["parts"][0] + t["parts"][2])
-    d.text(P(px, 350), "THE BUBBLE (" + ("AP or CFP" if snap["use_cfp"] else "AP") + " #8 to #14)",
+    d.text(P(px, 350), "THE BUBBLE (" + ("AP or CFP" if snap["use_cfp"] else "AP") + f" #{BUBBLE.start} to #{BUBBLE.stop - 1})",
            font=font("body", 600, 13), fill=C.MUTED)
     facts = [(f"Toughest schedule: {tough['team']}", f"{num(tough['parts'][1], True)} opp. strength, {tough['wins']}-{tough['losses']}"),
              (f"Easiest schedule: {soft['team']}", f"{num(soft['parts'][1], True)} opp. strength, {soft['wins']}-{soft['losses']}"),
@@ -359,7 +360,7 @@ def alts(snap):
     b = bubble(snap)
     pr = lambda r: f"#{r}" if r else "NR"
     rk = (lambda t: f"{pr(t['ap'])}/{pr(t['cfp'])}/#{t['rank']}") if snap["use_cfp"] else (lambda t: f"{pr(t['ap'])}/#{t['rank']}")
-    face = (f"The playoff bubble (every team {who(snap)} ranks 8 to 14), by the TrueCFB numbers, " + when(snap)
+    face = (f"The playoff bubble (every team {who(snap)} ranks {SPAN}), by the TrueCFB numbers, " + when(snap)
             + f". Each team: {'AP/CFP/TrueCFB' if snap['use_cfp'] else 'AP/TrueCFB'} rank, record, Team Rating = "
             "win/loss + opp. strength + margin + venue, wins over the TrueCFB top 25. " + "; ".join(
                 f"{t['team']} {rk(t)}, {t['wins']}-{t['losses']}, {num(t['rating'])} = "
