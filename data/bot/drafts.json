@@ -15796,5 +15796,246 @@
    }
   },
   "created": "2026-11-29T05:51:25Z"
+ },
+ "401856874": {
+  "post": "Houston moves up to #19 in the TrueCFB ranking with a 30-27 win over #36-ranked Baylor. Houston's Team Rating rises 0.9 to 64.1. Baylor falls to #40.\n#GoCoogs #SicEm",
+  "length": 165,
+  "alt": "FINAL: Houston 30, Baylor 27 · home win\nMatchup Rating 119\nHouston: Game Rating 72.7 · Team Rating 64.1 (+0.8) · #22 → #19\nBaylor: Game Rating 46.3 · Team Rating 54.9 (-0.8) · #36 → #40\nRipple: Oregon State +0.1 (lost to Houston) · Auburn -0.1 (beat Baylor)",
+  "day": "2026-11-28",
+  "matchup_rating": 119,
+  "teams": [
+   "Houston",
+   "Baylor"
+  ],
+  "impact": {
+   "game_id": 401856874,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 119,
+   "matchup_pct": 84,
+   "winner": "Houston",
+   "teams": [
+    {
+     "team": "Houston",
+     "fbs": true,
+     "points": 30,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 4.9,
+      "margin": 0.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      9,
+      3
+     ],
+     "game_rating_pct": 85,
+     "game_rating": 72.7,
+     "rating_before": 63.2,
+     "rating_after": 64.1,
+     "change": 0.8,
+     "rank_before": 22,
+     "rank_after": 19,
+     "bonus": 14.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Baylor",
+     "fbs": true,
+     "points": 27,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 14.1,
+      "margin": -0.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 45,
+     "game_rating": 46.3,
+     "rating_before": 55.8,
+     "rating_after": 54.9,
+     "change": -0.8,
+     "rank_before": 36,
+     "rank_after": 40,
+     "bonus": 4.9,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Oregon State",
+      "change": 0.09,
+      "rating_after": 49.1,
+      "rank_before": 68,
+      "rank_after": 68,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Cincinnati",
+      "change": 0.08,
+      "rating_after": 52.5,
+      "rank_before": 51,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": 0.08,
+      "rating_after": 48.6,
+      "rank_before": 72,
+      "rank_after": 71,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Auburn",
+      "change": -0.08,
+      "rating_after": 63.7,
+      "rank_before": 20,
+      "rank_after": 22,
+      "link": [
+       {
+        "vs": "Baylor",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "BYU",
+      "change": -0.08,
+      "rating_after": 67.8,
+      "rank_before": 10,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "Baylor",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisiana Tech",
+      "change": -0.07,
+      "rating_after": 53.8,
+      "rank_before": 44,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Baylor",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oregon State",
+      "change": 0.09,
+      "rating_after": 49.1,
+      "rank_before": 68,
+      "rank_after": 68,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Auburn",
+      "change": -0.08,
+      "rating_after": 63.7,
+      "rank_before": 20,
+      "rank_after": 22,
+      "link": [
+       {
+        "vs": "Baylor",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Cincinnati",
+      "change": 0.08,
+      "rating_after": 52.5,
+      "rank_before": 51,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "BYU",
+      "change": -0.08,
+      "rating_after": 67.8,
+      "rank_before": 10,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "Baylor",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": 0.08,
+      "rating_after": 48.6,
+      "rank_before": 72,
+      "rank_after": 71,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 13
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T06:11:29Z"
  }
 }
