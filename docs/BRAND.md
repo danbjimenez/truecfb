@@ -50,7 +50,7 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 - Section labels sit in the center column, between the two teams; the visitor's numbers are flush left, the home team's flush right; 1px rules between sections; wordmark and truecfb.com in the footer.
 - The ripple to past opponents is in the alt text, not on the card. An FCS team's column says it is not rated.
 
-## CFP comparison card (X posts)
+## CFP comparison card (X posts), and the AP version
 
 2400 × 1350 (the 1200 × 675 layout at 2×), drawn by `src/cfp_card.py` each week the committee publishes a ranking.
 - **TrueCFB is the base, on the left:** rank, team, Team Rating, record. The committee is on the right, titled "CFP committee": rank, team, and, right-aligned in its own column headed "vs TrueCFB" (mirroring Team Rating), how many spots higher (+, blue) or lower (−, orange) the committee has the team than TrueCFB, in brackets.
@@ -58,6 +58,7 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 - Teams on only one list start or end at a note under that list ("Outside top 25", "Not ranked by CFP").
 - No key: the brackets and lines explain themselves. Footer as on the result card: wordmark, tagline, truecfb.com.
 - "TrueCFB" without the version on the card and in the post.
+- **The AP version** (29 Nov 2026) is the same card with the AP poll on the right: column title "AP poll", the headline and post name the AP ("11 of the TrueCFB top 12 are in the AP's top 12", "TrueCFB vs this week's AP poll"), and the off-list note reads "Not in the AP top 25".
 
 ## Top 25 card (X posts)
 
