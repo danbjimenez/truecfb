@@ -15073,5 +15073,246 @@
    }
   },
   "created": "2026-11-29T04:21:25Z"
+ },
+ "401858541": {
+  "post": "Washington upsets #11-ranked Oregon 33-27 in overtime on the road and moves up to #31 in the TrueCFB ranking. Washington's Team Rating rises 2.9 to 58.5. Oregon falls to #21.\n#UDub #GoDucks",
+  "length": 189,
+  "alt": "FINAL: Washington 33, Oregon 27 (OT) · road win\nMatchup Rating 122\nWashington: Game Rating 88.2 · Team Rating 58.5 (+2.9) · #37 → #31\nOregon: Game Rating 34.0 · Team Rating 63.7 (-2.9) · #11 → #21\nRipple: Utah State +0.3 (lost to Washington) · Ohio State -0.3 (lost to Oregon)",
+  "day": "2026-11-28",
+  "matchup_rating": 122,
+  "teams": [
+   "Oregon",
+   "Washington"
+  ],
+  "impact": {
+   "game_id": 401858541,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": true,
+   "neutral": false,
+   "matchup_rating": 122,
+   "matchup_pct": 87,
+   "winner": "Washington",
+   "teams": [
+    {
+     "team": "Oregon",
+     "fbs": true,
+     "points": 27,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 8.5,
+      "margin": -1.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 30,
+     "game_rating": 34.0,
+     "rating_before": 66.6,
+     "rating_after": 63.7,
+     "change": -2.9,
+     "rank_before": 11,
+     "rank_after": 21,
+     "bonus": 13.7,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Washington",
+     "fbs": true,
+     "points": 33,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": 13.7,
+      "margin": 1.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 98,
+     "game_rating": 88.2,
+     "rating_before": 55.6,
+     "rating_after": 58.5,
+     "change": 2.9,
+     "rank_before": 37,
+     "rank_after": 31,
+     "bonus": 8.5,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Utah State",
+      "change": 0.29,
+      "rating_after": 40.8,
+      "rank_before": 106,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": 0.28,
+      "rating_after": 44.4,
+      "rank_before": 93,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Minnesota",
+      "change": 0.27,
+      "rating_after": 50.9,
+      "rank_before": 59,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Ohio State",
+      "change": -0.27,
+      "rating_after": 64.1,
+      "rank_before": 19,
+      "rank_after": 18,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": -0.27,
+      "rating_after": 52.0,
+      "rank_before": 52,
+      "rank_after": 56,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Oklahoma State",
+      "change": -0.27,
+      "rating_after": 59.5,
+      "rank_before": 29,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Utah State",
+      "change": 0.29,
+      "rating_after": 40.8,
+      "rank_before": 106,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": 0.28,
+      "rating_after": 44.4,
+      "rank_before": 93,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ohio State",
+      "change": -0.27,
+      "rating_after": 64.1,
+      "rank_before": 19,
+      "rank_after": 18,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": -0.27,
+      "rating_after": 52.0,
+      "rank_before": 52,
+      "rank_after": 56,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Minnesota",
+      "change": 0.27,
+      "rating_after": 50.9,
+      "rank_before": 59,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 19
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T04:31:45Z"
  }
 }
