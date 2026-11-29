@@ -114,33 +114,86 @@ def when(snap):
 
 # ---------- text ----------
 
-def post_text(snap, limit=280):
+ARROW = "\u27a1\ufe0f"       # ➡️
+CROWN = "\U0001f451"         # 👑
+HASHTAGS = "#CFP #CFB #CFBPlayoff"
+LONG_POST = 1000             # @truecfb has X Premium, which allows long posts; post_short is the 280 fallback
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def names(ts, most=3):
+    """"A", "A & B", "A, B & C"; past `most`, "A, B, C & 4 more"."""
+    ts = [t["team"] for t in ts]
+    if len(ts) > most:
+        return ", ".join(ts[:most]) + f" & {len(ts) - most} more"
+    return ts[0] if len(ts) == 1 else ", ".join(ts[:-1]) + " & " + ts[-1]
+
+
+def movers(teams, up, n=3):
+    """The n biggest moves up (or down) in the top 25, one line per size of move: a single team as
+    "USC 22nd ➡️ 15th", teams tied on the same move together as "Arizona & Iowa both +3 spots"."""
+    ts = [t for t in teams if moved(t) is not None and (moved(t) > 0 if up else moved(t) < 0)]
+    sizes = sorted({abs(moved(t)) for t in ts}, reverse=True)[:n]
+    lines = []
+    for m in sizes:
+        group = sorted([t for t in ts if abs(moved(t)) == m], key=lambda t: t["rank"])
+        if len(group) == 1:
+            t = group[0]
+            lines.append(f"- {t['team']} {ordinal(t['was'])} {ARROW} {ordinal(t['rank'])}")
+        else:
+            word = "both" if len(group) == 2 else "all"
+            lines.append(f"- {names(group)} {word} {'+' if up else MINUS}{m} spot{'s' if m > 1 else ''}")
+    return lines
+
+
+def kings(teams):
+    """The top-25 leader in each part of the math, as the card shows it (ties named together)."""
+    out = []
+    for key, label in (("result", "Record"), ("strength", "Opponent Strength"), ("margin", "Margin of Victory")):
+        have = [t for t in teams if t.get("parts")]
+        if not have:
+            return []
+        best = max(round(t["parts"][key], 1) for t in have)
+        out.append(f"{label}: {names([t for t in have if round(t['parts'][key], 1) == best])}")
+    return out
+
+
+def opener(snap):
+    w = snap["week"]
+    return ("Final rankings are live!" if w == 999 else "Regular-season final rankings are live!" if w == 900
+            else f"Week {w} Rankings are live!")
+
+
+def post_text(snap, limit=LONG_POST):
+    """The weekly post, in Dan's format (29 Nov 2026): the week, the biggest losers and winners in the top 25,
+    the "Category Kings" (top-25 leaders in Win/Loss, opponent strength and margin), then the hashtags.
+    Blocks drop from the end, the hashtags kept, if the post would run over `limit`."""
     import game_impact as GI
     teams = snap["teams"]
-    lines = [f"TrueCFB Top 25, {when(snap)}. {headline(snap)}.", ""]
-    lines += [f"{t['rank']} {t['team']} {t['rating']:.1f}" for t in teams[:5]]
-    ups = sorted([t for t in teams if (moved(t) or 0) > 0], key=lambda t: (-moved(t), t["rank"]))
-    downs = sorted([t for t in teams if (moved(t) or 0) < 0], key=lambda t: (moved(t), t["rank"]))
-    tail = []
-    if ups:
-        t = ups[0]
-        tail.append(f"Biggest climb: {t['team']}, up {moved(t)} to #{t['rank']}.")
-    if downs:
-        t = downs[0]
-        tail.append(f"Biggest drop: {t['team']}, down {-moved(t)} to #{t['rank']}.")
-    new = [t["team"] for t in teams if t["was"] is not None and t["was"] > TOP_N]
-    if new:
-        tail.append("In: " + ", ".join(new) + ".")
-    if snap["out"]:
-        tail.append("Out: " + ", ".join(t["team"] for t in snap["out"]) + ".")
+    blocks = [[opener(snap)]]
+    down, up = movers(teams, up=False), movers(teams, up=True)
+    if down:
+        blocks.append(["Losers:"] + down)
+    if up:
+        blocks.append(["Winners:"] + up)
+    k = kings(teams)
+    if k:
+        blocks.append([f"Category Kings {CROWN}"] + k)
     # No link, not even a bare "truecfb.com": X turns it into a link and charges $0.20 a post.
-    # The address is on the card. Lines drop from the end if the post would run over.
-    while tail:
-        text = "\n".join(lines + [""] + tail)
-        if GI.weighted_length(text) <= limit:
+    # The address is on the card.
+    while True:
+        text = "\n\n".join("\n".join(b) for b in blocks + [[HASHTAGS]])
+        if GI.weighted_length(text) <= limit or len(blocks) == 1:
             return text
-        tail.pop()
-    return "\n".join(lines)
+        blocks.pop()
+
+
+def post_short(snap):
+    """The same post cut to 280, for an account or day when X refuses a long post."""
+    return post_text(snap, limit=280)
 
 
 def num(x, signed=False):

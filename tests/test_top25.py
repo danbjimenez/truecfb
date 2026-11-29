@@ -40,13 +40,56 @@ def test_snapshot_and_text():
     t26 = next(t for t in snap["teams"] if t["team"] == "Team 26")
     assert T25.moved(t26) == 1 and snap["out"] == [{"team": "Team 25", "was": 25, "rank": 26}]
     text = T25.post_text(snap)
-    assert GI.weighted_length(text) <= 280 and "truecfb.com" not in text
-    assert text.startswith("TrueCFB Top 25, games through week 13. Team 1 moves up to #1.")
-    assert "Out: Team 25." in text and len(T25.alt_text(snap)) <= 1000
+    assert "truecfb.com" not in text and len(T25.alt_text(snap)) <= 1000
+    assert text.startswith("Week 13 Rankings are live!\n\nLosers:\n- Team 2 1st \u27a1\ufe0f 2nd")
+    assert "Winners:\n- Team 1 & Team 26 both +1 spot\n" in text
+    assert "Record: Team 1, Team 2, Team 3 & 22 more" in text           # a big tie is cut short
+    assert "Category Kings \U0001f451\nRecord: " in text and text.endswith("#CFP #CFB #CFBPlayoff")
+    short = T25.post_short(snap)
+    assert GI.weighted_length(short) <= 280 and short.endswith("#CFP #CFB #CFBPlayoff")
     assert T25.render(snap).size == (2400, 1350)
     p = snap["teams"][0]["parts"]
     assert (p["result"], p["strength"], p["margin"], p["venue"]) == (70.0, 10.0, 2.5, -3.0)
     assert set(p) == {"result", "strength", "margin", "venue"}
+
+
+def test_ties_and_openers():
+    t = lambda team, was, rank: {"team": team, "was": was, "rank": rank}
+    teams = [t("A", 9, 2), t("B", 8, 5), t("C", 7, 4), t("D", 1, 7), t("E", 3, 6)]
+    assert T25.movers(teams, up=True) == ["- A 9th \u27a1\ufe0f 2nd", "- C & B both +3 spots"]
+    assert T25.movers(teams, up=False) == ["- D 1st \u27a1\ufe0f 7th", "- E 3rd \u27a1\ufe0f 6th"]
+    assert [T25.ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22, 23)] == \
+        ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "23rd"]
+    assert T25.opener({"week": 900}) == "Regular-season final rankings are live!"
+
+
+def test_long_post_falls_back_to_short():
+    """X refuses the long post: the post job sends the 280 version instead."""
+    import bot_post as BP
+    bot = tempfile.mkdtemp()
+    BD.save(os.path.join(bot, "drafts.json"), {"2026013": {"kind": "top25", "post": "long " * 70, "post_short": "short",
+                                                           "alt": "alt", "top25": T25.snapshot(site())}})
+    sent = []
+
+    class R:
+        def __init__(self, code, body):
+            self.status_code, self._b = code, body
+
+        def json(self):
+            return self._b
+
+    def fake_post(url, json=None, **kw):
+        if "tweets" in url:
+            sent.append(json["text"])
+            return R(403, {"title": "Forbidden", "detail": "too long"}) if json["text"].startswith("long") \
+                else R(201, {"data": {"id": "77"}})
+        return R(200, {"data": {"id": "m1"}})
+    BP.requests.post, BP.upload_card = fake_post, lambda auth, d: "m1"
+    os.environ.update(X_API_KEY="k", X_API_SECRET="s", X_ACCESS_TOKEN="t", X_ACCESS_SECRET="a")
+    os.environ.pop("TELEGRAM_BOT_TOKEN", None)
+    sys.argv = ["bot_post.py", bot, "2026013"]
+    BP.main()
+    assert sent[1] == "short" and json.load(open(os.path.join(bot, "posted.json")))["2026013"]["post_id"] == "77"
 
 
 def test_not_a_finished_week():

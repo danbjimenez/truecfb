@@ -168,6 +168,7 @@ def draft_top25(site_dir, bot_dir):
         return
     text = T25.post_text(snap)
     drafts[key] = {"kind": "top25", "post": text, "length": GI.weighted_length(text), "alt": T25.alt_text(snap),
+                   "post_short": T25.post_short(snap),
                    "label": f"Top 25, {T25.when(snap)}", "top25": snap,
                    "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     save(os.path.join(bot_dir, "drafts.json"), drafts)
@@ -186,7 +187,10 @@ def send_card(gid, d, auto=False):
     png = io.BytesIO()
     image(d).save(png, format="PNG", optimize=True)
     tag = d.get("label", f"game {gid}") + (" \u00b7 posting to X" if auto else "")
-    caption = f"{d['post']}\n\n[{d['length']}/280 \u00b7 {tag}]"
+    size = f"{d['length']}/280" if d["length"] <= 280 else \
+        f"{d['length']}, a long post (Premium); {GI.weighted_length(d['post_short'])} if X refuses it" if d.get("post_short") \
+        else f"{d['length']}/280"
+    caption = f"{d['post']}\n\n[{size} \u00b7 {tag}]"
     data = {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption}
     if not auto:
         data["reply_markup"] = json.dumps({"inline_keyboard": [[{"text": "Post to X", "callback_data": f"post:{gid}"},
