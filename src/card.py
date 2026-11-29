@@ -4,7 +4,7 @@ Layout (designed 27 Nov 2026, docs/BRAND.md "Result card"):
   scoreboard band   visitor left, home right: logo, name, record, score; FINAL and the date between
   Matchup Rating    the two Team Ratings as a sum, "55.2 + 65.6 = 120.8", and its percentile
   Game Rating       the two Game Ratings (higher blue, lower orange), a split bar, and each team's sum
-                    in rule order: win or loss + opponent + margin + venue (+ postseason, limit)
+                    in rule order: win or loss + opponent + margin + venue (+ postseason or the limit on a result saved before 2026.3 / 2026.4)
   Team Rating       before, change chip, -> after
   TrueCFB rank      before -> after, with a change chip
 Section labels sit in the center column; the visitor's numbers are flush left, the home team's flush

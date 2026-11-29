@@ -58,24 +58,22 @@ def parts(book, g):
     result = w if won else 100.0 - w
     venue = {"H": -S["venue"], "A": S["venue"]}.get(g[2], 0.0)
     bonus = S["b"] * (g[7] - 50.0)
-    before_limit = result + venue + bonus
     return {"won": won, "margin": margin, "ot": ot, "result": result, "venue": venue, "bonus": bonus,
-            "before_limit": before_limit, "limited": before_limit > 100 or before_limit < 0,
-            "game_rating": g[6], "fcs": bool(g[8])}
+            "total": result + venue + bonus, "game_rating": g[6], "fcs": bool(g[8])}
 
 
 PART_NAMES = (("result", "win/loss"), ("strength", "opponent strength"), ("margin", "margin"), ("venue", "venue"),
-              ("limit", "the 0-100 limit"), ("other", "rounding"))
+              ("other", "rounding"))
 
 
 def breakdown(book, t, y):
-    """A Team Rating split into its average parts, the same four (plus the 0-100 limit) that every Game
-    Rating adds up: win/loss (70 a win, 30 a loss), opponent strength, margin, venue. "other" is rounding:
-    since 2026.3 a Team Rating is only this season's games, with nothing carried over."""
+    """A Team Rating split into its average parts, the same four that every Game Rating adds up: win/loss
+    (70 a win, 30 a loss), opponent strength, margin, venue. "other" is rounding: since 2026.3 a Team
+    Rating is only this season's games, and since 2026.4 a Game Rating has no 0-100 limit."""
     gs = book.games(t, y)
     if not gs:
         return None
-    tot = dict.fromkeys(("result", "strength", "margin", "venue", "limit"), 0.0)
+    tot = dict.fromkeys(("result", "strength", "margin", "venue"), 0.0)
     for g in gs:
         p = parts(book, g)
         base = 70.0 if p["won"] else 30.0
@@ -83,8 +81,6 @@ def breakdown(book, t, y):
         tot["margin"] += p["result"] - base
         tot["strength"] += p["bonus"]
         tot["venue"] += p["venue"]
-        if p["limited"]:
-            tot["limit"] += min(100.0, max(0.0, p["before_limit"])) - p["before_limit"]
     n = len(gs)
     out = {k: v / n for k, v in tot.items()}
     out["other"] = book.team(t, y)["rating"] - sum(out.values())
@@ -152,8 +148,6 @@ def game_line(book, team, g, y):
     kind = "win" if p["won"] else "loss"
     split = (f"{r1(p['result'])} for a {p['margin']}-point {kind}, {opp}'s strength {signed(p['bonus'])}, "
              f"{venue}")
-    if p["limited"]:
-        split += f", kept between 0 and 100 ({r1(p['before_limit'])} before the limit)"
     after = f" · Team Rating after {r1(g[11])} (#{g[12]})" if g[11] is not None else ""
     return (f"- {date(g[0])} {where} {who}{site}: {res} {max(g[3], g[4])}-{min(g[3], g[4])}{ot} · "
             f"Game Rating {r1(g[6])} = {split}{after}")
@@ -810,7 +804,7 @@ NUMBER = re.compile(r"(?<![\w.])([+\-−]?)(\d+(?:\.\d+)?)")
 
 def numbers(text):
     """The numbers in a text as (sign, digits): "−25.0" -> ("−", "25.0"), "28-20" -> ("", "28"), ("", "20").
-    "2026.3" is the version, not a number."""
+    "2026.4" is the version, not a number."""
     text = text.replace(VERSION, " ")
     out = []
     for m in NUMBER.finditer(text):
