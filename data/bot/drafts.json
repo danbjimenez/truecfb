@@ -16037,5 +16037,487 @@
    }
   },
   "created": "2026-11-29T06:11:29Z"
+ },
+ "401860927": {
+  "post": "Oregon State moves up to #58 in the TrueCFB ranking with a 38-10 road win over #80-ranked Fresno State. Oregon State's Team Rating rises 2.0 to 51.1. Fresno State falls to #90.\n#GoBeavs #FresnoState",
+  "length": 198,
+  "alt": "FINAL: Oregon State 38, Fresno State 10 · road win\nMatchup Rating 96\nOregon State: Game Rating 74.7 · Team Rating 51.1 (+2.0)\nFresno State: Game Rating 21.1 · Team Rating 44.7 (-2.1)\nRipple: Houston +0.2 (beat Oregon State) · Sacramento State -0.2 (lost to Fresno State)",
+  "day": "2026-11-28",
+  "matchup_rating": 96,
+  "teams": [
+   "Fresno State",
+   "Oregon State"
+  ],
+  "impact": {
+   "game_id": 401860927,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 96,
+   "matchup_pct": 47,
+   "winner": "Oregon State",
+   "teams": [
+    {
+     "team": "Fresno State",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 1.1,
+      "margin": -7.0,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 9,
+     "game_rating": 21.1,
+     "rating_before": 46.8,
+     "rating_after": 44.7,
+     "change": -2.1,
+     "rank_before": 80,
+     "rank_after": 90,
+     "bonus": -5.3,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Oregon State",
+     "fbs": true,
+     "points": 38,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -5.3,
+      "margin": 7.0,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 88,
+     "game_rating": 74.7,
+     "rating_before": 49.1,
+     "rating_after": 51.1,
+     "change": 2.0,
+     "rank_before": 68,
+     "rank_after": 58,
+     "bonus": 1.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Houston",
+      "change": 0.23,
+      "rating_after": 64.3,
+      "rank_before": 19,
+      "rank_after": 18,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas Tech",
+      "change": 0.23,
+      "rating_after": 68.7,
+      "rank_before": 8,
+      "rank_after": 8,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.13,
+      "rating_after": 22.9,
+      "rank_before": 136,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Sacramento State",
+      "change": -0.23,
+      "rating_after": 21.6,
+      "rank_before": 137,
+      "rank_after": 137,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "USC",
+      "change": -0.23,
+      "rating_after": 65.4,
+      "rank_before": 15,
+      "rank_after": 15,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rice",
+      "change": -0.21,
+      "rating_after": 31.6,
+      "rank_before": 123,
+      "rank_after": 123,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Sacramento State",
+      "change": -0.23,
+      "rating_after": 21.6,
+      "rank_before": 137,
+      "rank_after": 137,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "USC",
+      "change": -0.23,
+      "rating_after": 65.4,
+      "rank_before": 15,
+      "rank_after": 15,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Houston",
+      "change": 0.23,
+      "rating_after": 64.3,
+      "rank_before": 19,
+      "rank_after": 18,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas Tech",
+      "change": 0.23,
+      "rating_after": 68.7,
+      "rank_before": 8,
+      "rank_after": 8,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rice",
+      "change": -0.21,
+      "rating_after": 31.6,
+      "rank_before": 123,
+      "rank_after": 123,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 34
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T06:36:23Z"
+ },
+ "401860928": {
+  "post": "Utah State upsets #39-ranked Texas State 37-31 and moves up to #95 in the TrueCFB ranking. Utah State's Team Rating rises 2.4 to 43.2. Texas State falls to #49.\n#USUAggies #TexasState",
+  "length": 183,
+  "alt": "FINAL: Utah State 37, Texas State 31 · home win\nMatchup Rating 96\nUtah State: Game Rating 71.2 · Team Rating 43.2 (+2.4) · #106 → #95\nTexas State: Game Rating 24.7 · Team Rating 52.7 (-2.4) · #39 → #49\nRipple: Utah +0.2 (beat Utah State) · UTSA -0.3 (beat Texas State)",
+  "day": "2026-11-28",
+  "matchup_rating": 96,
+  "teams": [
+   "Utah State",
+   "Texas State"
+  ],
+  "impact": {
+   "game_id": 401860928,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 96,
+   "matchup_pct": 48,
+   "winner": "Utah State",
+   "teams": [
+    {
+     "team": "Utah State",
+     "fbs": true,
+     "points": 37,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 2.7,
+      "margin": 1.5,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 82,
+     "game_rating": 71.2,
+     "rating_before": 40.8,
+     "rating_after": 43.2,
+     "change": 2.4,
+     "rank_before": 106,
+     "rank_after": 95,
+     "bonus": -6.8,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "Texas State",
+     "fbs": true,
+     "points": 31,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": -6.8,
+      "margin": -1.5,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 15,
+     "game_rating": 24.7,
+     "rating_before": 55.1,
+     "rating_after": 52.7,
+     "change": -2.4,
+     "rank_before": 39,
+     "rank_after": 49,
+     "bonus": 2.7,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Utah",
+      "change": 0.23,
+      "rating_after": 75.0,
+      "rank_before": 3,
+      "rank_after": 3,
+      "link": [
+       {
+        "vs": "Utah State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington",
+      "change": 0.22,
+      "rating_after": 58.7,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Utah State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Troy",
+      "change": 0.21,
+      "rating_after": 32.9,
+      "rank_before": 122,
+      "rank_after": 122,
+      "link": [
+       {
+        "vs": "Utah State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "UTSA",
+      "change": -0.29,
+      "rating_after": 60.2,
+      "rank_before": 27,
+      "rank_after": 27,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Texas",
+      "change": -0.27,
+      "rating_after": 53.8,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas",
+      "change": -0.25,
+      "rating_after": 75.8,
+      "rank_before": 1,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "UTSA",
+      "change": -0.29,
+      "rating_after": 60.2,
+      "rank_before": 27,
+      "rank_after": 27,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Texas",
+      "change": -0.27,
+      "rating_after": 53.8,
+      "rank_before": 42,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas",
+      "change": -0.25,
+      "rating_after": 75.8,
+      "rank_before": 1,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Utah",
+      "change": 0.23,
+      "rating_after": 75.0,
+      "rank_before": 3,
+      "rank_after": 3,
+      "link": [
+       {
+        "vs": "Utah State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington",
+      "change": 0.22,
+      "rating_after": 58.7,
+      "rank_before": 31,
+      "rank_after": 31,
+      "link": [
+       {
+        "vs": "Utah State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 15
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T06:36:23Z"
  }
 }
