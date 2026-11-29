@@ -12663,5 +12663,246 @@
    }
   },
   "created": "2026-11-29T00:17:04Z"
+ },
+ "401862843": {
+  "post": "North Texas moves up to #42 in the TrueCFB ranking with a 23-8 win over #97-ranked UAB. North Texas's Team Rating rises 0.9 to 54.0. UAB falls to #99.\n#GMG #UAB",
+  "length": 160,
+  "alt": "FINAL: North Texas 23, UAB 8 · home win\nMatchup Rating 96\nNorth Texas: Game Rating 62.6 · Team Rating 54.0 (+0.8) · #48 → #42\nUAB: Game Rating 33.2 · Team Rating 41.9 (-0.8) · #97 → #99\nRipple: Texas State +0.1 (beat North Texas) · Louisiana -0.1 (beat UAB)",
+  "day": "2026-11-28",
+  "matchup_rating": 96,
+  "teams": [
+   "North Texas",
+   "UAB"
+  ],
+  "impact": {
+   "game_id": 401862843,
+   "season": 2026,
+   "week": 13,
+   "day": "2026-11-28",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 96,
+   "matchup_pct": 47,
+   "winner": "North Texas",
+   "teams": [
+    {
+     "team": "North Texas",
+     "fbs": true,
+     "points": 23,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": -8.1,
+      "margin": 3.75,
+      "venue": -3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      8,
+      4
+     ],
+     "game_rating_pct": 70,
+     "game_rating": 62.6,
+     "rating_before": 53.1,
+     "rating_after": 54.0,
+     "change": 0.8,
+     "rank_before": 48,
+     "rank_after": 42,
+     "bonus": 4.0,
+     "post_both": 0.0,
+     "post_win": 0.0
+    },
+    {
+     "team": "UAB",
+     "fbs": true,
+     "points": 8,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 4.0,
+      "margin": -3.75,
+      "venue": 3.0,
+      "limit": 0.0,
+      "post": 0.0
+     },
+     "record": [
+      6,
+      6
+     ],
+     "game_rating_pct": 29,
+     "game_rating": 33.2,
+     "rating_before": 42.7,
+     "rating_after": 41.9,
+     "change": -0.8,
+     "rank_before": 97,
+     "rank_after": 99,
+     "bonus": -8.1,
+     "post_both": 0.0,
+     "post_win": 0.0
+    }
+   ],
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Texas State",
+      "change": 0.09,
+      "rating_after": 54.9,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": 0.09,
+      "rating_after": 48.5,
+      "rank_before": 71,
+      "rank_after": 71,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UNLV",
+      "change": 0.08,
+      "rating_after": 48.3,
+      "rank_before": 74,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Louisiana",
+      "change": -0.09,
+      "rating_after": 50.2,
+      "rank_before": 62,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "UAB",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UL Monroe",
+      "change": -0.09,
+      "rating_after": 25.4,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "UAB",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Temple",
+      "change": -0.08,
+      "rating_after": 30.3,
+      "rank_before": 126,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "UAB",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Texas State",
+      "change": 0.09,
+      "rating_after": 54.9,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisiana",
+      "change": -0.09,
+      "rating_after": 50.2,
+      "rank_before": 62,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "UAB",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": 0.09,
+      "rating_after": 48.5,
+      "rank_before": 71,
+      "rank_after": 71,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UL Monroe",
+      "change": -0.09,
+      "rating_after": 25.4,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "UAB",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Temple",
+      "change": -0.08,
+      "rating_after": 30.3,
+      "rank_before": 126,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "UAB",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 14
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.2"
+   }
+  },
+  "created": "2026-11-29T00:21:38Z"
  }
 }
