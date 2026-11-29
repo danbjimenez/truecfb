@@ -18,7 +18,8 @@ def test_cards():
     for t in b:   # the four parts add up to the published Team Rating (each rounded to 0.1)
         assert abs(sum(t["parts"]) - t["rating"]) <= 0.21, t
     posts, alts = B.posts(snap), B.alts(snap)
-    for name, fn in (("face_off", B.face_off), ("scatter", B.scatter), ("slope", B.slope)):
+    assert [t["ap"] for t in snap["ap25"]] == sorted(t["ap"] for t in snap["ap25"]) and len(snap["ap25"]) >= 25
+    for name, fn in (("face_off", B.face_off), ("scatter", B.scatter)):
         assert GI.weighted_length(posts[name]) <= 280 and "truecfb.com" not in posts[name]
         assert len(alts[name]) <= 1000
         assert fn(snap).size == (2400, 1350)
