@@ -1,7 +1,9 @@
 """TrueCFB brand images in the racing look (src/look.py, docs/BRAND.md "Mark"), drawn from code so they stay in step.
 
   assets/brand/avatar.png       400 x 400  the X avatar: "True" over "CFB" (CFB on the red angled tab), on carbon
-  assets/brand/x-header.png    1500 x 500  the X header: the line centered (phones crop the sides), a gap strip
+  assets/brand/x-header.png    1500 x 500  the X header: a four-cornered track around the line, the top 12 on it
+                                           as cars (logos) spaced by their gap to P1
+  assets/brand/avatar-track.png 400 x 400  the avatar on a circle track, the top 12 around it
   site/favicon.png               64 x 64   the avatar, small
   site/apple-touch-icon.png     180 x 180
   site/og.png                  1200 x 630  the share image for pages without their own
@@ -50,30 +52,124 @@ def banner(w, h, line_size, sub_size):
     return img.resize((w, h), Image.LANCZOS)
 
 
-def x_header(w=1500, h=500):
-    """The X header. X's phone app crops the sides and lays the back and search buttons over the corners and the
-    avatar over the bottom left, so everything sits in a centered block (Dan, 30 Nov 2026: the left-aligned
-    version was cut off on a phone). Two stacked lines, the sub-line, and a gap strip: P1 to P8 as dots."""
+def field(site_dir, n):
+    """The current top n from the published ranking: [(team, gap to P1)], P1 first."""
+    import json
+    D = json.load(open(os.path.join(site_dir, "data.json")))
+    rows = json.load(open(os.path.join(site_dir, f"rank_{D['current']['season']}.json")))[D["current"]["default"]]
+    lead = rows[0][2]
+    return [(r[1], round(lead - r[2], 1)) for r in rows[:n]]
+
+
+def car(img, team, cx, cy, d, ring=None):
+    """A team's logo as a car: on a white disc with a thin carbon ring."""
+    dr = ImageDraw.Draw(img)
+    r = d / 2
+    dr.ellipse([cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2], fill=ring or L.CARBON)
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=L.WHITE)
+    p = os.path.join(L.LOGO_DIR, L.slug(team) + ".png")
+    if os.path.exists(p):
+        im = Image.open(p).convert("RGBA")
+        im.thumbnail((int(d * 0.72), int(d * 0.72)), Image.LANCZOS)
+        img.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
+
+
+def oval(x0, y0, x1, y1, r, step=2.0):
+    """A four-cornered track (straights and quarter turns), clockwise from the start of the top straight,
+    as dense points with the distance along the track: [(s, x, y)]."""
+    import math
+    pts = []
+    def line(a, b):
+        n = max(2, int(math.dist(a, b) / step))
+        pts.extend((a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n) for t in range(n))
+    def arc(cx, cy, a0):
+        n = max(4, int(math.pi * r / 2 / step))
+        pts.extend((cx + r * math.cos(math.radians(a0 + 90 * t / n)), cy + r * math.sin(math.radians(a0 + 90 * t / n))) for t in range(n))
+    line((x0 + r, y0), (x1 - r, y0)); arc(x1 - r, y0 + r, -90)
+    line((x1, y0 + r), (x1, y1 - r)); arc(x1 - r, y1 - r, 0)
+    line((x1 - r, y1), (x0 + r, y1)); arc(x0 + r, y1 - r, 90)
+    line((x0, y1 - r), (x0, y0 + r)); arc(x0 + r, y0 + r, 180)
+    out, s = [], 0.0
+    for k, (x, y) in enumerate(pts):
+        if k:
+            s += math.dist(pts[k - 1], (x, y))
+        out.append((s, x, y))
+    return out
+
+
+def at(path, s):
+    """The point at distance s along the path (wrapping around the lap)."""
+    total = path[-1][0]
+    s %= total
+    lo, hi = 0, len(path) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if path[mid][0] < s:
+            lo = mid + 1
+        else:
+            hi = mid
+    return path[lo][1], path[lo][2]
+
+
+def x_header(site_dir, w=1500, h=500, n=12):
+    """The X header (Dan, 30 Nov 2026): a four-cornered track around the line, the current top 12 on it as
+    cars (their logos), spaced by their gap to P1, the way racing graphics show intervals. P1 runs down the right
+    side; the field trails back over the top. Everything sits inside the area X's phone app shows."""
     k = 2
     img = Image.new("RGB", (w * k, h * k), L.CARBON)
     d = ImageDraw.Draw(img)
+    # Narrow and low enough to clear the phone's status bar, its back and search buttons, and the avatar
+    x0, y0, x1, y1, r = 330 * k, 146 * k, 1170 * k, 436 * k, 104 * k
+    path = oval(x0, y0, x1, y1, r)
+    bw = 19 * k
+    d.rounded_rectangle([x0 - bw, y0 - bw, x1 + bw, y1 + bw], radius=r + bw, fill="#262631")
+    d.rounded_rectangle([x0 + bw, y0 + bw, x1 - bw, y1 - bw], radius=r - bw, fill=L.CARBON)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=r, outline=L.LINE, width=2 * k)
     cx = w * k / 2
-    big = L.font(900, 62 * k / L.S, 125)
-    d.text((cx, 168 * k), "College football's", font=big, fill=L.WHITE, anchor="ms")
-    d.text((cx, 244 * k), "live leaderboard", font=big, fill=L.WHITE, anchor="ms")
-    d.text((cx, 294 * k), "Every FBS team re-rated after every final.", font=L.font(500, 24 * k / L.S), fill=L.DIM, anchor="ms")
-    # The gap strip: P1 in red, the rest spaced by a real-looking gap, on a hairline
-    y, x0, x1 = 360 * k, 520 * k, 980 * k
-    d.line([(x0, y), (x1, y)], fill=L.LINE, width=2 * k)
-    gaps = [0, 0.2, 0.9, 2.2, 3.1, 5.3, 5.6, 7.2]
-    for j, g in enumerate(gaps):
-        x = x0 + (x1 - x0) * g / 8.0
-        r = (7 if j == 0 else 5) * k
-        d.ellipse([x - r, y - r, x + r, y + r], fill=L.RED if j == 0 else L.WHITE)
-    d.text((x0, y + 30 * k), "P1", font=L.font(800, 15 * k / L.S), fill=L.WHITE, anchor="mm")
-    d.text((x1, y + 30 * k), "GAP", font=L.font(800, 13 * k / L.S), fill=L.DIM, anchor="rm")
+    big = L.font(900, 54 * k / L.S, 125)
+    big = L.font(900, 48 * k / L.S, 125)
+    d.text((cx, 258 * k), "College football's", font=big, fill=L.WHITE, anchor="ms")
+    d.text((cx, 316 * k), "live leaderboard", font=big, fill=L.WHITE, anchor="ms")
+    d.text((cx, 356 * k), "Every FBS team re-rated after every final.", font=L.font(500, 19 * k / L.S), fill=L.DIM, anchor="ms")
+    # The field: P1 low on the right side, the rest behind it by their gaps, back over the top straight
+    teams = field(site_dir, n)
+    straight = (x1 - x0) - 2 * r
+    s_lead = straight + 3.1416 * r / 2 + ((y1 - y0) - 2 * r) * 0.9
+    per = (s_lead - 0.05 * straight) / max(g for _, g in teams)
+    dd = 42 * k
+    for team, g in reversed(teams):
+        x, y = at(path, s_lead - g * per)
+        car(img, team, x, y, dd)
+    lx, ly = at(path, s_lead)
+    f = L.font(800, 14 * k / L.S)
+    tw = d.textlength("P1", font=f)
+    d.rectangle([lx - dd / 2 - 14 * k - tw - 12 * k, ly - 12 * k, lx - dd / 2 - 14 * k, ly + 12 * k], fill=L.RED)
+    d.text((lx - dd / 2 - 14 * k - tw / 2 - 6 * k, ly + 1 * k), "P1", font=f, fill=L.WHITE, anchor="mm")
     d.rectangle([0, h * k - 8 * k, w * k, h * k], fill=L.RED)
     return img.resize((w, h), Image.LANCZOS)
+
+
+def avatar_track(site_dir, size=400, n=12):
+    """The avatar on a circle track (Dan, 30 Nov 2026): True over CFB in the middle, the top 12 around it as
+    cars spaced by their gap to P1, the way F1 shows intervals on a circle instead of a track map."""
+    import math
+    k = 4
+    N = size * k
+    img = Image.new("RGB", (N, N), L.CARBON)
+    d = ImageDraw.Draw(img)
+    c, R = N / 2, N * 0.395
+    m = mark(int(size * 0.56)).resize((int(N * 0.56), int(N * 0.56)), Image.LANCZOS)
+    img.paste(m, (int(c - m.width / 2), int(c - m.height / 2)))
+    bw = N * 0.03
+    d.ellipse([c - R - bw, c - R - bw, c + R + bw, c + R + bw], outline="#262631", width=int(2 * bw))
+    d.ellipse([c - R, c - R, c + R, c + R], outline=L.LINE, width=k)
+    teams = field(site_dir, n)
+    lead_a = -60                      # P1 at about two o'clock, heading clockwise
+    per = 200 / max(g for _, g in teams)        # the field trails back over 200 degrees
+    for team, g in reversed(teams):
+        a = math.radians(lead_a - g * per)
+        car(img, team, c + R * math.cos(a), c + R * math.sin(a), N * 0.105)
+    return img.resize((size, size), Image.LANCZOS)
 
 
 def main():
@@ -81,7 +177,9 @@ def main():
     out = os.path.join(root, "assets", "brand")
     os.makedirs(out, exist_ok=True)
     mark(400).save(os.path.join(out, "avatar.png"), optimize=True)
-    x_header().save(os.path.join(out, "x-header.png"), optimize=True)
+    site = os.path.join(root, "site")
+    x_header(site).save(os.path.join(out, "x-header.png"), optimize=True)
+    avatar_track(site).save(os.path.join(out, "avatar-track.png"), optimize=True)
     mark(64).save(os.path.join(root, "site", "favicon.png"), optimize=True)
     mark(180).save(os.path.join(root, "site", "apple-touch-icon.png"), optimize=True)
     banner(1200, 630, 58, 24).save(os.path.join(root, "site", "og.png"), optimize=True)
