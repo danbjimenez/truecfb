@@ -181,9 +181,9 @@ def x_header(site_dir, w=1500, h=500, n=16):
     d.rounded_rectangle([x0, y0, x1, y1], radius=r, outline=L.LINE, width=2 * k)
     cx = w * k / 2
     big = L.font(900, 48 * k / L.S, 125)
-    d.text((cx, 258 * k), "College football's", font=big, fill=L.WHITE, anchor="ms")
-    d.text((cx, 316 * k), "live leaderboard", font=big, fill=L.WHITE, anchor="ms")
-    d.text((cx, 356 * k), "Every FBS team re-rated after every final.", font=L.font(500, 19 * k / L.S), fill=L.DIM, anchor="ms")
+    d.text((cx, 258 * k), "College Football's", font=big, fill=L.WHITE, anchor="ms")
+    d.text((cx, 316 * k), "Live Leaderboard", font=big, fill=L.WHITE, anchor="ms")
+    d.text((cx, 356 * k), "The entire FBS field on the same track", font=L.font(500, 19 * k / L.S), fill=L.DIM, anchor="ms")
     # Distances along the clockwise path; counterclockwise travel means the cars behind P1 sit at larger s.
     straight, side_len, turn = (x1 - x0) - 2 * r, (y1 - y0) - 2 * r, 3.1416 * r / 2
     total = path[-1][0]
