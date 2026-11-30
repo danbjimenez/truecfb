@@ -3,6 +3,7 @@ name: Queue posts
 # By hand: drafts one-off posts and sends them to Telegram for Dan's tap (30 Nov 2026, after the cleanup).
 # - top25_again rebuilds this week's Live Leaderboard draft if it was never posted (new wording or look).
 # - note drafts a post from data/bot/notes/<id>.txt with a fixed image from the repo.
+# - resend sends saved drafts to Telegram again, their cards drawn anew (a new look; nothing else changes).
 on:
   workflow_dispatch:
     inputs:
@@ -18,6 +19,10 @@ on:
         description: "Image for the note, a repo path"
         required: false
         default: "assets/brand/x-header.png"
+      resend:
+        description: "Draft ids to send to Telegram again, redrawn (comma-separated), or blank"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -49,8 +54,13 @@ jobs:
           TOP25_AGAIN: ${{ inputs.top25_again }}
           NOTE: ${{ inputs.note }}
           NOTE_IMAGE: ${{ inputs.note_image }}
+          RESEND: ${{ inputs.resend }}
         run: |
           rm -f data/bot/new.txt
+          for id in $(echo "$RESEND" | tr ',' ' '); do
+            case "$id" in (*[!0-9]*) echo "::error::not a draft id: $id"; exit 1;; esac
+            echo "$id" >> data/bot/new.txt
+          done
           if [ -n "$NOTE" ]; then python src/bot_drafts.py note data/bot "$NOTE" "$NOTE_IMAGE" "data/bot/notes/$NOTE.txt"; fi
           if [ "$TOP25_AGAIN" = "true" ]; then python src/bot_drafts.py top25 site data/bot again; fi
 

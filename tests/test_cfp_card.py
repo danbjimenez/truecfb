@@ -60,7 +60,7 @@ def test_render_is_deterministic(poll="cfp"):
     if s is None:
         return
     a, b = C.render(s), C.render(json.loads(json.dumps(s)))   # as saved in drafts.json and read back
-    assert a.size == (2400, 1350)
+    assert a.size == (1920, 2400)
     assert a.tobytes() == b.tobytes()
 
 
@@ -73,19 +73,19 @@ def test_ap():
         assert "committee" not in C.post_text(s) + C.alt_text(s) + C.headline(s)
 
 
-def test_font_scale():
-    """Text is drawn at the card's 6x scale: a 10px font is 60px (it was 120px after card.py's change)."""
-    assert C.font("display", 700, 10).size == 60
-    # The headline fits the band at full size.
-    from PIL import Image, ImageDraw
-    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    long_head = "11 of the TrueCFB top 12 are in the committee's top 12"
-    assert d.textlength(long_head, font=C.font("display", 700, 56)) / C.S <= C.W - 96
+def test_headline_fits():
+    """The card's headline fits across the 4:5 card, narrowing from wide type if it must, never shrinking."""
+    import look as L
+    c = L.Card(size=L.TALL)
+    for n in range(0, 13):
+        text = ("Same top 12, different order" if n == 12 else f"{n} of the top 12 match").upper()
+        f = c.fit(text, c.w - 80, 900, 44, widths=(125, 112, 100))
+        assert c.width(text, f) <= c.w - 80 and f.size == 44 * L.S
 
 
 if __name__ == "__main__":
     test_post_and_alt()
     test_render_is_deterministic()
     test_ap()
-    test_font_scale()
+    test_headline_fits()
     print("ok")

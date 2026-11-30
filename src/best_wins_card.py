@@ -1,4 +1,4 @@
-"""TrueCFB "best wins of the season" card (2400 x 1350), with a short post for X. Made 29 Nov 2026 (Dan's idea,
+"""TrueCFB "best wins of the season" card (1920 x 2400, 4:5), with a short post for X. Made 29 Nov 2026 (Dan's idea,
 after a bar chart of winners by resume value); drawn by hand for now (no bot step).
 
 One bar per win: the season's highest Game Ratings in a win over an FBS team, best first. A Game Rating is
@@ -65,41 +65,69 @@ def score(w):
 
 
 # ---------- the card ----------
+# Racing look and 4:5 (Dan, 30 Nov 2026; docs/BRAND.md "Look", src/look.py): one row per win, read like the
+# Leaderboard, with a bar from 70 (a plain win) to the Game Rating, the season's best in purple with BEST.
 
 def render(snap):
+    import look as L
     wins = snap["wins"]
-    img, d = B.canvas(f"TrueCFB · {snap['season']}, {B.when(snap)}", f"The best wins of {snap['season']}")
-    d.text(P(W - 48, 50), f"The top {len(wins)} Game Ratings in a win", font=B.font("body", 600, 17),
-           fill=C.ON_ACCENT, anchor="rm")
-    d.text(P(W - 48, 76), "Game Rating = 70 for a win + Opp. strength + Margin + Venue", font=B.font("body", 500, 14),
-           fill=C.ON_MUTED, anchor="rm")
+    c = L.Card(size=L.TALL)
+    Wd = c.w
+    c.brand_tab(f"Best wins, {B.when(snap)}")
+    text = f"THE BEST WINS OF {snap['season']}"
+    c.text((40, 108), text, c.fit(text, Wd - 80, 900, 44, widths=(125, 112, 100)), L.WHITE, "lm")
+    c.text((40, 148), "Game Rating = 70 for a win + Opp. strength + Margin + Venue", L.font(500, 17), L.DIM, "lm")
 
-    x0, x1, y0, y1 = 84, W - 40, 168, 530          # plot box; y1 is the 70 line
+    # The season's BEST
+    top = wins[0]
+    x0b, x1b = 40, Wd - 40
+    c.rect((x0b, 172, x1b, 252), L.ASPHALT)
+    c.rect((x0b, 172, x0b + 5, 252), L.BEST)
+    kf = L.font(700, 14)
+    c.text((x0b + 18, 194), "SEASON", kf, L.DIM, "lm")
+    c.tag(x0b + 18 + c.width("SEASON", kf) + 8, 194, "BEST", "best", 11)
+    val, vf = num(top["gr"]), L.wide(900, 40)
+    c.text((x1b - 16, 220), val, vf, L.BEST_INK, "rm")
+    line = f"{top['team']}, {score(top)} {where(top)} {top['opp']}"
+    c.text((x0b + 18, 230), line, c.fit(line, x1b - x0b - 60 - c.width(val, vf), 700, 19), L.WHITE, "lm")
+
+    TOP, RH, GAPY = 300, 32.8, 2.4
+    X_NAME, X_SCORE, X_OPP, BX0, BX1 = 128, 318, 410, 566, Wd - 96
     hi = math.ceil(max(w["gr"] for w in wins) / 5) * 5
-    Y = lambda v: y1 - (v - BASE) / (hi - BASE) * (y1 - y0)
-    for v in range(int(BASE), int(hi) + 1, 5):
-        d.line([P(x0, Y(v)), P(x1, Y(v))], fill=C.LINE, width=S)
-        d.text(P(x0 - 8, Y(v)), str(v), font=B.font("body", 400, 12), fill=C.MUTED, anchor="rm")
-    lab = Image.new("RGBA", (int(300 * S), int(22 * S)), (0, 0, 0, 0))
-    ImageDraw.Draw(lab).text((0, 0), "Game Rating (a win starts at 70)", font=B.font("body", 600, 13), fill=C.INK)
-    lab = lab.rotate(90, expand=True)
-    img.paste(lab, (int(22 * S), int(((y0 + y1) / 2) * S - lab.height / 2)), lab)
-
-    slot = (x1 - x0) / len(wins)
-    bw = min(30, slot * .7)
+    X = lambda v: BX0 + (v - BASE) / (hi - BASE) * (BX1 - BX0)
+    hf = L.font(700, 12)
+    c.text((40 + X_NAME - 40, TOP - 10), "WIN", hf, L.DIM, "ls")
+    c.text((40 + X_SCORE - 40, TOP - 10), "SCORE", hf, L.DIM, "ls")
+    c.text((40 + X_OPP - 40, TOP - 10), "BEATEN", hf, L.DIM, "ls")
+    c.text((BX0, TOP - 10), "GAME RATING, FROM 70", hf, L.WHITE, "ls")
+    bottom = TOP + len(wins) * RH - GAPY
+    for v in range(int(BASE) + 5, int(hi) + 1, 5):        # quiet guides every 5 points
+        c.rect((X(v), TOP - 4, X(v) + .5, bottom), L.LINE)
+        c.text((X(v), bottom + 12), str(v), L.font(500, 12), L.FAINT, "mm")
+    c.text((BX0, bottom + 12), "70", L.font(500, 12), L.FAINT, "mm")
+    NAME = 16
     for i, w in enumerate(wins):
-        cx = x0 + slot * (i + .5)
-        top = Y(w["gr"])
-        d.rectangle([*P(cx - bw / 2, top), *P(cx + bw / 2, y1)], fill=B.on_white(w["color"]))
-        B.logo(img, d, w["team"], cx, top - 17, 14)                           # the winner, on its bar
-        d.text(P(cx, top - 40), num(w["gr"]), font=B.font("display", 700, 15), fill=C.INK, anchor="mm")
-        # Under the line: the score, home or away, and the team beaten
-        d.text(P(cx, y1 + 14), f"{w['pf']}-{w['pa']}", font=B.font("body", 600, 11), fill=C.INK, anchor="mm")
-        d.text(P(cx, y1 + 29), where(w) + ("  OT" if w["ot"] else ""), font=B.font("body", 400, 10), fill=C.MUTED, anchor="mm")
-        B.logo(img, d, w["opp"], cx, y1 + 51, 13)
-    d.line([P(x0, y1), P(x1, y1)], fill=C.INK, width=S)
-    B.footer(d, "Winner's logo on the bar · score, at/vs and the team beaten below · Opp. strength = its Team Rating now")
-    return img
+        y0 = TOP + i * RH
+        y1, ym = y0 + RH - GAPY, y0 + (RH - GAPY) / 2
+        best = w["rank"] == 1
+        c.rect((40, y0, BX0 - 8, y1), L.ROW)
+        c.rect((40, y0, 84, y1), L.BEST if best else L.LINE)
+        c.text((62, ym + .5), str(w["rank"]), L.font(800, 16), L.WHITE, "mm")
+        c.sliver(88, y0 + 4, 92, y1 - 4, w["team"])
+        c.logo(w["team"], 108, ym, 24)
+        nm = w["team"].upper()
+        c.text((X_NAME, ym + 1), nm, c.fit(nm, X_SCORE - X_NAME - 14, 700, NAME, widths=(100, 90, 80, 70)), L.WHITE, "lm")
+        c.text((X_SCORE, ym + 1), f"{w['pf']}-{w['pa']}" + (" OT" if w["ot"] else ""), L.font(700, 15), L.WHITE, "lm")
+        c.text((X_OPP - 30, ym + 1.5), where(w).upper(), L.font(600, 11), L.DIM, "lm")
+        c.logo(w["opp"], X_OPP + 2, ym, 22)
+        on = w["opp"].upper()
+        c.text((X_OPP + 18, ym + 1), on, c.fit(on, BX0 - 8 - X_OPP - 26, 600, 15, widths=(100, 90, 80, 70)), L.DIM, "lm")
+        xe = X(w["gr"])
+        c.rect((BX0, y0 + 4, xe, y1 - 4), L.ASPHALT)
+        c.rect((xe - 5, y0 + 4, xe, y1 - 4), L.BEST if best else (w["color"] or L.team_color(w["team"])))
+        c.text((xe + 8, ym + 1), num(w["gr"]), L.font(800, 17), L.BEST_INK if best else L.WHITE, "lm")
+    c.footer("Opp. strength is the team beaten's Team Rating now, so a win's Game Rating moves with its season.", size=15)
+    return c.img
 
 
 # ---------- post and alt text ----------

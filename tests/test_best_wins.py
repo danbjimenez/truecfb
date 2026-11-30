@@ -24,7 +24,7 @@ def test_card():
     text = BW.post(snap)
     assert GI.weighted_length(text) <= 280 and "truecfb.com" not in text
     assert len(BW.alt(snap)) <= 1000
-    assert BW.render(snap).size == (2400, 1350)
+    assert BW.render(snap).size == (1920, 2400)
 
 
 if __name__ == "__main__":

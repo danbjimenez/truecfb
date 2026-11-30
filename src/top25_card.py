@@ -1,4 +1,4 @@
-"""TrueCFB Live Leaderboard: the weekly Top 25 card (2400 x 1350) and a short post for X, made each time a
+"""TrueCFB Live Leaderboard: the weekly Top 25 card (1920 x 2400, 4:5) and a short post for X, made each time a
 week's games are all final.
 
 The card is drawn in the racing look (src/look.py, docs/BRAND.md): two towers, P1 to P13 and P14 to P25. Each
@@ -23,7 +23,7 @@ import types
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from card import MINUS  # noqa: E402
 
-S = 2      # drawn at 2x the 1200 x 675 layout and saved as is (2400 x 1350), like the CFP card
+S = 2      # drawn at 2x the layout (look.TALL, 960 x 1200), saved as is (1920 x 2400)
 TOP_N = 25
 PARTS = (("result", "Win/Loss"), ("strength", "Opp. strength"), ("margin", "Margin"), ("venue", "Venue"))
 
@@ -240,85 +240,90 @@ def alt_text(snap):
 # ---------- card ----------
 
 def render(snap):
+    """The Live Leaderboard in 4:5 (960 x 1200 layout, 1920 x 2400; Dan, 30 Nov 2026: made to be read
+    expanded on a phone). One tower of 25 rows under the headline and two blocks: the Gap and the week's BEST."""
     import look as L
-    c = L.Card()
+    c = L.Card(size=L.TALL)
+    Wd = c.w
     teams = snap["teams"]
     lead = teams[0]["rating"]
     c.brand_tab(f"Live Leaderboard, {when(snap)}")
-    c.text((40, 96), headline(snap).upper(), c.fit(headline(snap).upper(), 560, 900, 34, widths=(125, 112, 100)), L.WHITE, "lm")
+    c.text((40, 108), headline(snap).upper(), c.fit(headline(snap).upper(), Wd - 80, 900, 44, widths=(125, 112, 100)),
+           L.WHITE, "lm")
 
-    # Across the top, right: the Gap (P2 to P1) and the week's best Game Rating (BEST, purple)
-    def block(x0, x1, kicker, line, value, color, bar=None, tag=None):
-        c.rect((x0, 22, x1, 116), L.ASPHALT)
+    # Under the headline: the Gap (P2 to P1) and the week's best Game Rating (BEST, purple)
+    half = (Wd - 80 - 12) / 2
+
+    def block(x0, kicker, line, value, color, bar=None, tag=None):
+        x1 = x0 + half
+        c.rect((x0, 146, x1, 230), L.ASPHALT)
         if bar:
-            c.rect((x0, 22, x0 + 5, 116), bar)
-        kf = L.font(700, 12)
-        c.text((x0 + 16, 42), kicker.upper(), kf, L.DIM, "lm")
+            c.rect((x0, 146, x0 + 5, 230), bar)
+        kf = L.font(700, 14)
+        c.text((x0 + 18, 168), kicker.upper(), kf, L.DIM, "lm")
         if tag:
-            c.tag(x0 + 16 + c.width(kicker.upper(), kf) + 8, 42, tag[0], tag[1], 9)
-        vf = L.wide(900, 36)
-        c.text((x1 - 14, 88), value, vf, color, "rm")
-        c.text((x0 + 16, 92), line, c.fit(line, x1 - x0 - 46 - c.width(value, vf), 700, 15), L.WHITE, "lm")
+            c.tag(x0 + 18 + c.width(kicker.upper(), kf) + 8, 168, tag[0], tag[1], 11)
+        vf = L.wide(900, 40)
+        c.text((x1 - 16, 196), value, vf, color, "rm")
+        c.text((x0 + 18, 206), line, c.fit(line, half - 50 - c.width(value, vf), 700, 18), L.WHITE, "lm")
     if len(teams) > 1:
         g2 = round(lead - teams[1]["rating"], 1)
-        block(624, 884, "The gap, P2 to P1", f"{teams[1]['team']} to {teams[0]['team']}", L.num(g2), L.WHITE)
+        block(40, "The gap, P2 to P1", f"{teams[1]['team']} to {teams[0]['team']}", L.num(g2), L.WHITE)
     bg = snap.get("best_game")
     if bg:
         at = "at" if bg["site"] == "A" else "vs"
-        block(896, 1160, f"Week {snap['week']}" if snap["week"] < 900 else "The week",
+        block(40 + half + 12, f"Week {snap['week']}" if snap["week"] < 900 else "The week",
               f"{bg['team']}, {bg['pf']}-{bg['pa']} {at} {bg['opp']}", L.num(bg["gr"]), L.BEST_INK, L.BEST, ("BEST", "best"))
 
-    # Two towers
-    TOP, RH, GAPY = 136, 36.6, 2
-    COLS, WIDTH = (40, 612), 548
-    # right edges of the number columns, measured from each tower's left
-    R_MOVE, R_GAP, R_TR = WIDTH - 8, WIDTH - 50, WIDTH - 108
-    R_PART = [R_TR - 72 - 44 * (3 - j) for j in range(4)]        # W/L, Opp., Margin, Venue
-    NX = 86        # the name starts after the position box, the color sliver and the logo
-    for x in COLS:
-        head = L.font(700, 10)
-        for r, lab in zip(R_PART, ("WIN/LOSS", "OPP.", "MARGIN", "VENUE")):
-            c.text((x + r, TOP - 8), lab, head, L.DIM, "rs")
-        c.text((x + R_TR, TOP - 8), "RATING", head, L.WHITE, "rs")
-        c.text((x + R_GAP, TOP - 8), "GAP", head, L.WHITE, "rs")
-        c.text((x + R_MOVE, TOP - 8), "MOVE", head, L.DIM, "rs")
-        c.text((x + NX, TOP - 8), "TEAM", head, L.DIM, "ls")
-    name_room = R_PART[0] - 44 - NX
+    # One tower of 25
+    TOP, RH, GAPY = 272, 33.2, 2.4
+    x, WIDTH = 40, Wd - 80
+    R_MOVE, R_GAP, R_TR = WIDTH - 8, WIDTH - 66, WIDTH - 140
+    R_PART = [R_TR - 86 - 58 * (3 - j) for j in range(4)]        # W/L, Opp., Margin, Venue
+    NX = 100
+    head = L.font(700, 12)
+    for r, lab in zip(R_PART, ("WIN/LOSS", "OPP.", "MARGIN", "VENUE")):
+        c.text((x + r, TOP - 9), lab, head, L.DIM, "rs")
+    c.text((x + R_TR, TOP - 9), "RATING", head, L.WHITE, "rs")
+    c.text((x + R_GAP, TOP - 9), "GAP", head, L.WHITE, "rs")
+    c.text((x + R_MOVE, TOP - 9), "MOVE", head, L.DIM, "rs")
+    c.text((x + NX, TOP - 9), "TEAM", head, L.DIM, "ls")
+    name_room = R_PART[0] - 58 - NX
+    REC = L.font(500, 14)
     for t in teams:
-        col = 0 if t["rank"] <= 13 else 1
-        x, y0 = COLS[col], TOP + ((t["rank"] - 1) % 13) * RH
+        y0 = TOP + (t["rank"] - 1) * RH
         y1, ym = y0 + RH - GAPY, y0 + (RH - GAPY) / 2
         c.rect((x, y0, x + WIDTH, y1), L.ROW)
-        c.pos_box(x, y0, x + 40, y1, f"P{t['rank']}", p1=t["rank"] == 1, size=14 if t["rank"] < 10 else 13)
-        c.sliver(x + 44, y0 + 4, x + 49, y1 - 4, t["team"])
-        c.logo(t["team"], x + 67, ym, 27)      # the team's logo, read like a car number on a timing tower
+        c.pos_box(x, y0, x + 52, y1, f"P{t['rank']}", p1=t["rank"] == 1, size=16)
+        c.sliver(x + 56, y0 + 4, x + 61, y1 - 4, t["team"])
+        c.logo(t["team"], x + 80, ym, 25)      # the team's logo, read like a car number
         name = t["team"].upper()
         rec = f"{t['wins']}-{t['losses']}"
         pb = personal_best(t)
-        room = name_room - c.width(rec, L.font(500, 12)) - 8 - (30 if pb else 0)
-        nf = c.fit(name, room, 700, 16, widths=(100, 90, 80, 70))
+        room = name_room - c.width(rec, REC) - 8 - (36 if pb else 0)
+        nf = c.fit(name, room, 700, 19, widths=(100, 90, 80, 70))
         c.text((x + NX, ym + 1), name, nf, L.WHITE, "lm")
-        xr = x + NX + c.width(name, nf) + 7
-        c.text((xr, ym + 1.5), rec, L.font(500, 12), L.DIM, "lm")
+        xr = x + NX + c.width(name, nf) + 8
+        c.text((xr, ym + 1.5), rec, REC, L.DIM, "lm")
         if pb:
-            c.tag(xr + c.width(rec, L.font(500, 12)) + 7, ym, "PB", "pb", 9)
+            c.tag(xr + c.width(rec, REC) + 8, ym, "PB", "pb", 11)
         p = t.get("parts")
         if p:
             for j, k in enumerate(("result", "strength", "margin", "venue")):
-                c.text((x + R_PART[j], ym + 1), num(p[k], signed=j > 0), L.font(500, 13), L.DIM, "rm")
-            c.text((x + R_TR - 56, ym + 1), "=", L.font(500, 13), L.FAINT, "rm")
-        c.text((x + R_TR, ym + 1), f"{t['rating']:.1f}", L.font(800, 16), L.WHITE, "rm")
+                c.text((x + R_PART[j], ym + 1), num(p[k], signed=j > 0), L.font(500, 15), L.DIM, "rm")
+            c.text((x + R_TR - 64, ym + 1), "=", L.font(500, 15), L.FAINT, "rm")
+        c.text((x + R_TR, ym + 1), f"{t['rating']:.1f}", L.font(800, 19), L.WHITE, "rm")
         c.text((x + R_GAP, ym + 1), "LEADER" if t["rank"] == 1 else L.gap(lead - t["rating"]),
-               L.font(800 if t["rank"] == 1 else 600, 11 if t["rank"] == 1 else 15), L.WHITE, "rm")
-        c.move(x + R_MOVE, ym + 1, moved(t))
+               L.font(800 if t["rank"] == 1 else 600, 13 if t["rank"] == 1 else 17), L.WHITE, "rm")
+        c.move(x + R_MOVE, ym + 1, moved(t), 16)
     if snap["out"]:
-        x, y0 = COLS[1], TOP + 12 * RH
+        y0 = TOP + 25 * RH
         text = "OUT: " + ", ".join(f"{t['team']} (was P{t['was']})" for t in snap["out"])
-        f = L.font(600, 13)
+        f = L.font(600, 15)
         while c.width(text, f) > WIDTH and len(text) > 10:     # long lists are shortened; the post names them all
             text = text.rsplit(", ", 1)[0] + " …"
         c.text((x + 4, y0 + (RH - GAPY) / 2 + 1), text, f, L.DIM, "lm")
-    c.footer("Team Rating = season average of Win/Loss (70 or 30) + Opp. strength + Margin + Venue. Gap = behind P1.")
+    c.footer("Team Rating = season average of Win/Loss (70 or 30) + Opp. strength + Margin + Venue. Gap = behind P1.", size=15)
     return c.img
 
 
