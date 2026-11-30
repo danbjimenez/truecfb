@@ -85,6 +85,22 @@ def checkers(d, x0, y0, x1, y1, cols, rows, edge):
                 d.rectangle([x0 + i * w, y0 + j * h, x0 + (i + 1) * w, y0 + (j + 1) * h], fill=L.CARBON)
 
 
+def wisp(img, where, d, shift=0.0):
+    """A hint of speed behind P1 (Dan, 30 Nov 2026): three thin white streaks trailing from under the car, fading
+    out. where(s, off) is the point s behind the car's centre and off to its side; drawn before the car, which
+    covers their start. shift moves the streaks sideways (a share of d), clear of a car running alongside."""
+    mask = Image.new("L", img.size, 0)
+    dm = ImageDraw.Draw(mask)
+    for off, length, a0 in ((-0.26, 1.0, 200), (0.0, 1.5, 245), (0.26, 1.1, 200)):
+        n = 24
+        for i in range(n):
+            t0, t1 = i / n, (i + 1) / n
+            s0, s1 = d * (0.3 + length * t0), d * (0.3 + length * t1)
+            wd = max(1, int(d * 0.11 * (1 - t0 * 0.6)))
+            dm.line([where(s0, (off + shift) * d), where(s1, (off + shift) * d)], fill=int(a0 * (1 - t0) ** 1.2), width=wd)
+    img.paste(L.WHITE, (0, 0), mask)
+
+
 def oval(x0, y0, x1, y1, r, step=2.0):
     """A four-cornered track (straights and quarter turns), clockwise from the start of the top straight,
     as dense points with the distance along the track: [(s, x, y)]."""
@@ -175,6 +191,11 @@ def x_header(site_dir, w=1500, h=500, n=25):
     lx, ly = at(path, s_line)
     sq = bw / 2                                                # two squares deep, four across the track
     checkers(d, lx - sq, ly - bw, lx + sq, ly + bw, 2, 4, 1.5 * k)
+    def behind(ds, o):
+        x, y = at(path, s_lead + ds)
+        nx, ny = normal_at(path, s_lead + ds)
+        return x + nx * o, y + ny * o
+    wisp(img, behind, dd)
     placed = lanes(spots, dd)
     for (team, g), (sp, lane) in reversed(list(zip(teams, placed))):
         x, y = at(path, sp)
@@ -212,6 +233,10 @@ def avatar_track(site_dir, size=400, n=25):
     lead = 270.0 + math.degrees((dd / 2 + sq + N * 0.016) / R)   # P1 just short of the line (screen angles, y down)
     per = 290 / max(g for _, g in teams)          # the field trails back over 290 degrees
     arc = [(lead + g * per) for _, g in teams]    # behind P1: clockwise on screen (y down), so a larger angle
+    def behind(ds, o):
+        t = math.radians(lead) + ds / R
+        return c + (R + o) * math.cos(t), c + (R + o) * math.sin(t)
+    wisp(img, behind, dd, 0.2)                    # toward the outside: a car alongside P1 runs on the inside
     placed = lanes([math.radians(a) * R for a in arc], dd)
     for (team, g), a, (_, lane) in reversed(list(zip(teams, arc, placed))):
         t = math.radians(a)
