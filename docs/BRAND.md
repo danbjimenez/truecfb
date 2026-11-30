@@ -62,8 +62,8 @@ The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, 
 
 ## CFP comparison card (X posts), and the AP version
 
-2400 × 1350 (the 1200 × 675 layout at 2×), drawn by `src/cfp_card.py` each week the committee publishes a ranking, and each week's AP poll. Racing look since 30 Nov 2026.
-- Red wordmark tab ("vs the CFP ranking, games through week 13"), the headline in wide capitals ("11 of the top 12 match", or "Same top 12, different order"), and two blocks across the top right: in both top 12s (11/12) and in both top 25s (22/25).
+1920 × 2400, **4:5** (a 960 × 1200 layout at 2×), drawn by `src/cfp_card.py` each week the committee publishes a ranking, and each week's AP poll. Racing look since 30 Nov 2026. Tall because 25 rows on a 16:9 card were too small to read on a phone (Dan, 30 Nov 2026); `look.TALL` is the size, for any other long list.
+- Red wordmark tab ("vs the CFP ranking, games through week 13"), the headline in wide capitals ("11 of the top 12 match", or "Same top 12, different order"), and under it two blocks side by side: in both top 12s (11/12) and in both top 25s (22/25).
 - **TrueCFB is the base, on the left:** a tower of rows like the Live Leaderboard (P box, P1 red, color sliver, logo, name and record, Team Rating). The poll is on the right, titled "CFP committee" or "AP poll": # box (gray), sliver, logo, name and record, and, in a column headed "vs TrueCFB", how many spots higher (▲ blue) or lower (▼ orange) the poll has the team than TrueCFB (= when the same). The top 12 rows are a shade lighter.
 - A smooth line joins each team, in the team's main color lightened to read on carbon. Every line is the same width; the top 12 in full color, the rest faded. Lines are drawn at 6× on their own strip so the edges stay smooth.
 - Teams on only one list start or end at a note under that list ("Outside the top 25: Boise State P26", "Not ranked by CFP").

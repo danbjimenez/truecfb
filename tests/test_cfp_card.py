@@ -60,7 +60,7 @@ def test_render_is_deterministic(poll="cfp"):
     if s is None:
         return
     a, b = C.render(s), C.render(json.loads(json.dumps(s)))   # as saved in drafts.json and read back
-    assert a.size == (2400, 1350)
+    assert a.size == (1920, 2400)
     assert a.tobytes() == b.tobytes()
 
 
@@ -74,13 +74,13 @@ def test_ap():
 
 
 def test_headline_fits():
-    """The card's headline fits beside the two top blocks, narrowing from wide type if it must, never shrinking."""
+    """The card's headline fits across the 4:5 card, narrowing from wide type if it must, never shrinking."""
     import look as L
-    c = L.Card()
+    c = L.Card(size=L.TALL)
     for n in range(0, 13):
         text = ("Same top 12, different order" if n == 12 else f"{n} of the top 12 match").upper()
-        f = c.fit(text, 560, 900, 34, widths=(125, 112, 100))
-        assert c.width(text, f) <= 560 and f.size == 34 * L.S
+        f = c.fit(text, c.w - 80, 900, 44, widths=(125, 112, 100))
+        assert c.width(text, f) <= c.w - 80 and f.size == 44 * L.S
 
 
 if __name__ == "__main__":

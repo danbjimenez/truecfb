@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 S = 2
 W, H = 1200, 675
+TALL = (960, 1200)                  # 4:5, for long lists read on a phone (Dan, 30 Nov 2026)
 CARBON, ASPHALT, ROW, LINE = "#15151e", "#24242e", "#1d1d26", "#383842"
 WHITE, DIM, FAINT = "#ffffff", "#a3a3ad", "#6d6d78"
 RED = "#e3120b"                     # the brand frame: wordmark tab, P1's box, LIVE; never a number
@@ -79,8 +80,10 @@ def _lum(h):
 
 
 class Card:
-    def __init__(self, bg=CARBON):
-        self.img = Image.new("RGB", (W * S, H * S), bg)
+    def __init__(self, bg=CARBON, size=(W, H)):
+        """A card of `size` layout pixels (1200 x 675 by default; TALL is the 4:5 phone format)."""
+        self.w, self.h = size
+        self.img = Image.new("RGB", (self.w * S, self.h * S), bg)
         self.d = ImageDraw.Draw(self.img)
 
     def text(self, xy, s, f, fill, anchor="la"):
@@ -118,10 +121,11 @@ class Card:
             self.text((x1 + 12, y + h / 2 + 1), label.upper(), wide(700, 15), WHITE, "lm")
         return x1
 
-    def footer(self, note=LINE_TEXT, y=646):
-        self.rect((40, y - 24, W - 40, y - 23), LINE)
-        self.text((40, y), note, font(500, 14), DIM, "lm")
-        self.text((W - 40, y), "truecfb.com", font(700, 15), WHITE, "rm")
+    def footer(self, note=LINE_TEXT, y=None, size=14):
+        y = self.h - 29 if y is None else y
+        self.rect((40, y - 24, self.w - 40, y - 23), LINE)
+        self.text((40, y), note, font(500, size), DIM, "lm")
+        self.text((self.w - 40, y), "truecfb.com", font(700, size + 1), WHITE, "rm")
 
     def pos_box(self, x0, y0, x1, y1, label, p1=False, size=16):
         self.rect((x0, y0, x1, y1), RED if p1 else WHITE)
