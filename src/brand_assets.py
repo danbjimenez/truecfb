@@ -188,7 +188,7 @@ def x_header(site_dir, w=1500, h=500, n=16):
     straight, side_len, turn = (x1 - x0) - 2 * r, (y1 - y0) - 2 * r, 3.1416 * r / 2
     total = path[-1][0]
     s_line = straight * 0.5                                    # the start/finish line: top straight, middle
-    dd = 29 * k
+    dd = 36 * k
     s_lead = s_line + dd / 2 + 12 * k                          # P1: just short of the line, heading left
     empty = straight * 0.5 + 2 * turn + side_len + straight * 0.12   # open track from the last car to the line
     teams = field(site_dir, n)
@@ -233,10 +233,10 @@ def avatar_track(site_dir, size=400, n=16):
     sq = bw * 0.7                                     # the start/finish line at twelve o'clock, a little wider
     checkers(d, c - sq, c - R - 2 * sq, c + sq, c - R + 2 * sq, 2, 4, 1.5 * k)   # than the track: 2 deep, 4 across
     teams = field(site_dir, n)
-    dd = N * 0.074
+    dd = N * 0.086
     lead = 270.0 + math.degrees((dd / 2 + sq + N * 0.016) / R)   # P1 just short of the line (screen angles, y down)
     # the field trails back over 295 degrees, single file; behind P1 is clockwise on screen (y down): a larger angle
-    pos = single_file([g for _, g in teams], math.radians(295) * R, dd * 1.55)
+    pos = single_file([g for _, g in teams], math.radians(300) * R, dd * 1.42)
     arc = [lead + math.degrees(p / R) for p in pos]
     for i in reversed(range(len(teams))):
         t = math.radians(arc[i])
