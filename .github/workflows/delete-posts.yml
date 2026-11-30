@@ -6,8 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type DELETE to remove every logged bot post from X'
+        description: 'Type DELETE to remove posts from X (cannot be undone)'
         required: true
+      ids:
+        description: 'Optional: post ids to delete instead of the logged bot posts (comma-separated)'
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -41,7 +45,9 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-        run: python src/delete_posts.py data/bot
+          IDS: ${{ inputs.ids }}
+        run: |
+          if [ -n "$IDS" ]; then python src/delete_posts.py data/bot --ids "$IDS"; else python src/delete_posts.py data/bot; fi
 
       - name: Record it
         if: always()

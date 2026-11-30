@@ -8,7 +8,10 @@ picks up where it left off. Posts Dan made by hand are not in the file and are n
 X allows a limited number of deletes per 15 minutes; on a 429 the script waits for the window to reset.
 
 Needs X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, the @truecfb account).
-Usage: delete_posts.py <bot_dir> [--dry-run]
+With --ids (Dan, 30 Nov 2026: a full fresh start), deletes the given post ids instead, the posts made by hand;
+X only lets an account delete its own posts, so an id from any other account fails.
+
+Usage: delete_posts.py <bot_dir> [--dry-run] [--ids ID,ID,...]
 """
 import json
 import os
@@ -36,7 +39,11 @@ def main():
     dry = "--dry-run" in sys.argv
     path = os.path.join(bot_dir, "posted.json")
     posted = json.load(open(path))
-    jobs = todo(posted)
+    extra = sys.argv[sys.argv.index("--ids") + 1] if "--ids" in sys.argv else ""
+    ids = [x.strip() for x in extra.split(",") if x.strip()]
+    if any(not x.isdigit() for x in ids):
+        sys.exit("--ids takes post ids (digits), comma-separated")
+    jobs = [(None, x) for x in ids] if ids else todo(posted)
     print(f"{len(jobs)} posts to delete" + (" (dry run)" if dry else ""))
     if dry or not jobs:
         return
@@ -54,10 +61,11 @@ def main():
                 continue
             break
         if r.status_code in (200, 404):     # 404: already gone (deleted by hand)
-            posted[key]["deleted_at"] = now()
-            json.dump(posted, open(path, "w"), indent=1)
+            if key is not None:
+                posted[key]["deleted_at"] = now()
+                json.dump(posted, open(path, "w"), indent=1)
             done += 1
-            print(f"deleted {key} ({pid})" if r.status_code == 200 else f"already gone {key} ({pid})", flush=True)
+            print(f"deleted {key or 'post'} ({pid})" if r.status_code == 200 else f"already gone {key or 'post'} ({pid})", flush=True)
         else:
             print(f"::error::could not delete {key} ({pid}): {r.status_code} {r.text[:300]}")
             sys.exit(1)
