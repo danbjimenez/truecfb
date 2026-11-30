@@ -1,9 +1,9 @@
 """TrueCFB brand images in the racing look (src/look.py, docs/BRAND.md "Mark"), drawn from code so they stay in step.
 
   assets/brand/avatar.png       400 x 400  the X avatar: "True" over "CFB" (CFB on the red angled tab), on carbon
-  assets/brand/x-header.png    1500 x 500  the X header: a four-cornered track around the line, the top 25 on it
+  assets/brand/x-header.png    1500 x 500  the X header: a four-cornered track around the line, the top 16 on it
                                            as cars (logos) spaced by their gap to P1, counterclockwise
-  assets/brand/avatar-track.png 400 x 400  the avatar on a circle track, the top 25 around it
+  assets/brand/avatar-track.png 400 x 400  the avatar on a circle track, the top 16 around it
   site/favicon.png               64 x 64   the avatar, small
   site/apple-touch-icon.png     180 x 180
   site/og.png                  1200 x 630  the share image for pages without their own
@@ -85,19 +85,20 @@ def checkers(d, x0, y0, x1, y1, cols, rows, edge):
                 d.rectangle([x0 + i * w, y0 + j * h, x0 + (i + 1) * w, y0 + (j + 1) * h], fill=L.CARBON)
 
 
-def wisp(img, where, d, shift=0.0):
-    """A hint of speed behind P1 (Dan, 30 Nov 2026): three thin white streaks trailing from under the car, fading
-    out. where(s, off) is the point s behind the car's centre and off to its side; drawn before the car, which
-    covers their start. shift moves the streaks sideways (a share of d), clear of a car running alongside."""
+def wisp(img, where, d, room):
+    """A hint of speed behind a car (Dan, 30 Nov 2026): three thin white streaks trailing from under it, fading
+    out. where(s, off) is the point s behind the car's centre and off to its side; room is the distance to the
+    next car's centre, and the streaks stop short of it. Drawn before the car, which covers their start."""
     mask = Image.new("L", img.size, 0)
     dm = ImageDraw.Draw(mask)
+    fit = min(1.0, max(0.0, (room - d * 0.62) / (d * 1.5 - d * 0.3)))   # tip of the longest streak short of the next car
     for off, length, a0 in ((-0.26, 1.0, 200), (0.0, 1.5, 245), (0.26, 1.1, 200)):
         n = 24
         for i in range(n):
             t0, t1 = i / n, (i + 1) / n
-            s0, s1 = d * (0.3 + length * t0), d * (0.3 + length * t1)
+            s0, s1 = d * (0.3 + length * fit * t0), d * (0.3 + length * fit * t1)
             wd = max(1, int(d * 0.11 * (1 - t0 * 0.6)))
-            dm.line([where(s0, (off + shift) * d), where(s1, (off + shift) * d)], fill=int(a0 * (1 - t0) ** 1.2), width=wd)
+            dm.line([where(s0, off * d), where(s1, off * d)], fill=int(a0 * (1 - t0) ** 1.2), width=wd)
     img.paste(L.WHITE, (0, 0), mask)
 
 
@@ -147,22 +148,27 @@ def normal_at(path, s, eps=6.0):
     return -dy / n, dx / n          # clockwise on screen (y down): rotating the direction by -90° points inward
 
 
-def lanes(spots, d):
-    """Cars closer than a car's width run side by side, three wide in a pack: middle, outside, inside."""
-    out, last, run = [], None, 0
-    for s in spots:
-        run = run + 1 if last is not None and abs(s - last) < d * 0.8 else 0
-        out.append((s, (0, -1, 1)[run % 3]))
-        last = s
-    return out
+def single_file(gaps, span, gap_min):
+    """Positions behind P1 for gaps to P1 (P1 first, 0), single file (Dan, 30 Nov 2026: no side-by-side packs):
+    spaced in proportion to the gap, but never closer than gap_min, and scaled so the last car sits at span."""
+    def place(per):
+        out = []
+        for g in gaps:
+            out.append(max(g * per, out[-1] + gap_min) if out else 0.0)
+        return out
+    lo, hi = 0.0, span / max(max(gaps), 1e-9)
+    for _ in range(50):                         # the largest scale that still fits the span
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if place(mid)[-1] <= span else (lo, mid)
+    return place(lo)
 
 
-def x_header(site_dir, w=1500, h=500, n=25):
-    """The X header (Dan, 30 Nov 2026): a four-cornered track around the line, the current top 25 on it as cars
+def x_header(site_dir, w=1500, h=500, n=16):
+    """The X header (Dan, 30 Nov 2026): a four-cornered track around the line, the current top 16 on it as cars
     (their logos), spaced by their gap to P1, running counterclockwise as ovals do. The start/finish line is at the
     top, over the middle (Dan, 30 Nov 2026): P1 is the car closest to crossing it and the field trails back around
     the track, so the open stretch between the last car and the line runs down the left side, where the avatar
-    covers the header. Close cars run side by side. Everything sits inside the area X's phone app shows."""
+    covers the header. Single file, each car trailing speed streaks. Everything sits inside the area X's phone app shows."""
     k = 2
     img = Image.new("RGB", (w * k, h * k), L.CARBON)
     d = ImageDraw.Draw(img)
@@ -182,25 +188,23 @@ def x_header(site_dir, w=1500, h=500, n=25):
     straight, side_len, turn = (x1 - x0) - 2 * r, (y1 - y0) - 2 * r, 3.1416 * r / 2
     total = path[-1][0]
     s_line = straight * 0.5                                    # the start/finish line: top straight, middle
-    dd, off = 29 * k, 19 * k
+    dd = 29 * k
     s_lead = s_line + dd / 2 + 12 * k                          # P1: just short of the line, heading left
     empty = straight * 0.5 + 2 * turn + side_len + straight * 0.12   # open track from the last car to the line
     teams = field(site_dir, n)
-    per = (total - empty - (s_lead - s_line)) / max(g for _, g in teams)
-    spots = [s_lead + g * per for _, g in teams]
+    spots = [s_lead + p for p in single_file([g for _, g in teams], total - empty - (s_lead - s_line), dd * 1.6)]
     lx, ly = at(path, s_line)
     sq = bw / 2                                                # two squares deep, four across the track
     checkers(d, lx - sq, ly - bw, lx + sq, ly + bw, 2, 4, 1.5 * k)
-    def behind(ds, o):
-        x, y = at(path, s_lead + ds)
-        nx, ny = normal_at(path, s_lead + ds)
-        return x + nx * o, y + ny * o
-    wisp(img, behind, dd)
-    placed = lanes(spots, dd)
-    for (team, g), (sp, lane) in reversed(list(zip(teams, placed))):
-        x, y = at(path, sp)
-        nx, ny = normal_at(path, sp)
-        car(img, team, x + nx * off * lane, y + ny * off * lane, dd)
+    for i in reversed(range(len(teams))):                      # back to front, each car over the streaks behind it
+        sp = spots[i]
+        room = spots[i + 1] - sp if i + 1 < len(spots) else dd * 3
+        def behind(ds, o, sp=sp):
+            x, y = at(path, sp + ds)
+            nx, ny = normal_at(path, sp + ds)
+            return x + nx * o, y + ny * o
+        wisp(img, behind, dd, room)
+        car(img, teams[i][0], *at(path, sp), dd)
     px, py = at(path, s_lead)
     f = L.font(800, 13 * k / L.S)
     tw = d.textlength("P1", font=f)
@@ -211,10 +215,10 @@ def x_header(site_dir, w=1500, h=500, n=25):
     return img.resize((w, h), Image.LANCZOS)
 
 
-def avatar_track(site_dir, size=400, n=25):
-    """The avatar on a circle track (Dan, 30 Nov 2026): True over CFB in the middle, the top 25 around it as cars
+def avatar_track(site_dir, size=400, n=16):
+    """The avatar on a circle track (Dan, 30 Nov 2026): True over CFB in the middle, the top 16 around it as cars
     spaced by their gap to P1, counterclockwise, the way F1 shows intervals on a circle instead of a track map.
-    The start/finish line is at twelve o'clock, P1 the car closest to crossing it."""
+    The start/finish line is at twelve o'clock, P1 the car closest to crossing it. Single file, with streaks."""
     import math
     k = 4
     N = size * k
@@ -229,19 +233,19 @@ def avatar_track(site_dir, size=400, n=25):
     sq = bw * 0.7                                     # the start/finish line at twelve o'clock, a little wider
     checkers(d, c - sq, c - R - 2 * sq, c + sq, c - R + 2 * sq, 2, 4, 1.5 * k)   # than the track: 2 deep, 4 across
     teams = field(site_dir, n)
-    dd = N * 0.078
+    dd = N * 0.074
     lead = 270.0 + math.degrees((dd / 2 + sq + N * 0.016) / R)   # P1 just short of the line (screen angles, y down)
-    per = 290 / max(g for _, g in teams)          # the field trails back over 290 degrees
-    arc = [(lead + g * per) for _, g in teams]    # behind P1: clockwise on screen (y down), so a larger angle
-    def behind(ds, o):
-        t = math.radians(lead) + ds / R
-        return c + (R + o) * math.cos(t), c + (R + o) * math.sin(t)
-    wisp(img, behind, dd, 0.2)                    # toward the outside: a car alongside P1 runs on the inside
-    placed = lanes([math.radians(a) * R for a in arc], dd)
-    for (team, g), a, (_, lane) in reversed(list(zip(teams, arc, placed))):
-        t = math.radians(a)
-        rr = R + lane * dd * 0.55
-        car(img, team, c + rr * math.cos(t), c + rr * math.sin(t), dd)
+    # the field trails back over 295 degrees, single file; behind P1 is clockwise on screen (y down): a larger angle
+    pos = single_file([g for _, g in teams], math.radians(295) * R, dd * 1.55)
+    arc = [lead + math.degrees(p / R) for p in pos]
+    for i in reversed(range(len(teams))):
+        t = math.radians(arc[i])
+        room = pos[i + 1] - pos[i] if i + 1 < len(pos) else dd * 3
+        def behind(ds, o, t=t):
+            u = t + ds / R
+            return c + (R + o) * math.cos(u), c + (R + o) * math.sin(u)
+        wisp(img, behind, dd, room)
+        car(img, teams[i][0], c + R * math.cos(t), c + R * math.sin(t), dd)
     return img.resize((size, size), Image.LANCZOS)
 
 
