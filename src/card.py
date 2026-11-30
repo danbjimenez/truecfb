@@ -1,4 +1,9 @@
-"""TrueCFB result card: a 1200 x 675 image for X, drawn from one game_impact result.
+"""TrueCFB result card ("Final"): a 1200 x 675 image for X, drawn from one game_impact result in the racing look
+(src/look.py; redesigned 29 Nov 2026). Rows: each team's position after the game, color sliver, logo, name,
+score and Game Rating (blue higher, orange lower; purple with a BEST tag for the season's best Game Rating, a PB
+tag for a team's own best); each Game Rating part by part; then Team Rating, position and gap to P1.
+
+The older layout notes below describe the shared tokens other cards still import from this file.
 
 Layout (designed 27 Nov 2026, docs/BRAND.md "Result card"):
   scoreboard band   visitor left, home right: logo, name, record, score; FINAL and the date between
@@ -153,217 +158,7 @@ class Card:
         return self.img.resize((W, H), Image.LANCZOS)
 
 
-# --- the card ---
-
-def kicker(res):
-    dt = date.fromisoformat(res["day"])
-    top = "FINAL" + (" (OT)" if res["overtime"] else "")
-    return top, f"{dt.strftime('%b').upper()} {dt.day}"
-
-
-def band(c, res, away, home):
-    c.rect((0, 0, W, 140), ACCENT)
-    mid_top, mid_day = kicker(res)
-    f_mid = font("body", 600, 20)
-    mid_w = max(c.width(mid_top, f_mid), c.width(mid_day, f_mid))
-    c.text((W / 2, 56), mid_top, f_mid, ON_MUTED, "mm")
-    c.text((W / 2, 84), mid_day, f_mid, ON_MUTED, "mm")
-    f_pts = font("display", 700, 100)
-    gap = mid_w / 2 + 30
-    for s, side in ((away, "l"), (home, "r")):
-        lost = not s["won"]
-        x_logo = 48 + 42 if side == "l" else W - 48 - 42
-        c.logo(s["team"], x_logo, 70, 84, True)
-        rec = f"{s['record'][0]}–{s['record'][1]}" if s.get("record") else ("FCS" if not s["fbs"] else "")
-        name_max = W / 2 - gap - c.width(str(s["points"]), f_pts) - 28 - (48 + 84 + 22)
-        f_name = font("display", 700, 54)
-        size = 54
-        while c.width(s["team"], f_name) > name_max and size > 32:
-            size -= 2; f_name = font("display", 700, size)
-        if side == "l":
-            c.text((48 + 84 + 22, 64), s["team"], f_name, ON_ACCENT, "ls")
-            c.text((48 + 84 + 22, 96), rec, font("body", 500, 22), ON_MUTED, "ls")
-            c.text((W / 2 - gap, 72), str(s["points"]), f_pts, LOST if lost else ON_ACCENT, "rm")
-        else:
-            c.text((W - 48 - 84 - 22, 64), s["team"], f_name, ON_ACCENT, "rs")
-            c.text((W - 48 - 84 - 22, 96), rec, font("body", 500, 22), ON_MUTED, "rs")
-            c.text((W / 2 + gap, 72), str(s["points"]), f_pts, LOST if lost else ON_ACCENT, "lm")
-
-
-def team_rating(s):
-    return float(s["rating_after"]) if s["fbs"] else 25.0
-
-
-def matchup(c, res, away, home):
-    """Row 1: Team Rating + Team Rating (+ postseason) = Matchup Rating, centered."""
-    c.label(W / 2, 156, ["Matchup Rating"])
-    ra, rh = round(team_rating(away), 1), round(team_rating(home), 1)
-    fbs = away if away["fbs"] else home
-    post = 2 * fbs.get("post_both", 0.0) + fbs.get("post_win", 0.0)
-    total = ra + rh + post
-    f_n, f_op, f_tot, f_pc = font("body", 600, 40), font("body", 400, 40), font("display", 700, 60), font("body", 500, 22)
-    items = [("logo", away["team"]), ("n", num(ra)), ("op", "+"), ("logo", home["team"]), ("n", num(rh))]
-    if post:
-        items += [("op", "+"), ("n", compact(post)), ("small", "postseason")]
-    items += [("op", "="), ("tot", num(total))]
-    pct = res.get("matchup_pct")
-    if pct is not None:
-        items.append(("pc", f"{ordinal(pct)} percentile"))
-    widths = {"logo": lambda v: 46, "n": lambda v: c.width(v, f_n), "op": lambda v: c.width(v, f_op) + 8,
-              "tot": lambda v: c.width(v, f_tot), "pc": lambda v: c.width(v, f_pc) + 8, "small": lambda v: c.width(v, f_pc)}
-    gap = 14
-    total_w = sum(widths[k](v) for k, v in items) + gap * (len(items) - 1)
-    x, y = W / 2 - total_w / 2, 202
-    for k, v in items:
-        w = widths[k](v)
-        if k == "logo":
-            c.logo(v, x + 23, y, 46, False)
-        elif k == "n":
-            c.text((x, y), v, f_n, INK, "lm")
-        elif k == "op":
-            c.text((x + w / 2, y), v, f_op, MUTED, "mm")
-        elif k == "tot":
-            c.text((x, y + 2), v, f_tot, INK, "lm")
-        else:
-            c.text((x + (8 if k == "pc" else 0), y + 3), v, f_pc, MUTED, "lm")
-        x += w + gap
-
-
-def part_terms(s):
-    """A Game Rating's parts, in rule order, as (sign, value text, word)."""
-    p = s["parts"]
-    terms = [("", compact(p["result"]), "win" if s["won"] else "loss"),
-             ("+" if p["strength"] >= 0 else MINUS, num(abs(p["strength"])), "opponent"),
-             ("+" if p["margin"] >= 0 else MINUS, compact(p["margin"]), "margin"),
-             ("+" if p["venue"] >= 0 else MINUS, compact(p["venue"]), "venue")]
-    if abs(p.get("limit", 0)) >= 0.05:
-        terms.append(("+" if p["limit"] > 0 else MINUS, num(abs(p["limit"])), "limit"))
-    if p.get("post"):
-        terms.append(("+", compact(p["post"]), "postseason"))
-    return terms
-
-
-SUM_ROOM = (W - 96 - 200) / 2 - 8     # each team's half, beside the center label
-
-
-def sum_line(c, terms, x, y, align):
-    """One team's Game Rating sum, each number over its word. Shrinks to fit its half of the card
-    (a playoff game can have six parts)."""
-    for size in (28, 26, 24, 22, 20):
-        f_n, f_w, f_op = font("body", 600, size), font("body", 500, max(14, size * 4 // 7)), font("body", 400, size)
-        pad = size * 6 // 7
-        cols = []
-        for sign, v, word in terms:
-            if sign:
-                cols.append(("op", sign, c.width(sign, f_op) + pad))
-            cols.append(("t", (v, word), max(c.width(v, f_n), c.width(word, f_w))))
-        total = sum(w for _, _, w in cols)
-        if total <= SUM_ROOM:
-            break
-    cx = x if align == "l" else x - total
-    for k, v, w in cols:
-        if k == "op":
-            c.text((cx + w / 2, y), v, f_op, MUTED, "mm")
-        else:
-            c.text((cx + w / 2, y), v[0], f_n, INK, "mm")
-            c.text((cx + w / 2, y + size * 0.93), v[1], f_w, MUTED, "mm")
-        cx += w
-
-
-def game_ratings(c, res, away, home):
-    y = 292
-    f_n, f_pc = font("display", 700, 80), font("body", 500, 18)
-    gr = [s.get("game_rating") if s["fbs"] else None for s in (away, home)]
-    hi = max(g for g in gr if g is not None) if any(g is not None for g in gr) else None
-    edges = []
-    for s, g, side in ((away, gr[0], "l"), (home, gr[1], "r")):
-        if g is None:
-            text, color, cap = "FCS", MUTED, "not rated"
-        else:
-            text = num(g)
-            both = all(v is not None for v in gr) and gr[0] != gr[1]
-            color = (UP if g == hi else DOWN) if both else INK
-            pct = s.get("game_rating_pct")
-            cap = f"{ordinal(pct)} pct" if pct is not None else ""
-        w = c.width(text, f_n)
-        if side == "l":
-            c.text((48, y + 28), text, f_n, color, "ls")
-            if cap:
-                c.text((48 + w + 10, y + 28), cap, f_pc, MUTED, "ls")
-            edges.append(48 + max(w + 10 + c.width(cap, f_pc), 190))
-        else:
-            c.text((W - 48, y + 28), text, f_n, color, "rs")
-            if cap:
-                c.text((W - 48 - w - 10, y + 28), cap, f_pc, MUTED, "rs")
-            edges.append(W - 48 - max(w + 10 + c.width(cap, f_pc), 190))
-    x0, x1 = edges[0] + 28, edges[1] - 28
-    if all(v is not None for v in gr) and x1 > x0:
-        split = x0 + (x1 - x0) * gr[0] / (gr[0] + gr[1])
-        ca = (UP if gr[0] > gr[1] else DOWN) if gr[0] != gr[1] else MUTED
-        ch = (UP if gr[1] > gr[0] else DOWN) if gr[0] != gr[1] else MUTED
-        c.rect((x0, y - 11, x1, y + 11), ch, radius=11)          # home's share, rounded at the right end
-        c.rect((x0, y - 11, split + 11, y + 11), ca, radius=11)  # visitor's share, rounded at the left end
-        c.rect((split, y - 11, split + 12, y + 11), ch)          # a straight edge where the two meet
-    yb = 360
-    c.label(W / 2, yb + 10, ["Game", "Rating"])
-    for s, side in ((away, "l"), (home, "r")):
-        if s["fbs"] and s.get("parts"):
-            sum_line(c, part_terms(s), 48 if side == "l" else W - 48, yb, side)
-
-
-def team_ratings(c, away, home):
-    y = 456
-    c.label(W / 2, y, ["Team", "Rating"])
-    f_was, f_now = font("body", 400, 38), font("body", 600, 38)
-    for s, side in ((away, "l"), (home, "r")):
-        if not s["fbs"]:
-            f = font("body", 500, 24)
-            c.text((48 if side == "l" else W - 48, y), "Not rated (counts as a 25)", f, MUTED, "lm" if side == "l" else "rm")
-            continue
-        b, a = round(s["rating_before"], 1), round(s["rating_after"], 1)
-        ch = round(a - b, 1)          # the change as shown, so before + change = after on the card
-        ch_txt = ("+" if ch > 0 else MINUS if ch < 0 else "") + num(abs(ch)) if ch else "="
-        up = True if ch > 0 else False if ch < 0 else None
-        f_chip = font("body", 600, 26)
-        chip_w = c.width(ch_txt, f_chip) + 2 * 26 * 0.55
-        widths = [c.width(num(b), f_was), 16 + chip_w, 14 + 34 + 14, c.width(num(a), f_now)]
-        x = 48 if side == "l" else W - 48 - sum(widths)
-        c.text((x, y), num(b), f_was, MUTED, "lm"); x += widths[0] + 16
-        c.chip(x, y, ch_txt, up); x += chip_w + 14
-        x = c.arrow(x, y) + 14
-        c.text((x, y), num(a), f_now, INK, "lm")
-
-
-def ranks(c, away, home):
-    y = 558
-    c.label(W / 2, y, ["TrueCFB", "Rank"])
-    f_was, f_now = font("display", 600, 50), font("display", 700, 92)
-    for s, side in ((away, "l"), (home, "r")):
-        if not s["fbs"]:
-            continue
-        b, a = s["rank_before"], s["rank_after"]
-        moved = b - a
-        up = True if moved > 0 else False if moved < 0 else None
-        color = UP if up else DOWN if up is False else INK
-        lab = str(abs(moved)) if moved else "="
-        f_chip = font("body", 600, 28)
-        chip_w = c.width(lab, f_chip) + 2 * 28 * 0.55 + (28 * 0.75 if moved else 0)
-        widths = [c.width(f"#{b}", f_was), 12 + 34 + 14, c.width(f"#{a}", f_now), 18 + chip_w]
-        x = 48 if side == "l" else W - 48 - sum(widths)
-        c.text((x, y), f"#{b}", f_was, MUTED, "lm"); x += widths[0] + 12
-        x = c.arrow(x, y) + 14
-        c.text((x, y + 3), f"#{a}", f_now, color, "lm"); x += widths[2] + 18
-        c.chip(x, y, lab, up, size=28, tri=bool(moved))
-
-
-def footer(c):
-    c.hline(615)
-    fy = 645
-    wf = font("display", 700, 30)
-    c.text((48, fy), "True", wf, INK, "lm")
-    c.text((48 + c.width("True", wf), fy), "CFB", wf, ACCENT, "lm")
-    c.text((W - 48, fy), "truecfb.com", font("body", 600, 22), INK, "rm")
-
+# --- the card (the racing look, 29 Nov 2026; docs/BRAND.md "Final card") ---
 
 def sides(res):
     """(visitor, home); at a neutral site the listed away team stays on the left."""
@@ -373,19 +168,135 @@ def sides(res):
     return away, home
 
 
+def where(s, res):
+    return "Neutral site" if res.get("neutral") else "Home" if s.get("site") == "home" else "Road"
+
+
 def render(res):
-    c = Card()
+    import look as L
+    c = L.Card()
     away, home = sides(res)
-    band(c, res, away, home)
-    matchup(c, res, away, home)
-    c.hline(240)
-    game_ratings(c, res, away, home)
-    c.hline(412)
-    team_ratings(c, away, home)
-    c.hline(500)
-    ranks(c, away, home)
-    footer(c)
-    return c.save_png()
+    dt = date.fromisoformat(res["day"])
+    c.brand_tab(f"Final{' (OT)' if res['overtime'] else ''}, {dt.strftime('%a %b')} {dt.day}")
+    gr = [s.get("game_rating") if s["fbs"] else None for s in (away, home)]
+    both = all(g is not None for g in gr) and gr[0] != gr[1]
+    hi = max(g for g in gr if g is not None) if any(g is not None for g in gr) else None
+
+    # The two teams: position after, color sliver, logo, name, score, Game Rating
+    for k, (s, g) in enumerate(((away, gr[0]), (home, gr[1]))):
+        y0 = 84 + k * 100
+        y1, ym = y0 + 92, y0 + 46
+        c.rect((40, y0, W - 40, y1), L.ASPHALT)
+        c.pos_box(40, y0, 112, y1, f"P{s['rank_after']}" if s["fbs"] else "FCS", p1=s["fbs"] and s["rank_after"] == 1, size=22)
+        c.sliver(116, y0 + 8, 122, y1 - 8, s["team"])
+        has_logo = c.logo(s["team"], 166, ym, 62)
+        nx = 208 if has_logo else 140
+        lost = not s["won"]
+        name = s["team"].upper()
+        nf = c.fit(name, 470, 800, 34, widths=(125, 112, 100, 88))
+        c.text((nx, ym - 9), name, nf, L.DIM if lost else L.WHITE, "lm")
+        rec = f"{s['record'][0]}-{s['record'][1]}, " if s.get("record") else ""
+        c.text((nx, ym + 22), rec + where(s, res), L.font(500, 15), L.DIM, "lm")
+        c.text((780, ym + 2), str(s["points"]), L.wide(800, 54), L.DIM if lost else L.WHITE, "rm")
+        if g is None:
+            c.text((W - 60, ym), "Not rated", L.font(600, 18), L.DIM, "rm")
+            continue
+        color = (L.UP if g == hi else L.DOWN) if both else L.WHITE
+        if s.get("season_best"):
+            color = L.BEST_INK
+        c.text((W - 60, ym - 6), num(g), L.wide(900, 50), color, "rm")
+        cap = "GAME RATING"
+        cf = L.font(700, 11)
+        c.text((W - 60, ym + 30), cap, cf, L.DIM, "rm")
+        tag = ("BEST", "best") if s.get("season_best") else ("PB", "pb") if s.get("team_best") else None
+        if tag:
+            c.tag(W - 60 - c.width(cap, cf) - 8, ym + 30, tag[0], tag[1], 10, "r")
+
+    # The math: each rated team's Game Rating, part by part
+    y = 296
+    for s in (away, home):
+        if not (s["fbs"] and s.get("parts")):
+            continue
+        p = s["parts"]
+        cells = [("WIN" if s["won"] else "LOSS", compact(p["result"])),
+                 ("OPP. STRENGTH", num_signed(p["strength"])),
+                 ("MARGIN", exact_signed(p["margin"])),
+                 ("VENUE", exact_signed(p["venue"]))]
+        for extra, lab in (("limit", "LIMIT"), ("post", "POSTSEASON")):    # results saved before 2026.3 / 2026.4
+            if abs(p.get(extra, 0) or 0) >= 0.05:
+                cells.append((lab, num_signed(p[extra])))
+        c.text((40, y + 26), s["team"].upper(), c.fit(s["team"].upper(), 150, 700, 14, widths=(100, 88, 76)), L.DIM, "lm")
+        x0, x1 = 200, W - 40 - 190
+        cw = (x1 - x0 - 6 * (len(cells) - 1)) / len(cells)
+        for j, (lab, val) in enumerate(cells):
+            cx = x0 + j * (cw + 6)
+            c.rect((cx, y, cx + cw, y + 52), L.ROW)
+            c.text((cx + 12, y + 15), lab, L.font(700, 10), L.DIM, "lm")
+            c.text((cx + 12, y + 36), val, L.font(700, 19), L.WHITE, "lm")
+        c.rect((W - 40 - 182, y, W - 40, y + 52), L.WHITE)
+        c.text((W - 40 - 170, y + 15), "= GAME RATING", L.font(700, 10), "#5d5d68", "lm")
+        c.text((W - 40 - 170, y + 36), num(s["game_rating"]), L.font(800, 21), L.CARBON, "lm")
+        y += 60
+
+    # What moved: Team Rating, position, gap to P1
+    lead = res.get("leader")
+    for k, s in enumerate((away, home)):
+        x0 = 40 + k * 564
+        x1 = x0 + 556
+        c.rect((x0, 430, x1, 606), L.ROW)
+        c.text((x0 + 18, 452), s["team"].upper(), c.fit(s["team"].upper(), 500, 800, 15, widths=(125, 110, 100)), L.WHITE, "lm")
+        if not s["fbs"]:
+            c.text((x0 + 18, 500), "FCS team: not rated (counts as a 25)", L.font(500, 16), L.DIM, "lm")
+            continue
+        rows = []
+        b, a = round(s["rating_before"], 1), round(s["rating_after"], 1)
+        ch = round(a - b, 1)
+        rows.append(("TEAM RATING", num(b), num(a), ch, f"{'+' if ch > 0 else ''}{num(ch)}" if ch else "="))
+        mv = s["rank_before"] - s["rank_after"]
+        rows.append(("POSITION", f"P{s['rank_before']}", f"P{s['rank_after']}", mv, str(abs(mv)) if mv else "="))
+        for j, (lab, was, now, delta, dtxt) in enumerate(rows):
+            yy = 494 + j * 38
+            c.text((x0 + 18, yy), lab, L.font(700, 11), L.DIM, "lm")
+            vx = x0 + 150
+            c.text((vx, yy), was, L.font(500, 18), L.DIM, "lm")
+            vx += c.width(was, L.font(500, 18)) + 10
+            arrow(c, vx, yy)
+            vx += 30
+            c.text((vx, yy), now, L.font(800, 20), L.WHITE, "lm")
+            vx += c.width(now, L.font(800, 20)) + 16
+            if lab == "POSITION":
+                if mv:
+                    c.move(vx + c.width(dtxt, L.font(700, 15)) + 18, yy, mv, 15)
+                else:
+                    c.text((vx, yy), "=", L.font(700, 15), L.FAINT, "lm")
+            else:
+                col = L.UP if delta > 0 else L.DOWN if delta < 0 else L.FAINT
+                c.text((vx, yy), dtxt, L.font(700, 16), col, "lm")
+        yy = 494 + 2 * 38
+        c.text((x0 + 18, yy), "GAP TO P1", L.font(700, 11), L.DIM, "lm")
+        if lead:
+            txt = "LEADER" if s["rank_after"] == 1 else L.gap(lead["rating"] - s["rating_after"])
+            c.text((x0 + 150, yy), txt, L.font(800, 20), L.WHITE, "lm")
+            if s["rank_after"] != 1:
+                c.text((x0 + 150 + c.width(txt, L.font(800, 20)) + 12, yy + 1), f"behind {lead['team']}", L.font(500, 14), L.DIM, "lm")
+    c.footer()
+    return c.img.resize((W, H), Image.LANCZOS)
+
+
+def num_signed(x):
+    return ("+" if x >= 0 else MINUS) + f"{abs(x):.1f}"
+
+
+def exact_signed(x):
+    """A rule's exact value with its sign: +8.75, −3 (margin is points / 4, venue is ±3)."""
+    return ("+" if x >= 0 else MINUS) + compact(x)
+
+
+def arrow(c, x, y, w=20):
+    """A right arrow drawn as shapes."""
+    import look as L
+    c.rect((x, y - 1.5, x + w - 7, y + 1.5), L.DIM)
+    c.poly([(x + w, y), (x + w - 9, y - 6), (x + w - 9, y + 6)], L.DIM)
 
 
 def main():
