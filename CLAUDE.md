@@ -1,6 +1,6 @@
 # TrueCFB: working notes for Claude
 
-TrueCFB is Dan Jimenez's open-source college football ranking: every FBS team rated on results alone, with a public, deterministic formula (2026.4, 29 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
+TrueCFB is Dan Jimenez's open-source college football ranking, positioned as college football's live leaderboard: every FBS team rated on results alone, with a public, deterministic formula (2026.4, 29 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
 
 Read before changing things:
 - `README.md`: the rules, exact definitions, anchor games, how to run it.
@@ -13,7 +13,7 @@ Read before changing things:
 - **The formula is fixed at 2026.4.** No change to a rule or a number without a new version, recorded in the README's version history, with every season re-run. Display, data plumbing and site work are not formula changes, but must leave every published number unchanged; check that before calling it done.
 - **Write the name TrueCFB** (never all capitals) and the version as **2026.4** (year.release, no "v"; code reads it from `engine.VERSION`).
 - **Rating, never score.** Game Rating (one team, one game), Team Rating, Conference Rating, Matchup Rating (the pot two teams split). "Score" means points on the scoreboard only.
-- **Blind to the jersey:** nothing but results goes into a rating. No mascots; team logos only beside team names on the result card (Dan, 27 Nov 2026) and on the bracket card (Dan, 29 Nov 2026); team colors only as each team's line on the Top 25 chart and the CFP comparison card, and as the team bars on the bracket card. Blue = higher, orange = lower; never red/green as a verdict (the better/worse standard is in `docs/BRAND.md`).
+- **Blind to the jersey, in the math only:** nothing but results goes into a rating (no reputation, recruiting, coaches or brand). It is not a design rule: cards and the site may show team logos and colors anywhere they help (Dan, 29 Nov 2026). Blue = higher, orange = lower; never red as a verdict. Purple and green follow F1 timing (Dan, 29 Nov 2026): purple = best of everyone (the week's best Game Rating), green = a team's own personal best, always with a tag (BEST, PB) so color is never the only signal (the standard is in `docs/BRAND.md`).
 - **Every number in a post or card comes from the engine.** Result posts and cards use fixed templates. Replies (since 24 Nov 2026, Dan's call) are written by a model that looks up the engine's published numbers (any college football question since 25 Nov), and code rejects any reply with a number those lookups did not return. No model ever decides a number.
 - 2020 is a throwaway year: flagged unreliable, never special-cased.
 
@@ -27,9 +27,10 @@ Read before changing things:
 | `src/build_pages.py`, `src/templates/team.html` | Called by `run_all.py`: team pages (`site/team/<slug>.html`), the parts of `index.html` and `team.html` between `<!--gen:...-->` markers, `rankings.json`, `llms.txt`, `sitemap.xml` |
 | `src/fetch_polls.py`, `src/fetch_colors.py` | AP/CFP polls and team colors (display only) |
 | `src/game_impact.py` | What one game changed; post text |
-| `src/card.py` | The 1200 × 675 result card |
+| `src/look.py`, `src/brand_assets.py` | The racing look (Saira, carbon, red frame) shared by the redrawn cards; the avatar, X header, favicon and share image |
+| `src/card.py` | The 1200 × 675 Final (result) card; its old color tokens still serve the cards not yet redrawn |
 | `src/cfp_card.py` | The weekly "TrueCFB vs the CFP ranking" card and post |
-| `src/top25_card.py`, `src/bracket_card.py` | The weekly Top 25 card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
+| `src/top25_card.py`, `src/bracket_card.py` | The weekly Live Leaderboard (Top 25) card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
 | `src/bubble_cards.py` | Playoff-bubble cards (face-off, Record vs Strength), drawn by hand |
 | `src/fetch_lines.py`, `src/build_bracket.py` | Betting lines from CFBD (display only); the site's `/bracket` page data (`site/bracket.json`, `site/bracket.png`) |
 | `src/bot_drafts.py`, `src/bot_post.py` | X bot: drafts to Telegram, posting |

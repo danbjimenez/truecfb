@@ -290,16 +290,26 @@ def rank_move(now, before):
     return f'<span class="gap {cls}">' + (f"▲{d}" if d > 0 else f"▼{-d}" if d < 0 else "=") + "</span>"
 
 
-def ranking_row(r, link, cfp_cell, ap_cell, move):
-    """One row of the rankings table: rank, team (with the math in one line for phones), the four parts,
-    = Team Rating, the move since the point before, and the two polls. Same markup as rankings.js."""
+def gap_cell(rating, lead):
+    """The gap to P1 (the Live Leaderboard's second idea): "LEADER" for P1, else "−0.2" (rankings.js too)."""
+    if lead is None:
+        return ""
+    g = round(lead - rating, 1)
+    return '<span class="lead">Leader</span>' if g <= 0 else "−" + f"{g:.1f}"
+
+
+def ranking_row(r, link, cfp_cell, ap_cell, move, lead=None):
+    """One row of the leaderboard table: position (P1), team (with the math in one line for phones), the four
+    parts, = Team Rating, the gap to P1, the move since the point before, and the two polls. Same markup as
+    rankings.js."""
     p = r[7:11] if len(r) > 7 else [None] * 4
     has = p[0] is not None
     line = (f'<span class="mline">{part(p[0])} {part(p[1], True)} {part(p[2], True)} {part(p[3], True)}</span>'
             if has else "")
     cells = "".join(f'<td class="pt">{part(x, i > 0)}</td>' for i, x in enumerate(p))
-    return (f'<tr><td class="rk">{r[0]}</td><td>{link}<span class="rec">{r[3]}-{r[4]}</span>{line}</td>{cells}'
+    return (f'<tr><td class="rk">P{r[0]}</td><td>{link}<span class="rec">{r[3]}-{r[4]}</span>{line}</td>{cells}'
             f'<td class="rt">{"<span class=" + chr(34) + "eq" + chr(34) + ">=</span>" if has else ""}{fixed(r[2])}</td>'
+            f'<td class="gp">{gap_cell(r[2], lead)}</td>'
             f'<td class="mv">{move}</td><td>{cfp_cell}</td><td>{ap_cell}</td></tr>')
 
 
@@ -308,10 +318,11 @@ def ranking_rows(S, n=25):
     ids = [x["id"] for x in S.D["seasons"][S.year]]
     i = ids.index(s["id"])
     before = {r[1]: r[0] for r in S.load(f"rank_{S.year}.json")[ids[i - 1]]} if i else {}
+    lead = S.ranking[0][2] if S.ranking else None
     for r in S.ranking[:n]:
         cell = lambda has, theirs: "" if not has else poll_cell(r[0], theirs) if theirs else '<span class="nr">NR</span>' if r[0] <= 25 else ""
         out.append(ranking_row(r, team_link(r[1]), cell(s["cfp"], r[5]), cell(s["ap"], r[6]),
-                               rank_move(r[0], before.get(r[1])) if i else ""))
+                               rank_move(r[0], before.get(r[1])) if i else "", lead))
     return "".join(out)
 
 

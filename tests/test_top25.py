@@ -36,12 +36,12 @@ def site():
 def test_snapshot_and_text():
     snap = T25.snapshot(site())
     assert T25.key(snap) == 2026013 and len(snap["teams"]) == 25
-    assert T25.headline(snap) == "Team 1 moves up to #1"
+    assert T25.headline(snap) == "Team 1 takes P1"
     t26 = next(t for t in snap["teams"] if t["team"] == "Team 26")
     assert T25.moved(t26) == 1 and snap["out"] == [{"team": "Team 25", "was": 25, "rank": 26}]
     text = T25.post_text(snap)
     assert "truecfb.com" not in text and len(T25.alt_text(snap)) <= 1000
-    assert text.startswith("Week 13 Rankings are live!\n\nLosers:\n- Team 2 1st \u27a1\ufe0f 2nd")
+    assert text.startswith("Week 13 Leaderboard is live!\n\nLosers:\n- Team 2 P1 \u27a1\ufe0f P2")
     assert "Winners:\n- Team 1 & Team 26 both +1 spot\n" in text
     assert "Record: Team 1, Team 2, Team 3 & 22 more" in text           # a big tie is cut short
     assert "Category Kings \U0001f451\nRecord: " in text and text.endswith("#CFP #CFB #CFBPlayoff")
@@ -51,16 +51,20 @@ def test_snapshot_and_text():
     p = snap["teams"][0]["parts"]
     assert (p["result"], p["strength"], p["margin"], p["venue"]) == (70.0, 10.0, 2.5, -3.0)
     assert set(p) == {"result", "strength", "margin", "venue"}
+    # Personal bests and the week's best Game Rating (the racing look)
+    assert not any(T25.personal_best(t) for t in snap["teams"])     # only the preseason order before: no PB yet
+    assert T25.personal_best({"rank": 6, "best": 7}) and not T25.personal_best({"rank": 7, "best": 7})
+    assert snap["best_game"]["gr"] == 79.5
 
 
 def test_ties_and_openers():
     t = lambda team, was, rank: {"team": team, "was": was, "rank": rank}
     teams = [t("A", 9, 2), t("B", 8, 5), t("C", 7, 4), t("D", 1, 7), t("E", 3, 6)]
-    assert T25.movers(teams, up=True) == ["- A 9th \u27a1\ufe0f 2nd", "- C & B both +3 spots"]
-    assert T25.movers(teams, up=False) == ["- D 1st \u27a1\ufe0f 7th", "- E 3rd \u27a1\ufe0f 6th"]
+    assert T25.movers(teams, up=True) == ["- A P9 \u27a1\ufe0f P2", "- C & B both +3 spots"]
+    assert T25.movers(teams, up=False) == ["- D P1 \u27a1\ufe0f P7", "- E P3 \u27a1\ufe0f P6"]
     assert [T25.ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22, 23)] == \
         ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "23rd"]
-    assert T25.opener({"week": 900}) == "Regular-season final rankings are live!"
+    assert T25.opener({"week": 900}) == "Regular-season final leaderboard is live!"
 
 
 def test_long_post_falls_back_to_short():
