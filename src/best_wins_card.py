@@ -65,41 +65,56 @@ def score(w):
 
 
 # ---------- the card ----------
+# Racing look (Dan, 30 Nov 2026; docs/BRAND.md "Look", src/look.py): carbon, bars in asphalt capped with the
+# winner's color and topped with its logo, the season's best Game Rating in purple with its BEST tag.
 
 def render(snap):
+    import look as L
     wins = snap["wins"]
-    img, d = B.canvas(f"TrueCFB · {snap['season']}, {B.when(snap)}", f"The best wins of {snap['season']}")
-    d.text(P(W - 48, 50), f"The top {len(wins)} Game Ratings in a win", font=B.font("body", 600, 17),
-           fill=C.ON_ACCENT, anchor="rm")
-    d.text(P(W - 48, 76), "Game Rating = 70 for a win + Opp. strength + Margin + Venue", font=B.font("body", 500, 14),
-           fill=C.ON_MUTED, anchor="rm")
+    c = L.Card()
+    c.brand_tab(f"Best wins, {B.when(snap)}")
+    text = f"THE BEST WINS OF {snap['season']}"
+    c.text((40, 96), text, c.fit(text, 560, 900, 34, widths=(125, 112, 100)), L.WHITE, "lm")
 
-    x0, x1, y0, y1 = 84, W - 40, 168, 530          # plot box; y1 is the 70 line
+    # Across the top, right: the season's BEST
+    top = wins[0]
+    x0b, x1b = 744, 1160
+    c.rect((x0b, 22, x1b, 116), L.ASPHALT)
+    c.rect((x0b, 22, x0b + 5, 116), L.BEST)
+    kf = L.font(700, 12)
+    c.text((x0b + 16, 42), "SEASON", kf, L.DIM, "lm")
+    c.tag(x0b + 16 + c.width("SEASON", kf) + 8, 42, "BEST", "best", 9)
+    val, vf = num(top["gr"]), L.wide(900, 36)
+    c.text((x1b - 14, 88), val, vf, L.BEST_INK, "rm")
+    line = f"{top['team']}, {score(top)} {where(top)} {top['opp']}"
+    c.text((x0b + 16, 92), line, c.fit(line, x1b - x0b - 46 - c.width(val, vf), 700, 15), L.WHITE, "lm")
+
+    x0, x1, y0, y1 = 78, 1160, 196, 518          # plot box; y1 is the 70 line
     hi = math.ceil(max(w["gr"] for w in wins) / 5) * 5
     Y = lambda v: y1 - (v - BASE) / (hi - BASE) * (y1 - y0)
     for v in range(int(BASE), int(hi) + 1, 5):
-        d.line([P(x0, Y(v)), P(x1, Y(v))], fill=C.LINE, width=S)
-        d.text(P(x0 - 8, Y(v)), str(v), font=B.font("body", 400, 12), fill=C.MUTED, anchor="rm")
-    lab = Image.new("RGBA", (int(300 * S), int(22 * S)), (0, 0, 0, 0))
-    ImageDraw.Draw(lab).text((0, 0), "Game Rating (a win starts at 70)", font=B.font("body", 600, 13), fill=C.INK)
-    lab = lab.rotate(90, expand=True)
-    img.paste(lab, (int(22 * S), int(((y0 + y1) / 2) * S - lab.height / 2)), lab)
+        c.rect((x0, Y(v), x1, Y(v) + .5), L.LINE)
+        c.text((x0 - 8, Y(v)), str(v), L.font(500, 11), L.FAINT, "rm")
+    c.text((x0 - 36, 140), "GAME RATING, A WIN STARTS AT 70", L.font(700, 10), L.DIM, "ls")
 
     slot = (x1 - x0) / len(wins)
-    bw = min(30, slot * .7)
-    for i, w in enumerate(wins):
-        cx = x0 + slot * (i + .5)
-        top = Y(w["gr"])
-        d.rectangle([*P(cx - bw / 2, top), *P(cx + bw / 2, y1)], fill=B.on_white(w["color"]))
-        B.logo(img, d, w["team"], cx, top - 17, 14)                           # the winner, on its bar
-        d.text(P(cx, top - 40), num(w["gr"]), font=B.font("display", 700, 15), fill=C.INK, anchor="mm")
-        # Under the line: the score, home or away, and the team beaten
-        d.text(P(cx, y1 + 14), f"{w['pf']}-{w['pa']}", font=B.font("body", 600, 11), fill=C.INK, anchor="mm")
-        d.text(P(cx, y1 + 29), where(w) + ("  OT" if w["ot"] else ""), font=B.font("body", 400, 10), fill=C.MUTED, anchor="mm")
-        B.logo(img, d, w["opp"], cx, y1 + 51, 13)
-    d.line([P(x0, y1), P(x1, y1)], fill=C.INK, width=S)
-    B.footer(d, "Winner's logo on the bar · score, at/vs and the team beaten below · Opp. strength = its Team Rating now")
-    return img
+    bw = min(32, slot * .74)
+    for w in wins:
+        cx = x0 + slot * (wins.index(w) + .5)
+        t = Y(w["gr"])
+        best = w["rank"] == 1
+        c.rect((cx - bw / 2, t, cx + bw / 2, y1), L.ASPHALT)
+        c.rect((cx - bw / 2, t, cx + bw / 2, t + 4), L.BEST if best else (w["color"] or L.team_color(w["team"])))
+        c.logo(w["team"], cx, t - 16, 25)                     # the winner, on its bar
+        c.text((cx, t - 38), num(w["gr"]), L.font(800, 13), L.BEST_INK if best else L.WHITE, "mm")
+        # Under the line: the score, at or vs, and the team beaten
+        c.text((cx, y1 + 13), f"{w['pf']}-{w['pa']}", L.font(700, 11), L.WHITE, "mm")
+        c.text((cx, y1 + 27), where(w).upper() + (" OT" if w["ot"] else ""), L.font(600, 9), L.DIM, "mm")
+        c.logo(w["opp"], cx, y1 + 50, 24)
+    c.rect((x0, y1, x1, y1 + 1), L.DIM)
+    c.footer("Game Rating = 70 for a win + Opp. strength (its Team Rating now) + Margin + Venue. "
+             "Winner on the bar, team beaten below.")
+    return c.img
 
 
 # ---------- post and alt text ----------

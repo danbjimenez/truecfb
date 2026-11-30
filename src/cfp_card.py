@@ -5,14 +5,11 @@ snapshot(..., poll="cfp" or "ap") picks the poll. In the snapshot each team's "c
 poll's rank (the key keeps its first name so CFP drafts saved before then still redraw), and "poll" says
 which poll it is; a snapshot without "poll" is a CFP one.
 
-The left column is the TrueCFB top 25 (rank, team, Team Rating, record), the right column is the
-committee's 25 (rank, team, and in a right-aligned column how many spots higher (+) or lower (−) the
-committee has the team than TrueCFB). A line joins each team, all the same width; the top 12 in full
-color, the rest faded. Teams on only one list start or end at a note under that list.
-
-Brand: TrueCFB is always the base, on the left. Lines are in each team's main color
-(data/team_colors.json), the one other place besides the Top 25 chart where team colors appear
-(docs/BRAND.md); the (+#)/(−#) numbers keep blue for higher and orange for lower.
+The left tower is the TrueCFB top 25 (P position, team, record, Team Rating), the right one the poll's 25
+(# rank, team, record, and how many spots higher (▲) or lower (▼) the poll has the team than TrueCFB). A
+line joins each team, all the same width; the top 12 in full color, the rest faded. Teams on only one list
+start or end at a note under that list. Racing look since 30 Nov 2026 (docs/BRAND.md); TrueCFB is always
+the base, on the left; blue for higher and orange for lower.
 
 Everything is drawn from snapshot(), which reads only the engine's site/rankings.json, so the same
 snapshot always gives the same image and text. The bot saves the snapshot in the draft and draws the
@@ -37,12 +34,6 @@ def lab(snap):
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from card import W, H, BG, LINE, INK, MUTED, ACCENT, ON_ACCENT, UP, DOWN, TAGLINE, font as _font  # noqa: E402
-from card import S as CARD_S  # noqa: E402   card.font scales every size by its own S (2) since 27 Nov 2026
-
-S = 6      # drawn at 6x the 1200 x 675 layout (smooth line edges)...
-OUT = 2    # ...and saved at 2x (2400 x 1350), so it stays sharp on phones and when zoomed
-BAND_FILL = "#e6ede7"
 
 
 # ---------- data ----------
@@ -81,6 +72,7 @@ def headline(snap):
     if same12 == 12:
         return f"Same top 12 as {L['who']}. Different order."
     return f"{same12} of the TrueCFB top 12 are in {L['whose']} top 12"
+
 
 
 def cfp_gap(t):
@@ -129,15 +121,21 @@ def alt_text(snap):
 
 
 # ---------- card ----------
+# Racing look (Dan, 30 Nov 2026; docs/BRAND.md "Look"), the same pieces as the Live Leaderboard (src/look.py):
+# carbon, the red wordmark tab, TrueCFB's order as a tower of P positions on the left, the poll's on the right
+# (# ranks, as everywhere for AP and CFP), a line in each team's color joining the two. The lines are drawn at
+# 6x on their own strip and scaled down, so their edges stay smooth.
 
-def font(kind, weight, size):
-    """A font for the 1x layout size, at this card's drawing scale (S). card.font already multiplies by its
-    own scale, so divide that out (without this, text came out at 12x after card.py changed on 27 Nov 2026)."""
-    return _font(kind, weight, size * S / CARD_S)
+LS = 6                                # the line strip's drawing scale
+XL, XR = 408, 792                     # where the lines start and end (layout pixels)
+TOP, RH = 142, 17.6                   # row 1's top; row height (25 rows, then one for the notes)
+STRIP = (396, TOP - 4, 804, TOP + 26 * RH + 4)
 
 
-def P(*v):
-    return tuple(x * S for x in v)
+def head(snap):
+    """The card's headline, in capitals on the card."""
+    same12 = lists(snap)[4]
+    return "Same top 12, different order" if same12 == 12 else f"{same12} of the top 12 match"
 
 
 def rgb(h):
@@ -150,22 +148,24 @@ def lum(c):
 
 
 def line_color(hexcolor):
-    """The team's main color, darkened until it reads on the background (the site chart's rule: 3:1)."""
-    c, bl = rgb(hexcolor or MUTED), lum(rgb(BG))
-    for _ in range(14):
+    """The team's main color, lightened until it reads on carbon (3:1, the site chart's rule)."""
+    import look as L
+    c, bl = rgb(hexcolor or "#8a8a96"), lum(rgb(L.CARBON))
+    for _ in range(20):
         if (max(lum(c), bl) + .05) / (min(lum(c), bl) + .05) >= 3:
             break
-        c = [round(v * .85) for v in c]
+        c = [round(v + (255 - v) * .12) for v in c]
     return tuple(c)
 
 
-def fade(c, k=.45):
-    """Blend toward the background, so the lines outside the top 12 sit back."""
-    return tuple(round(x + (y - x) * k) for x, y in zip(c, rgb(BG)))
+def fade(c, k=.4):
+    """Blend toward carbon, so the lines outside the top 12 sit back."""
+    import look as L
+    return tuple(round(x + (y - x) * k) for x, y in zip(c, rgb(L.CARBON)))
 
 
 def curve(d, x0, y0, x1, y1, w, c, n=160):
-    """A smooth S-curve (cubic Bezier, flat at both ends) filled as one polygon, so it has no kinks."""
+    """A smooth S-curve (cubic Bezier, flat at both ends) filled as one polygon, in strip pixels."""
     k = (x1 - x0) * 0.45
     pts = []
     for i in range(n + 1):
@@ -178,98 +178,100 @@ def curve(d, x0, y0, x1, y1, w, c, n=160):
         ln = (tx * tx + ty * ty) ** .5 or 1
         pts.append((px, py, -ty / ln, tx / ln))
     h = w / 2
-    d.polygon([P(px + nx * h, py + ny * h) for px, py, nx, ny in pts]
-              + [P(px - nx * h, py - ny * h) for px, py, nx, ny in reversed(pts)], fill=c)
+    Q = lambda x, y: (round((x - STRIP[0]) * LS), round((y - STRIP[1]) * LS))
+    d.polygon([Q(px + nx * h, py + ny * h) for px, py, nx, ny in pts]
+              + [Q(px - nx * h, py - ny * h) for px, py, nx, ny in reversed(pts)], fill=c)
 
 
 def render(snap):
-    ours, cfp, outside, not_ranked, _ = lists(snap)
-    img = Image.new("RGB", (W * S, H * S), BG)
-    d = ImageDraw.Draw(img)
-    tl = lambda text, f: d.textlength(text, font=f) / S
+    import look as L
+    ours, cfp, outside, not_ranked, same12 = lists(snap)
+    lb = lab(snap)
+    c = L.Card()
+    y = lambda i: TOP + (i - 1) * RH                  # a row's top
+    ym = lambda i: y(i) + (RH - 1.6) / 2              # a row's middle
+    y_off = ym(26) + 2
 
-    # Header band
-    d.rectangle([0, 0, W * S, 112 * S], fill=ACCENT)
-    d.text(P(48, 20), f"TrueCFB vs {lab(snap)['the']} · {snap['season']}, games {snap['point'].lower()}",
-           font=font("body", 600, 18), fill="#cfe3d7")
-    d.text(P(46, 42), headline(snap), font=font("display", 700, 56), fill=ON_ACCENT)
+    c.brand_tab(f"vs {lb['the']}, {snap['point'].lower().replace('through', 'games through')}")
+    text = head(snap).upper()
+    c.text((40, 96), text, c.fit(text, 560, 900, 34, widths=(125, 112, 100)), L.WHITE, "lm")
 
-    # Geometry (1x layout units)
-    TOP, ROW = 164, 17.3                 # row 1's center; 25 rows plus one for the off-list notes
-    XL, XR = 410, 790                    # where the lines start and end
-    L_RANK = 82                          # TrueCFB rank, right-aligned
-    R_RANK = XR + 78                     # CFP rank, right-aligned
-    R_GAP = W - 62                       # (+#)/(−#), right-aligned at the panel's edge
-    y = lambda i: TOP + (i - 1) * ROW
-    y_off = y(26) + 6
+    # Across the top, right: how many teams the two lists share
+    in25 = sum(1 for t in ours if t["cfp_rank"])
+    for x0, x1, kick, line, val in ((624, 884, "Top 12", f"In both top 12s", f"{same12}/12"),
+                                    (896, 1160, "Top 25", f"In both top 25s", f"{in25}/25")):
+        c.rect((x0, 22, x1, 116), L.ASPHALT)
+        c.text((x0 + 16, 42), kick.upper(), L.font(700, 12), L.DIM, "lm")
+        c.text((x1 - 14, 88), val, L.wide(900, 32), L.WHITE, "rm")
+        c.text((x0 + 16, 92), line, L.font(700, 15), L.WHITE, "lm")
 
-    # Column titles: TrueCFB (the wordmark's colors) on the left, the committee on the right
-    TF = font("display", 700, 26)
-    tx = L_RANK - 34
-    for text, c in (("True", INK), ("CFB", ACCENT)):
-        d.text(P(tx, TOP - 33), text, font=TF, fill=c, anchor="lm")
-        tx += tl(text, TF)
-    d.text(P(XR + 54, TOP - 33), lab(snap)["col"], font=TF, fill=INK, anchor="lm")
+    # Column heads
+    hf = L.font(700, 10)
+    c.text((40 + 46, TOP - 6), "TRUECFB", hf, L.DIM, "ls")
+    c.text((XL - 12, TOP - 6), "RATING", hf, L.WHITE, "rs")
+    c.text((XR + 12 + 46, TOP - 6), lb["col"].upper(), hf, L.DIM, "ls")
+    c.text((1160, TOP - 6), "VS TRUECFB", hf, L.WHITE, "rs")
 
-    # Top 12 panels
-    for x0, x1 in ((L_RANK - 34, XL + 8), (XR - 8, W - 46)):
-        d.rounded_rectangle([*P(x0, y(1) - ROW / 2 - 2), *P(x1, y(12) + ROW / 2 + 2)], radius=8 * S, fill=BAND_FILL)
-    d.text(P((XL + XR) / 2, y(1) - ROW / 2 - 9), "TOP 12", font=font("body", 600, 12), fill=MUTED, anchor="mm")
-
-    # Lines: the rest first, then the top 12 on top
-    segs = [(t, y(t["rank"]), y(t["cfp_rank"]) if t["cfp_rank"] else y_off) for t in ours]
-    segs += [(t, y_off, y(t["cfp_rank"])) for t in outside]
-    top12 = lambda t: t["rank"] <= 12 or (t["cfp_rank"] or 99) <= 12
-    for t, y0, y1 in sorted(segs, key=lambda s: top12(s[0])):
-        c = line_color(t["color"])
-        w, r = 3, 3.6   # one width for every line: thick lines show the edge fuzz more
-        if not top12(t):
-            c = fade(c)
-        curve(d, XL, y0, XR, y1, w, c)
-        for x, yy in ((XL, y0), (XR, y1)):
-            d.ellipse([*P(x - r, yy - r), *P(x + r, yy + r)], fill=c)
-
-    NAME, RANK = font("display", 600, 19), font("display", 700, 19)
-    RATING, REC, GAP = font("display", 600, 18), font("body", 400, 12), font("display", 600, 17)
-    # TrueCFB: rank, team, Team Rating, record by the line
+    # Rows: TrueCFB on the left (P positions), the poll on the right (# ranks); the top 12 a shade lighter
+    def row(x0, x1, i, label, team, p1=False):
+        y0 = y(i)
+        c.rect((x0, y0, x1, y0 + RH - 1.6), L.ASPHALT if i <= 12 else L.ROW)
+        if p1 is None:
+            c.rect((x0, y0, x0 + 34, y0 + RH - 1.6), L.LINE)
+            c.text((x0 + 17, ym(i) + .5), label, L.font(800, 10.5), L.WHITE, "mm")
+        else:
+            c.pos_box(x0, y0, x0 + 34, y0 + RH - 1.6, label, p1=p1, size=10.5)
+        c.sliver(x0 + 37, y0 + 2.5, x0 + 40, y0 + RH - 4, team)
+        c.logo(team, x0 + 51, ym(i), 14)
+    NAME, REC = L.font(700, 12.5), L.font(500, 10)
     for t in ours:
-        yy = y(t["rank"])
-        d.text(P(L_RANK, yy), str(t["rank"]), font=RANK, fill=ACCENT, anchor="rm")
-        d.text(P(L_RANK + 12, yy), t["team"], font=NAME, fill=INK, anchor="lm")
-        d.text(P(XL - 52, yy), f"{t['rating']:.1f}", font=RATING, fill=INK, anchor="rm")
-        d.text(P(XL - 12, yy + 1), f"{t['wins']}-{t['losses']}", font=REC, fill=MUTED, anchor="rm")
-    d.text(P(XL - 52, TOP - 31), "Team Rating", font=font("body", 600, 13), fill=MUTED, anchor="rm")
-    # Committee: record by the line, rank, team, (spots higher or lower than TrueCFB)
+        i = t["rank"]
+        row(40, XL - 6, i, f"P{i}", t["team"], p1=i == 1)
+        name = t["team"].upper()
+        c.text((40 + 62, ym(i) + .5), name, NAME, L.WHITE, "lm")
+        c.text((40 + 62 + c.width(name, NAME) + 6, ym(i) + 1), f"{t['wins']}-{t['losses']}", REC, L.DIM, "lm")
+        c.text((XL - 12, ym(i) + .5), f"{t['rating']:.1f}", L.font(800, 12.5), L.WHITE, "rm")
     for t in cfp:
-        yy = y(t["cfp_rank"])
-        d.text(P(XR + 12, yy + 1), f"{t['wins']}-{t['losses']}", font=REC, fill=MUTED, anchor="lm")
-        d.text(P(R_RANK, yy), str(t["cfp_rank"]), font=RANK, fill=INK, anchor="rm")
-        d.text(P(R_RANK + 12, yy), t["team"], font=NAME, fill=INK, anchor="lm")
-        g = cfp_gap(t)
-        if g:   # its own right-aligned column, like Team Rating on the TrueCFB side
-            d.text(P(R_GAP, yy), f"({signed(g)})", font=GAP, fill=UP if g > 0 else DOWN, anchor="rm")
-    d.text(P(R_GAP, TOP - 31), "vs TrueCFB", font=font("body", 600, 13), fill=MUTED, anchor="rm")
+        i = t["cfp_rank"]
+        row(XR + 6, 1160, i, f"#{i}", t["team"], p1=None)
+        name = t["team"].upper()
+        x = XR + 6 + 62
+        c.text((x, ym(i) + .5), name, NAME, L.WHITE, "lm")
+        c.text((x + c.width(name, NAME) + 6, ym(i) + 1), f"{t['wins']}-{t['losses']}", REC, L.DIM, "lm")
+        c.move(1154, ym(i) + .5, cfp_gap(t), size=11)       # the poll has the team higher (blue) or lower (orange)
 
     # Teams on one list only
-    note = font("display", 600, 17)
+    nf = L.font(600, 11)
     if outside:
-        d.text(P(XL - 12, y_off), "Outside top 25: " + ", ".join(f"{t['team']} {t['rank']}" for t in outside),
-               font=note, fill=MUTED, anchor="rm")
+        s = "OUTSIDE THE TOP 25: " + ", ".join(f"{t['team']} P{t['rank']}" for t in outside)
+        c.text((XL - 12, y_off), s, c.fit(s, XL - 52, 600, 11), L.DIM, "rm")
     if not_ranked:
-        d.text(P(XR + 12, y_off), lab(snap)["not"] + ": " + ", ".join(t["team"] for t in not_ranked),
-               font=note, fill=MUTED, anchor="lm")
+        s = lb["not"].upper() + ": " + ", ".join(t["team"] for t in not_ranked)
+        c.text((XR + 12, y_off), s, c.fit(s, 1160 - XR - 12, 600, 11), L.DIM, "lm")
 
-    # Footer: wordmark, tagline, address (as on the result card)
-    fy = H - 28
-    d.line([P(48, fy - 22), P(W - 48, fy - 22)], fill=LINE, width=S)
-    wf = font("display", 700, 30)
-    d.text(P(48, fy), "True", font=wf, fill=INK, anchor="lm")
-    tx = 48 + tl("True", wf)
-    d.text(P(tx, fy), "CFB", font=wf, fill=ACCENT, anchor="lm")
-    tx += tl("CFB", wf) + 18
-    d.text(P(tx, fy + 1), TAGLINE, font=font("body", 400, 19), fill=MUTED, anchor="lm")
-    d.text(P(W - 48, fy), "truecfb.com", font=font("body", 600, 20), fill=INK, anchor="rm")
-    return img.resize((W * OUT, H * OUT), Image.LANCZOS)
+    # Lines, on a 6x strip: the rest first, then the top 12 on top
+    sw, sh = round((STRIP[2] - STRIP[0]) * LS), round((STRIP[3] - STRIP[1]) * LS)
+    strip = Image.new("RGB", (sw, sh), L.CARBON)
+    sd = ImageDraw.Draw(strip)
+    segs = [(t, ym(t["rank"]), ym(t["cfp_rank"]) if t["cfp_rank"] else y_off) for t in ours]
+    segs += [(t, y_off, ym(t["cfp_rank"])) for t in outside]
+    top12 = lambda t: t["rank"] <= 12 or (t["cfp_rank"] or 99) <= 12
+    for t, y0, y1 in sorted(segs, key=lambda s: top12(s[0])):
+        col = line_color(t["color"])
+        if not top12(t):
+            col = fade(col)
+        curve(sd, XL, y0, XR, y1, 2.4, col)
+        for x, yy in ((XL, y0), (XR, y1)):
+            r = 3
+            sd.ellipse([round((x - r - STRIP[0]) * LS), round((yy - r - STRIP[1]) * LS),
+                        round((x + r - STRIP[0]) * LS), round((yy + r - STRIP[1]) * LS)], fill=col)
+    strip = strip.resize((round((STRIP[2] - STRIP[0]) * L.S), round((STRIP[3] - STRIP[1]) * L.S)), Image.LANCZOS)
+    # Paste only the middle (the gap between the two towers), so no row is covered
+    m0, m1 = XL - 6 - STRIP[0], XR + 6 - STRIP[0]
+    strip = strip.crop((round(m0 * L.S), 0, round(m1 * L.S), strip.height))
+    c.img.paste(strip, (round((XL - 6) * L.S), round(STRIP[1] * L.S)))
+    c.footer(f"P = TrueCFB position, # = {lb['short']} rank. Arrows: {lb['short']} has the team higher (blue) or lower (orange).")
+    return c.img
 
 
 def main():

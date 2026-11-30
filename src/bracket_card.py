@@ -32,10 +32,8 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from card import W, H, font as _font  # noqa: E402
 import top25_card as T25  # noqa: E402
 
-S = 2
 POWER = ("ACC", "Big 12", "Big Ten", "SEC")
 OTHER = ("American Athletic", "Conference USA", "Mid-American", "Mountain West", "Pac-12", "Sun Belt")
 SHORT = {"American Athletic": "American", "Conference USA": "CUSA", "Mid-American": "MAC", "Mountain West": "Mountain West",
@@ -264,25 +262,15 @@ def alt_text(snap):
 
 
 # ---------- card ----------
-# Designed 29 Nov 2026 after a bracket graphic Dan liked: a dark field-green card, each team on a bar in its
-# main color with its logo (the bracket is the third place team colors and logos appear; docs/BRAND.md),
-# first round on the left, quarterfinals on the right. In each pair the higher seed, the home team, is on the
-# bottom (Dan: visitor over home, as on a scoreboard and the result card).
+# Racing look (Dan, 30 Nov 2026; docs/BRAND.md "Look"), the same pieces as the Live Leaderboard (src/look.py):
+# carbon rows with the seed in the position box, the team's color as a sliver and its logo, first round on the
+# left, quarterfinals on the right. In each pair the higher seed, the home team, is on the bottom (Dan: visitor
+# over home, as on a scoreboard and the result card). Across the top, the Gap at the cut line: how far the
+# first team out trails the last at-large team in.
 
-BG_TOP, BG_BOTTOM = (21, 58, 39), (10, 31, 21)     # field green, darkened
-WIRE = (86, 128, 104)                              # bracket lines
-SOFT = (196, 222, 207)                             # secondary text on the dark card
-SLOT = (255, 255, 255, 26)                         # an empty quarterfinal slot
 PAIRS = ((5, 12), (8, 9), (6, 11), (7, 10))        # top to bottom: the 1/4 half, then the 2/3 half
 BYE = {(5, 12): 4, (8, 9): 1, (6, 11): 3, (7, 10): 2}
-
-
-def font(kind, weight, size):
-    return _font(kind, weight, size)
-
-
-def P(*v):
-    return tuple(round(x * S) for x in v)
+WIRE = "#4a4a55"
 
 
 def rgb(h):
@@ -295,7 +283,8 @@ def lum(c):
 
 
 def bar_color(hexcolor):
-    """The team's main color, darkened until white text on it reads (3:1, large text)."""
+    """The team's main color, darkened until white text on it reads (3:1, large text). Used by the site's
+    bracket page (src/build_bracket.py)."""
     c = rgb(hexcolor) if hexcolor else (60, 90, 74)
     for _ in range(20):
         if 1.05 / (lum(c) + .05) >= 3:
@@ -304,124 +293,100 @@ def bar_color(hexcolor):
     return c
 
 
-def tint(c, k):
-    """White blended into c, for quieter text on the bar."""
-    return tuple(round(x + (255 - x) * k) for x in c)
-
-
-def logo_path(team):
-    import card as CARD
-    return os.path.join(CARD.LOGO_DIR, CARD.slug(team) + ".png")
+def cut_line(snap):
+    """(last at-large team in, first team out), or None: the two the cut line falls between."""
+    at_large = [t for t in snap["teams"] if t["tag"] == "At-large"]
+    if not at_large or not snap.get("first_out"):
+        return None
+    return max(at_large, key=lambda t: t["rank"]), snap["first_out"][0]
 
 
 def render(snap):
-    W2, H2 = W * S, H * S
-    img = Image.new("RGB", (W2, H2), BG_BOTTOM)
-    grad = ImageDraw.Draw(img)
-    for yy in range(H2):                                   # a soft top-to-bottom shade
-        k = yy / H2
-        grad.line([(0, yy), (W2, yy)], fill=tuple(round(a + (b - a) * k) for a, b in zip(BG_TOP, BG_BOTTOM)))
-    over = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
-    o = ImageDraw.Draw(over)
-    d = ImageDraw.Draw(img)
-    tl = lambda text, f: d.textlength(text, font=f) / S
+    import look as L
+    c = L.Card()
     s = by_seed(snap)
     colors = snap.get("colors", {})
 
-    # Title
-    d.text(P(W / 2, 40), "TrueCFB Projected CFP Bracket", font=font("display", 700, 58), fill=(255, 255, 255), anchor="mm")
-    sub = f"If the CFP used the TrueCFB ranking · {snap['season']}, {when(snap)}"
-    if snap.get("projected"):
-        sub += " · title games projected: the higher-rated team wins by the betting spread"
-    sf = font("body", 600, 17)
-    while tl(sub, sf) > W - 96 and sf.size > 12 * S:
-        sf = font("body", 600, sf.size / S - 1)
-    d.text(P(W / 2, 92), sub, font=sf, fill=SOFT, anchor="mm")
-    d.line([P(48, 112), P(W - 48, 112)], fill=WIRE, width=S)
+    c.brand_tab(f"Projected CFP Bracket, {when(snap)}")
+    text = "IF THE CFP USED THE LEADERBOARD"
+    c.text((40, 96), text, c.fit(text, 560, 900, 30, widths=(125, 112, 100)), L.WHITE, "lm")
+    note = ("Title games projected: the higher-rated team wins by the betting spread" if snap.get("projected")
+            else "Unplayed title games go to the higher-ranked team" if snap["assumed"] else "")
+    if note:
+        c.text((40, 128), note, L.font(500, 13), L.DIM, "lm")
 
-    # Columns
-    SEED_L, BAR_L, BAR_W = 92, 100, 404                    # first round
-    SEED_R, QBAR_L = 688, 698                              # quarterfinals
-    QBAR_W = W - 48 - QBAR_L
-    BH, GAP, PAIR_GAP, TOP = 42, 6, 10, 140
-    head = font("body", 600, 13)
-    for x, text in ((BAR_L, "FIRST ROUND · at the higher seed"), (QBAR_L, "QUARTERFINALS")):
-        d.text(P(x, 128), text, font=head, fill=SOFT, anchor="lm")
-    for x, w in ((BAR_L, BAR_W), (QBAR_L, QBAR_W)):
-        d.text(P(x + w - 12, 128), "Team Rating", font=head, fill=SOFT, anchor="rm")
+    # Across the top, right: the Gap at the cut line
+    cut = cut_line(snap)
+    if cut:
+        last_in, first_out = cut
+        x0, x1 = 744, 1160
+        c.rect((x0, 22, x1, 116), L.ASPHALT)
+        c.text((x0 + 16, 42), "THE GAP, FIRST OUT TO LAST IN", L.font(700, 12), L.DIM, "lm")
+        val = L.num(round(last_in["rating"] - first_out["rating"], 1))
+        vf = L.wide(900, 36)
+        c.text((x1 - 14, 88), val, vf, L.WHITE, "rm")
+        line = f"{first_out['team']} to {last_in['team']}"
+        c.text((x0 + 16, 92), line, c.fit(line, x1 - x0 - 46 - c.width(val, vf), 700, 15), L.WHITE, "lm")
 
-    NAME, SUB, RATE = font("display", 700, 24), font("body", 500, 11), font("display", 600, 24)
-    SEED = font("display", 700, 34)
+    BAR_L, BAR_R = 40, 560                 # first round
+    Q_L, Q_R = 640, 1160                   # quarterfinals
+    BH, GAP, PAIR_GAP, TOP = 40, 4, 16, 162
+    hf = L.font(700, 10)
+    c.text((BAR_L + 92, TOP - 8), "FIRST ROUND, AT THE HIGHER SEED", hf, L.DIM, "ls")
+    c.text((Q_L + 92, TOP - 8), "QUARTERFINALS", hf, L.DIM, "ls")
+    for r in (BAR_R - 12, Q_R - 12):
+        c.text((r, TOP - 8), "RATING", hf, L.WHITE, "rs")
 
-    def bar(x, y, w, t, bh=BH):
-        """One team on a bar in its color: logo on a white disc, name, how it got in, record, Team Rating."""
-        c = bar_color(colors.get(t["team"]))
-        d.rounded_rectangle([*P(x, y), *P(x + w, y + bh)], radius=8 * S, fill=c)
-        cx, cy, r = x + 24, y + bh / 2, 16
-        d.ellipse([*P(cx - r, cy - r), *P(cx + r, cy + r)], fill=(255, 255, 255))
-        lp = logo_path(t["team"])
-        if os.path.exists(lp):
-            im = Image.open(lp).convert("RGBA")
-            im.thumbnail((int(r * 1.5 * S), int(r * 1.5 * S)), Image.LANCZOS)
-            img.paste(im, (int(cx * S - im.width / 2), int(cy * S - im.height / 2)), im)
-        d.text(P(x + 50, y + 15), t["team"].upper(), font=NAME, fill=(255, 255, 255), anchor="lm")
-        if "seed" in t:
-            sub = f"{t['wins']}-{t['losses']} · {t['tag']}" + (f" · TrueCFB #{t['rank']}" if t["rank"] != t["seed"] else "")
+    def team_row(x0, x1, y0, t, label, box=True):
+        """One team: seed box, color sliver, logo, name over record and how it got in, Team Rating."""
+        y1, ym = y0 + BH, y0 + BH / 2
+        c.rect((x0, y0, x1, y1), L.ROW)
+        if box:
+            c.pos_box(x0, y0, x0 + 40, y1, label, size=17)
         else:
-            sub = f"{t['wins']}-{t['losses']} · TrueCFB #{t['rank']}"
-        d.text(P(x + 50, y + 32), sub, font=SUB, fill=tint(c, .72), anchor="lm")
-        d.text(P(x + w - 12, y + bh / 2), f"{t['rating']:.1f}", font=RATE, fill=(255, 255, 255), anchor="rm")
-
-    def seed(x, y, n):
-        d.text(P(x, y + BH / 2), str(n), font=SEED, fill=(255, 255, 255), anchor="rm")
+            c.rect((x0, y0, x0 + 40, y1), L.LINE)
+            c.text((x0 + 20, ym + 1), label, L.font(800, 11), L.WHITE, "mm")
+        c.rect((x0 + 44, y0 + 5, x0 + 49, y1 - 5), colors.get(t["team"]) or L.team_color(t["team"]))
+        c.logo(t["team"], x0 + 70, ym, 30)
+        name = t["team"].upper()
+        nf = c.fit(name, x1 - x0 - 98 - 80, 700, 17, widths=(100, 90, 80, 70))
+        c.text((x0 + 92, ym - 7), name, nf, L.WHITE, "lm")
+        if "seed" in t:
+            sub = f"{t['wins']}-{t['losses']} · {t['tag']}" + (f" · P{t['rank']}" if t["rank"] != t["seed"] else "")
+        else:
+            sub = f"{t['wins']}-{t['losses']} · P{t['rank']}"
+        c.text((x0 + 92, ym + 10), sub, L.font(500, 11), L.DIM, "lm")
+        c.text((x1 - 12, ym + 1), f"{t['rating']:.1f}", L.font(800, 18), L.WHITE, "rm")
 
     def wire(points):
-        d.line([P(*p) for p in points], fill=WIRE, width=2 * S, joint="curve")
+        c.d.line([L.P(*p) for p in points], fill=WIRE, width=2 * L.S, joint="curve")
 
     for i, (hi, lo) in enumerate(PAIRS):
         y0 = TOP + i * (2 * BH + GAP + PAIR_GAP)
         y1 = y0 + BH + GAP
-        # First round: the visitor (lower seed) on top, the home team (higher seed) below
-        seed(SEED_L, y0, lo); bar(BAR_L, y0, BAR_W, s[lo])
-        seed(SEED_L, y1, hi); bar(BAR_L, y1, BAR_W, s[hi])
-        # Quarterfinal, level with the pair (Dan: the two columns stay in step): the first-round winner's slot
-        # on top, the bye team below. The bracket line runs straight across into the gap between the two.
+        team_row(BAR_L, BAR_R, y0, s[lo], str(lo))          # the visitor (lower seed) on top
+        team_row(BAR_L, BAR_R, y1, s[hi], str(hi))          # the home team (higher seed) below
+        # Quarterfinal, level with the pair: the first-round winner's slot on top, the bye team below
+        c.d.rectangle([*L.P(Q_L, y0), *L.P(Q_R, y0 + BH)], outline=L.LINE, width=L.S)
+        c.text((Q_L + 16, y0 + BH / 2 + 1), f"Winner of {hi}-{lo}", L.font(600, 14), L.DIM, "lm")
+        b = BYE[(hi, lo)]
+        team_row(Q_L, Q_R, y1, s[b], str(b))
         ya, yb = y0 + BH / 2, y1 + BH / 2
-        mid = (ya + yb) / 2
-        o.rounded_rectangle([*P(QBAR_L, y0), *P(QBAR_L + QBAR_W, y0 + BH)], radius=8 * S, fill=SLOT,
-                            outline=(255, 255, 255, 60), width=S)
-        d.text(P(QBAR_L + 16, ya), f"Winner of {hi}-{lo}", font=font("body", 500, 15), fill=SOFT, anchor="lm")
-        seed(SEED_R, y1, BYE[(hi, lo)]); bar(QBAR_L, y1, QBAR_W, s[BYE[(hi, lo)]])
-        last_bottom = y1 + BH
-        # Bracket lines: each team to a shared upright, then one straight line across at the pair's middle
-        xa, xm = BAR_L + BAR_W, BAR_L + BAR_W + 30
-        wire([(xa, ya), (xm, ya)]); wire([(xa, yb), (xm, yb)]); wire([(xm, ya), (xm, yb)])
-        wire([(xm, mid), (QBAR_L, mid)])
+        xm = BAR_R + 30
+        wire([(BAR_R, ya), (xm, ya)]); wire([(BAR_R, yb), (xm, yb)]); wire([(xm, ya), (xm, yb)])
+        wire([(xm, (ya + yb) / 2), (Q_L, (ya + yb) / 2)])
+        last = y1 + BH
 
-    img.paste(over, (0, 0), over)
-    d = ImageDraw.Draw(img)
-
-    # The first two out, on bars of their own under the bracket
-    out_y = last_bottom + 42                # well clear of the bracket, so it does not read as part of it
+    # The first two out, under the bracket
     if snap.get("first_out"):
-        d.text(P(SEED_L, out_y + BH / 2 - 7), "FIRST", font=font("body", 600, 12), fill=SOFT, anchor="rm")
-        d.text(P(SEED_L, out_y + BH / 2 + 7), "TWO OUT", font=font("body", 600, 12), fill=SOFT, anchor="rm")
-        OW = (W - 48 - BAR_L - 12) / 2
+        oy = last + 24
+        ow = (Q_R - BAR_L - 16) / 2
         for j, t in enumerate(snap["first_out"]):
-            bar(BAR_L + j * (OW + 12), out_y, OW, t)
-
-    # Footer: the CFP's rules in one line, the wordmark and the address
-    d.line([P(48, 641), P(W - 48, 641)], fill=WIRE, width=S)
-    fy = 659
-    wf = font("display", 700, 24)
-    d.text(P(48, fy), "True", font=wf, fill=(255, 255, 255), anchor="lm")
-    tx = 48 + tl("True", wf)
-    d.text(P(tx, fy), "CFB", font=wf, fill=SOFT, anchor="lm")
-    rules = ("The CFP's rules: ACC, Big 12, Big Ten and SEC champions, the best other champion, "
-             "Notre Dame if top 12, then at-large. Top 4 seeds get byes.")
-    d.text(P(tx + tl("CFB", wf) + 14, fy + 1), rules, font=font("body", 400, 12), fill=SOFT, anchor="lm")
-    d.text(P(W - 48, fy), "truecfb.com", font=font("body", 600, 17), fill=(255, 255, 255), anchor="rm")
-    return img
+            x0 = BAR_L + j * (ow + 16)
+            team_row(x0, x0 + ow, oy, t, "OUT", box=False)
+    c.footer("CFP rules: ACC, Big 12, Big Ten and SEC champions, the best other champion, Notre Dame if top 12, "
+             "then at-large. Top 4 seeds get byes.")
+    return c.img
 
 
 def main():

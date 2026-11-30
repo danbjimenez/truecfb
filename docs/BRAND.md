@@ -1,6 +1,6 @@
 # TrueCFB brand rules
 
-The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, with college football words. The kit with mockups is a Claude artifact (https://claude.ai/artifact/2m4Jyc2LkXMXuJcsu5Ba9q). In code: the card pieces are `src/look.py`, the brand images `src/brand_assets.py` (avatar, X header, favicon, share image), the site's tokens `site/css/site.css`, the font `site/fonts/saira-latin-standard-normal.woff2` and `assets/fonts/saira-variable.ttf` (SIL Open Font License, `assets/fonts/OFL-saira.txt`). Cards not yet redrawn (CFP and AP comparison, bracket, bubble, best wins) still use the older look from `src/card.py`'s tokens.
+The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, with college football words. The kit with mockups is a Claude artifact (https://claude.ai/artifact/2m4Jyc2LkXMXuJcsu5Ba9q). In code: the card pieces are `src/look.py`, the brand images `src/brand_assets.py` (avatar, X header, favicon, share image), the site's tokens `site/css/site.css`, the font `site/fonts/saira-latin-standard-normal.woff2` and `assets/fonts/saira-variable.ttf` (SIL Open Font License, `assets/fonts/OFL-saira.txt`). The CFP and AP comparison, bracket and best-wins cards were redrawn in it on 30 Nov 2026; the bubble cards (drawn by hand) and the site's bracket page still use the older look.
 
 ## Positioning (29 Nov 2026)
 
@@ -62,13 +62,14 @@ The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, 
 
 ## CFP comparison card (X posts), and the AP version
 
-2400 × 1350 (the 1200 × 675 layout at 2×), drawn by `src/cfp_card.py` each week the committee publishes a ranking.
-- **TrueCFB is the base, on the left:** rank, team, Team Rating, record. The committee is on the right, titled "CFP committee": rank, team, and, right-aligned in its own column headed "vs TrueCFB" (mirroring Team Rating), how many spots higher (+, blue) or lower (−, orange) the committee has the team than TrueCFB, in brackets.
-- A smooth line joins each team, in the team's main color. Every line is the same width (no bold); the top 12 are in full color on a shaded panel, the rest faded.
-- Teams on only one list start or end at a note under that list ("Outside top 25", "Not ranked by CFP").
-- No key: the brackets and lines explain themselves. Footer as on the result card: wordmark, tagline, truecfb.com.
+2400 × 1350 (the 1200 × 675 layout at 2×), drawn by `src/cfp_card.py` each week the committee publishes a ranking, and each week's AP poll. Racing look since 30 Nov 2026.
+- Red wordmark tab ("vs the CFP ranking, games through week 13"), the headline in wide capitals ("11 of the top 12 match", or "Same top 12, different order"), and two blocks across the top right: in both top 12s (11/12) and in both top 25s (22/25).
+- **TrueCFB is the base, on the left:** a tower of rows like the Live Leaderboard (P box, P1 red, color sliver, logo, name and record, Team Rating). The poll is on the right, titled "CFP committee" or "AP poll": # box (gray), sliver, logo, name and record, and, in a column headed "vs TrueCFB", how many spots higher (▲ blue) or lower (▼ orange) the poll has the team than TrueCFB (= when the same). The top 12 rows are a shade lighter.
+- A smooth line joins each team, in the team's main color lightened to read on carbon. Every line is the same width; the top 12 in full color, the rest faded. Lines are drawn at 6× on their own strip so the edges stay smooth.
+- Teams on only one list start or end at a note under that list ("Outside the top 25: Boise State P26", "Not ranked by CFP").
+- Footer: "P = TrueCFB position, # = CFP rank" and what the arrows mean, truecfb.com.
 - "TrueCFB" without the version on the card and in the post.
-- **The AP version** (29 Nov 2026) is the same card with the AP poll on the right: column title "AP poll", the headline and post name the AP ("11 of the TrueCFB top 12 are in the AP's top 12", "TrueCFB vs this week's AP poll"), and the off-list note reads "Not in the AP top 25".
+- **The AP version** (29 Nov 2026) is the same card with the AP poll on the right; the post and alt text name the AP, and the off-list note reads "Not in the AP top 25".
 
 ## Live Leaderboard card (X posts; the weekly Top 25)
 
@@ -81,12 +82,12 @@ The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, 
 
 ## TrueCFB Projected CFP Bracket card (X posts)
 
-2400 × 1350, drawn by `src/bracket_card.py` late in the season (redesigned 29 Nov 2026 after a bracket graphic Dan liked).
-- **A dark card:** field green darkened to near black, white text, soft green for secondary text and bracket lines. Title "TrueCFB Projected CFP Bracket" (Dan, 29 Nov 2026; the name keeps its capitals), and under it "If the CFP used the TrueCFB ranking · 2026, games through week 13".
-- **Team bars in each team's main color with its logo** on a white disc (Dan's call, 29 Nov 2026). Colors are darkened until white text reads (3:1). On each bar: the name in capitals, record and how the team got in ("SEC champion", "At-large", "Notre Dame, top 12"; its TrueCFB rank only when that differs from its seed), and the Team Rating at the right.
-- **First round on the left, quarterfinals on the right.** In each first-round pair the visitor (lower seed) is on top and the home team (higher seed) below, as on a scoreboard and the result card (Dan's call). Pairs run 12/5, 9/8, 11/6, 10/7. Each quarterfinal sits level with its first-round pair (the winner's empty slot on top, the bye team below), and the bracket line runs straight across at the pair's middle into the gap between the two, with no jog (Dan, 29 Nov 2026). Big white seed numbers sit left of each bar. No Matchup Ratings (Dan, 29 Nov 2026) and no winners filled in: TrueCFB describes, it does not pick.
-- **First two out** (Dan, 29 Nov 2026): the two highest-ranked teams not in the field, on bars of their own under the bracket, set well apart from it so they do not read as part of the field (Dan), labeled "FIRST TWO OUT", with record, TrueCFB rank and Team Rating. The post names them too.
-- **Projected title games** (Dan, 29 Nov 2026): a title game not yet played counts as a win for the higher-ranked team by the betting spread, and the ratings, records, seeds and first two out on the card are the engine's projection with those results. The subtitle says so ("title games projected: the higher-rated team wins by the betting spread"), and those champions read "Projected SEC champion". No small-type footnotes on the card. The footer carries the wordmark, the CFP's rules in one line, and truecfb.com.
+2400 × 1350, drawn by `src/bracket_card.py` late in the season. Racing look since 30 Nov 2026 (it replaced the field-green design of 29 Nov).
+- Red wordmark tab ("Projected CFP Bracket, games through week 13"), the headline "If the CFP used the Leaderboard", and under it, when title games are projected, one dim line saying how ("the higher-rated team wins by the betting spread").
+- **The Gap at the cut line**, top right: how far the first team out trails the last at-large team in ("Iowa to Texas Tech 1.7").
+- **First round on the left, quarterfinals on the right**, each team a Leaderboard row: seed in the white box, color sliver, logo, name over record, how it got in ("Projected SEC champion", "At-large", "Notre Dame, top 12") and its TrueCFB position when it differs from the seed (P25), Team Rating at the right. In each first-round pair the visitor (lower seed) is on top and the home team (higher seed) below (Dan's call). Pairs run 12/5, 9/8, 11/6, 10/7; each quarterfinal sits level with its pair (the winner's outlined slot on top, the bye team below), joined by straight gray bracket lines. No Matchup Ratings and no winners filled in: TrueCFB describes, it does not pick.
+- **First two out** (Dan, 29 Nov 2026): two rows of their own under the bracket, set apart, each with a gray "OUT" box.
+- **Projected title games** (Dan, 29 Nov 2026): a title game not yet played counts as a win for the higher-ranked team by the betting spread, and the ratings, records, seeds and first two out on the card are the engine's projection with those results. Footer: the CFP's rules in one line, truecfb.com.
 
 ## The site, after the posted cards (facelift, 29 Nov 2026)
 
@@ -104,5 +105,5 @@ Two cards for the argument over the last playoff spots, drawn by `src/bubble_car
 
 ## Best wins card (X post, 29 Nov 2026)
 
-`src/best_wins_card.py` (by hand for now; Dan's idea, after a bar chart of winners by resume value): the season's 25 highest Game Ratings in a win over an FBS team, one bar each, best first. Every bar starts at 70, the Game Rating of a plain win, and the axis says so ("a win starts at 70"); the header gives the math (70 for a win + Opp. strength + Margin + Venue). The bar is in the winner's color with its logo on top and the Game Rating above; under the line, the score, at or vs, and the logo of the team beaten. Equal published Game Ratings share a rank. The opponent's strength is its Team Rating now, as on the team pages, so a win's Game Rating moves with the opponent's season.
+`src/best_wins_card.py` (by hand for now; Dan's idea, after a bar chart of winners by resume value): the season's 25 highest Game Ratings in a win over an FBS team, one bar each, best first. Every bar starts at 70, the Game Rating of a plain win, and the axis says so ("a win starts at 70"); the header gives the math (70 for a win + Opp. strength + Margin + Venue). Racing look since 30 Nov 2026: asphalt bars capped in the winner's color with its logo on top and the Game Rating above, the season's best in purple with a BEST block across the top right; under the line, the score, at or vs, and the logo of the team beaten. Equal published Game Ratings share a rank. The opponent's strength is its Team Rating now, as on the team pages, so a win's Game Rating moves with the opponent's season.
 
