@@ -2,7 +2,7 @@
 week's games are all final.
 
 The card is drawn in the racing look (src/look.py, docs/BRAND.md): two towers, P1 to P13 and P14 to P25. Each
-row: the position (P1's box in red), a sliver in the team's color, the team and record, the math that makes the
+row: the position (P1's box in red), a sliver in the team's color, the team's logo, the team and record, the math that makes the
 Team Rating as season averages of its Game Ratings (Win/Loss 70 or 30, opponent strength, margin, venue), the
 Team Rating, the gap to P1, and the move since the week before (▲ blue, ▼ orange, = unchanged, NEW). A green PB
 tag marks a team at its best position of the season. Across the top: the gap from P2 to P1, and the week's best
@@ -274,6 +274,7 @@ def render(snap):
     # right edges of the number columns, measured from each tower's left
     R_MOVE, R_GAP, R_TR = WIDTH - 8, WIDTH - 50, WIDTH - 108
     R_PART = [R_TR - 72 - 44 * (3 - j) for j in range(4)]        # W/L, Opp., Margin, Venue
+    NX = 86        # the name starts after the position box, the color sliver and the logo
     for x in COLS:
         head = L.font(700, 10)
         for r, lab in zip(R_PART, ("WIN/LOSS", "OPP.", "MARGIN", "VENUE")):
@@ -281,8 +282,8 @@ def render(snap):
         c.text((x + R_TR, TOP - 8), "RATING", head, L.WHITE, "rs")
         c.text((x + R_GAP, TOP - 8), "GAP", head, L.WHITE, "rs")
         c.text((x + R_MOVE, TOP - 8), "MOVE", head, L.DIM, "rs")
-        c.text((x + 56, TOP - 8), "TEAM", head, L.DIM, "ls")
-    name_room = R_PART[0] - 44 - 56
+        c.text((x + NX, TOP - 8), "TEAM", head, L.DIM, "ls")
+    name_room = R_PART[0] - 44 - NX
     for t in teams:
         col = 0 if t["rank"] <= 13 else 1
         x, y0 = COLS[col], TOP + ((t["rank"] - 1) % 13) * RH
@@ -290,13 +291,14 @@ def render(snap):
         c.rect((x, y0, x + WIDTH, y1), L.ROW)
         c.pos_box(x, y0, x + 40, y1, f"P{t['rank']}", p1=t["rank"] == 1, size=14 if t["rank"] < 10 else 13)
         c.sliver(x + 44, y0 + 4, x + 49, y1 - 4, t["team"])
+        c.logo(t["team"], x + 67, ym, 27)      # the team's logo, read like a car number on a timing tower
         name = t["team"].upper()
         rec = f"{t['wins']}-{t['losses']}"
         pb = personal_best(t)
         room = name_room - c.width(rec, L.font(500, 12)) - 8 - (30 if pb else 0)
         nf = c.fit(name, room, 700, 16, widths=(100, 90, 80, 70))
-        c.text((x + 56, ym + 1), name, nf, L.WHITE, "lm")
-        xr = x + 56 + c.width(name, nf) + 7
+        c.text((x + NX, ym + 1), name, nf, L.WHITE, "lm")
+        xr = x + NX + c.width(name, nf) + 7
         c.text((xr, ym + 1.5), rec, L.font(500, 12), L.DIM, "lm")
         if pb:
             c.tag(xr + c.width(rec, L.font(500, 12)) + 7, ym, "PB", "pb", 9)
