@@ -32,6 +32,7 @@ Read before changing things:
 | `src/cfp_card.py` | The weekly "TrueCFB vs the CFP ranking" card and post |
 | `src/top25_card.py`, `src/bracket_card.py` | The weekly Live Leaderboard (Top 25) card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
 | `src/bubble_cards.py` | Playoff-bubble cards (face-off, Record vs Strength), drawn by hand |
+| `src/best_wins_card.py` | Best wins of the season (top 25 Game Ratings in a win), drawn by hand |
 | `src/fetch_lines.py`, `src/build_bracket.py` | Betting lines from CFBD (display only); the site's `/bracket` page data (`site/bracket.json`, `site/bracket.png`) |
 | `src/bot_drafts.py`, `src/bot_post.py` | X bot: drafts to Telegram, posting |
 | `src/reply_bot.py`, `reply_agent.py`, `reply_facts.py`, `reply_book.py`, `reply_whatif.py`, `reply_model.py` | Reply bot (`docs/REPLY-BOT.md`): the model (Grok by default) answers any college football question, looking up the engine's numbers as it needs them (what-ifs re-run the engine from `site/whatif.json`); code checks every number |

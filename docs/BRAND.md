@@ -102,3 +102,7 @@ Two cards for the argument over the last playoff spots, drawn by `src/bubble_car
 - **Record vs Strength** (Dan's title): the AP top 25 placed by the TrueCFB numbers, strength of schedule (average opponent strength, across) and record (win/loss + margin, up), each shown by its logo alone, with no name or rank (Dan, 29 Nov 2026). Diagonal lines are TrueCFB Team Ratings (a rating is the two added, plus a small venue part). The chart fills the card; no side panel (Dan, 29 Nov 2026).
 - A three-rankings slope chart was tried and dropped (Dan: not interesting).
 
+## Best wins card (X post, 29 Nov 2026)
+
+`src/best_wins_card.py` (by hand for now; Dan's idea, after a bar chart of winners by resume value): the season's 25 highest Game Ratings in a win over an FBS team, one bar each, best first. Every bar starts at 70, the Game Rating of a plain win, and the axis says so ("a win starts at 70"); the header gives the math (70 for a win + Opp. strength + Margin + Venue). The bar is in the winner's color with its logo on top and the Game Rating above; under the line, the score, at or vs, and the logo of the team beaten. Equal published Game Ratings share a rank. The opponent's strength is its Team Rating now, as on the team pages, so a win's Game Rating moves with the opponent's season.
+
