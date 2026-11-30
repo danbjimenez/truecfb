@@ -35,7 +35,7 @@ The site follows the TrueCFB brand rules:
 - **Blind to the jersey, in the math.** Nothing but results goes into a rating. Graphics may show team colors and logos; they never feed a number.
 - **The name is TrueCFB.** Capital T, lowercase r, u, e, capital CFB. Never in all capitals, including inside a heading.
 - **Rating, not score.** TrueCFB's numbers are a Game Rating, a Team Rating, a Conference Rating or a Matchup Rating. "Score" only ever means the points on the scoreboard.
-- **Blue means higher than the comparison and orange means lower.** Never red or green as a verdict.
+- **Blue means higher than the comparison and orange means lower.** Never red as a verdict. Purple (best of everyone) and green (a team's personal best) follow F1 timing and always carry a tag; see `docs/BRAND.md`.
 - **Both themes.** Check the page in light and dark.
 - **Phone first.** Check it at phone width. A wide table scrolls inside its frame; the page does not.
 

@@ -26,7 +26,8 @@ The full design system (colors, type, components, wordmark files) lives in a Cla
 
 - Barlow Condensed (display) and IBM Plex Sans (body). Field green (#1f6b45) header band; light theme by default.
 - **Team logos and colors are free to use** (Dan, 29 Nov 2026): "blind to the jersey" describes the math (nothing but results goes into a rating), not the look. Cards and the site may show logos and team colors wherever they help fans find their team. Team colors come from `data/team_colors.json`, darkened where text or a background needs contrast. A team color never means better or worse.
-- **Blue means higher than the comparison, orange means lower.** Never red or green as a verdict.
+- **Blue means higher than the comparison, orange means lower.** Never red as a verdict.
+- **Purple and green work like F1 timing** (Dan, 29 Nov 2026). Purple is the best of everyone: the week's fastest lap (best Game Rating), a season best. Green is a team's own personal best: a new season-high position, Team Rating or Game Rating. Purple beats green. Every purple or green mark carries its tag (FASTEST, PB), so color is never the only signal; green and orange can look alike to color-blind readers.
 - **Better and worse, one standard** (also in the design system, "Better and worse"):
   - Color the number, never its label or the team name. `up` #1d5fa8 is higher or better, `down` #b0561a is lower or worse; equal is "=" in muted. For ranks a smaller number is higher.
   - Every change also carries a sign or an arrow (+1.2, −1.3, ▲3, ▼5); color is never the only signal.
