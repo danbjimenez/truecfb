@@ -16763,10 +16763,10 @@
  },
  "2026013": {
   "kind": "top25",
-  "post": "Week 13 Rankings are live!\n\nLosers:\n- Oregon 12th ➡️ 21st\n- UCLA 8th ➡️ 13th\n- Louisville 21st ➡️ 25th\n\nWinners:\n- USC 22nd ➡️ 15th\n- Auburn 26th ➡️ 22nd\n- Iowa & Arizona both +3 spots\n\nCategory Kings 👑\nRecord: Utah\nOpponent Strength: Texas\nMargin of Victory: Georgia\n\n#CFP #CFB #CFBPlayoff",
-  "length": 301,
-  "alt": "TrueCFB Top 25, 2026, games through week 13, Team Rating and move since last week: 1 Georgia 75.9 (=); 2 Texas 75.7 (=); 3 Utah 75.0 (=); 4 Notre Dame 73.7 (up 1); 5 Miami 72.8 (down 1); 6 Tennessee 70.6 (up 1); 7 Wake Forest 70.3 (up 2); 8 Texas Tech 68.7 (up 2); 9 Alabama 68.4 (down 3); 10 BYU 67.8 (up 1); 11 Indiana 66.3 (up 2); 12 Iowa 66.1 (up 3); 13 UCLA 65.8 (down 5); 14 Florida 65.7 (=); 15 USC 65.4 (up 7); 16 Oklahoma 65.3 (up 1); 17 Ole Miss 65.1 (down 1); 18 Houston 64.3 (=); 19 Ohio State 64.0 (up 1); 20 LSU 64.0 (down 1); 21 Oregon 63.7 (down 9); 22 Auburn 63.7 (up 4); 23 Kentucky 63.0 (=); 24 Arizona 61.8 (up 3); 25 Louisville 60.8 (down 4). Each Team Rating is the season average of Win/Loss (70 a win, 30 a loss) + opponent strength + margin + venue: Georgia 66.7 +3.6 +6.4 −0.8; Texas 63.3 +9.8 +3.4 −0.8; Utah 70.0 +0.7 +4.7 −0.5; Notre Dame 66.7 +1.5 +6.0 −0.5; Miami 66.7 +1.5 +5.1 −0.5. Out: Missouri (was 24), Boise State (was 25).",
-  "post_short": "Week 13 Rankings are live!\n\nLosers:\n- Oregon 12th ➡️ 21st\n- UCLA 8th ➡️ 13th\n- Louisville 21st ➡️ 25th\n\nWinners:\n- USC 22nd ➡️ 15th\n- Auburn 26th ➡️ 22nd\n- Iowa & Arizona both +3 spots\n\n#CFP #CFB #CFBPlayoff",
+  "post": "Week 13 Leaderboard is live!\n\nLosers:\n- Oregon P12 ➡️ P21\n- UCLA P8 ➡️ P13\n- Louisville P21 ➡️ P25\n\nWinners:\n- USC P22 ➡️ P15\n- Auburn P26 ➡️ P22\n- Iowa & Arizona both +3 spots\n\nCategory Kings 👑\nRecord: Utah\nOpponent Strength: Texas\nMargin of Victory: Georgia\n\n#CFP #CFB #CFBPlayoff",
+  "length": 293,
+  "alt": "TrueCFB Live Leaderboard, top 25, 2026, games through week 13, Team Rating and move since last week: P1 Georgia 75.9 (=); P2 Texas 75.7 (=); P3 Utah 75.0 (=); P4 Notre Dame 73.7 (up 1); P5 Miami 72.8 (down 1); P6 Tennessee 70.6 (up 1); P7 Wake Forest 70.3 (up 2); P8 Texas Tech 68.7 (up 2); P9 Alabama 68.4 (down 3); P10 BYU 67.8 (up 1); P11 Indiana 66.3 (up 2); P12 Iowa 66.1 (up 3); P13 UCLA 65.8 (down 5); P14 Florida 65.7 (=); P15 USC 65.4 (up 7); P16 Oklahoma 65.3 (up 1); P17 Ole Miss 65.1 (down 1); P18 Houston 64.3 (=); P19 Ohio State 64.0 (up 1); P20 LSU 64.0 (down 1); P21 Oregon 63.7 (down 9); P22 Auburn 63.7 (up 4); P23 Kentucky 63.0 (=); P24 Arizona 61.8 (up 3); P25 Louisville 60.8 (down 4). Each Team Rating is the season average of Win/Loss (70 a win, 30 a loss) + opponent strength + margin + venue: Georgia 66.7 +3.6 +6.4 −0.8; Texas 63.3 +9.8 +3.4 −0.8; Utah 70.0 +0.7 +4.7 −0.5; Notre Dame 66.7 +1.5 +6.0 −0.5; Miami 66.7 +1.5 +5.1 −0.5. Out: Missouri (was 24), Boise State (was ",
+  "post_short": "Week 13 Leaderboard is live!\n\nLosers:\n- Oregon P12 ➡️ P21\n- UCLA P8 ➡️ P13\n- Louisville P21 ➡️ P25\n\nWinners:\n- USC P22 ➡️ P15\n- Auburn P26 ➡️ P22\n- Iowa & Arizona both +3 spots\n\n#CFP #CFB #CFBPlayoff",
   "label": "Top 25, games through week 13",
   "top25": {
    "season": 2026,
@@ -16781,6 +16781,7 @@
      "wins": 11,
      "losses": 1,
      "was": 1,
+     "best": 1,
      "parts": {
       "result": 66.67,
       "strength": 3.56,
@@ -16795,6 +16796,7 @@
      "wins": 10,
      "losses": 2,
      "was": 2,
+     "best": 1,
      "parts": {
       "result": 63.33,
       "strength": 9.78,
@@ -16809,6 +16811,7 @@
      "wins": 12,
      "losses": 0,
      "was": 3,
+     "best": 3,
      "parts": {
       "result": 70.0,
       "strength": 0.74,
@@ -16823,6 +16826,7 @@
      "wins": 11,
      "losses": 1,
      "was": 5,
+     "best": 2,
      "parts": {
       "result": 66.67,
       "strength": 1.48,
@@ -16837,6 +16841,7 @@
      "wins": 11,
      "losses": 1,
      "was": 4,
+     "best": 1,
      "parts": {
       "result": 66.67,
       "strength": 1.53,
@@ -16851,6 +16856,7 @@
      "wins": 10,
      "losses": 2,
      "was": 7,
+     "best": 7,
      "parts": {
       "result": 63.33,
       "strength": 3.74,
@@ -16865,6 +16871,7 @@
      "wins": 11,
      "losses": 1,
      "was": 9,
+     "best": 9,
      "parts": {
       "result": 66.67,
       "strength": -2.14,
@@ -16879,6 +16886,7 @@
      "wins": 11,
      "losses": 1,
      "was": 10,
+     "best": 8,
      "parts": {
       "result": 66.67,
       "strength": -1.12,
@@ -16893,6 +16901,7 @@
      "wins": 9,
      "losses": 3,
      "was": 6,
+     "best": 1,
      "parts": {
       "result": 60.0,
       "strength": 4.74,
@@ -16907,6 +16916,7 @@
      "wins": 10,
      "losses": 2,
      "was": 11,
+     "best": 3,
      "parts": {
       "result": 63.33,
       "strength": 2.08,
@@ -16921,6 +16931,7 @@
      "wins": 10,
      "losses": 2,
      "was": 13,
+     "best": 8,
      "parts": {
       "result": 63.33,
       "strength": -0.26,
@@ -16935,6 +16946,7 @@
      "wins": 10,
      "losses": 2,
      "was": 15,
+     "best": 11,
      "parts": {
       "result": 63.33,
       "strength": -0.63,
@@ -16949,6 +16961,7 @@
      "wins": 10,
      "losses": 2,
      "was": 8,
+     "best": 1,
      "parts": {
       "result": 63.33,
       "strength": 0.17,
@@ -16963,6 +16976,7 @@
      "wins": 8,
      "losses": 4,
      "was": 14,
+     "best": 2,
      "parts": {
       "result": 56.67,
       "strength": 8.04,
@@ -16977,6 +16991,7 @@
      "wins": 9,
      "losses": 3,
      "was": 22,
+     "best": 1,
      "parts": {
       "result": 60.0,
       "strength": 3.57,
@@ -16991,6 +17006,7 @@
      "wins": 8,
      "losses": 4,
      "was": 17,
+     "best": 7,
      "parts": {
       "result": 56.67,
       "strength": 7.88,
@@ -17005,6 +17021,7 @@
      "wins": 8,
      "losses": 4,
      "was": 16,
+     "best": 6,
      "parts": {
       "result": 56.67,
       "strength": 6.53,
@@ -17019,6 +17036,7 @@
      "wins": 9,
      "losses": 3,
      "was": 18,
+     "best": 11,
      "parts": {
       "result": 60.0,
       "strength": 2.41,
@@ -17033,6 +17051,7 @@
      "wins": 8,
      "losses": 4,
      "was": 20,
+     "best": 5,
      "parts": {
       "result": 56.67,
       "strength": 4.27,
@@ -17047,6 +17066,7 @@
      "wins": 7,
      "losses": 5,
      "was": 19,
+     "best": 3,
      "parts": {
       "result": 53.33,
       "strength": 7.7,
@@ -17061,6 +17081,7 @@
      "wins": 8,
      "losses": 4,
      "was": 12,
+     "best": 10,
      "parts": {
       "result": 56.67,
       "strength": 5.02,
@@ -17075,6 +17096,7 @@
      "wins": 8,
      "losses": 4,
      "was": 26,
+     "best": 13,
      "parts": {
       "result": 56.67,
       "strength": 5.96,
@@ -17089,6 +17111,7 @@
      "wins": 8,
      "losses": 4,
      "was": 23,
+     "best": 7,
      "parts": {
       "result": 56.67,
       "strength": 6.46,
@@ -17103,6 +17126,7 @@
      "wins": 9,
      "losses": 3,
      "was": 27,
+     "best": 23,
      "parts": {
       "result": 60.0,
       "strength": -0.95,
@@ -17117,6 +17141,7 @@
      "wins": 8,
      "losses": 4,
      "was": 21,
+     "best": 21,
      "parts": {
       "result": 56.67,
       "strength": 1.06,
@@ -17136,9 +17161,18 @@
      "was": 25,
      "rank": 26
     }
-   ]
+   ],
+   "best_game": {
+    "team": "USC",
+    "opp": "UCLA",
+    "site": "A",
+    "pf": 45,
+    "pa": 10,
+    "ot": false,
+    "gr": 97.5
+   }
   },
-  "created": "2026-11-29T18:46:01Z"
+  "created": "2026-11-30T04:57:07Z"
  },
  "20260013": {
   "kind": "bracket",
@@ -17705,5 +17739,14 @@
   },
   "length": 241,
   "created": "2026-11-29T19:53:45Z"
+ },
+ "2026113001": {
+  "kind": "note",
+  "post": "TrueCFB is college football's live leaderboard.\n\nEvery FBS team, re-rated after every final, by one public formula. Results only: no polls, no committee, no reputation.\n\nEvery team is measured by its gap to P1.\n\nBuilt by a former NASCAR race engineer.\n\n#CFB #CollegeFootball",
+  "length": 274,
+  "alt": "TrueCFB is college football's live leaderboard.\n\nEvery FBS team, re-rated after every final, by one public formula. Results only: no polls, no committee, no reputation.\n\nEvery team is measured by its gap to P1.\n\nBuilt by a former NASCAR race engineer.\n\n#CFB #CollegeFootball",
+  "image": "assets/brand/x-header.png",
+  "label": "Note",
+  "created": "2026-11-30T04:57:06Z"
  }
 }
