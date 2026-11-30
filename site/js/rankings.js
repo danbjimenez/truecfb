@@ -30,15 +30,21 @@
     return '<span class="gap ' + cls + '">' + (d > 0 ? "\u25b2" + d : d < 0 ? "\u25bc" + (-d) : "=") + "</span>";
   }
   // r = [rank, team, rating, wins, losses, CFP rank, AP rank, win/loss, opponent strength, margin, venue]
-  function row(r, y, s, isCurrent, before){
+  // The gap to P1: "Leader" for P1, else "−0.2" (as src/build_pages.py prints it)
+  function gapCell(rating, lead){
+    if(lead == null) return "";
+    const g = Math.round((lead - rating) * 10) / 10;
+    return g <= 0 ? '<span class="lead">Leader</span>' : "\u2212" + g.toFixed(1);
+  }
+  function row(r, y, s, isCurrent, before, lead){
     // A poll that was published shows a rank or NR; one that was not published leaves the cell empty.
     // Below the top 25, NR would be on almost every row, so only ranked teams are marked there.
     const cell = (has, theirs) => !has ? "" : theirs ? pollCell(r[0], theirs) : r[0] <= 25 ? '<span class="nr">NR</span>' : "";
     const p = r.length > 7 ? r.slice(7, 11) : [null, null, null, null], has = p[0] != null;
     const line = has ? '<span class="mline">' + part(p[0]) + " " + part(p[1], true) + " " + part(p[2], true) + " " + part(p[3], true) + "</span>" : "";
-    return '<tr><td class="rk">' + r[0] + "</td><td>" + teamLink(r[1], isCurrent ? null : y) + '<span class="rec">' + r[3] + "-" + r[4] + "</span>" + line +
+    return '<tr><td class="rk">P' + r[0] + "</td><td>" + teamLink(r[1], isCurrent ? null : y) + '<span class="rec">' + r[3] + "-" + r[4] + "</span>" + line +
       "</td>" + p.map((x, i) => '<td class="pt">' + part(x, i > 0) + "</td>").join("") +
-      '<td class="rt">' + (has ? '<span class="eq">=</span>' : "") + r[2].toFixed(1) + '</td><td class="mv">' + (before ? rankMove(r[0], before[r[1]]) : "") +
+      '<td class="rt">' + (has ? '<span class="eq">=</span>' : "") + r[2].toFixed(1) + '</td><td class="gp">' + gapCell(r[2], lead) + '</td><td class="mv">' + (before ? rankMove(r[0], before[r[1]]) : "") +
       "</td><td>" + cell(s.cfp, r[5]) + "</td><td>" + cell(s.ap, r[6]) + "</td></tr>";
   }
   // The chart under the table: how this top 25 moved through the season, up to the point picked above.
@@ -108,11 +114,12 @@
       const rows = all[id] || [], snaps = snapsOf(y), i = snaps.findIndex(x => x.id === id);
       let before = null;
       if(i > 0){ before = {}; (all[snaps[i - 1].id] || []).forEach(r => { before[r[1]] = r[0]; }); }
-      $("rows").innerHTML = (showAll ? rows : rows.slice(0, 25)).map(r => row(r, y, s, isCurrent, before)).join("") ||
-        '<tr><td colspan="10">No ranking for this point in the season.</td></tr>';
+      const lead = rows.length ? rows[0][2] : null;
+      $("rows").innerHTML = (showAll ? rows : rows.slice(0, 25)).map(r => row(r, y, s, isCurrent, before, lead)).join("") ||
+        '<tr><td colspan="11">No ranking for this point in the season.</td></tr>';
       drawTrack(all, y, id, isCurrent);
     }).catch(() => {
-      $("rows").innerHTML = '<tr><td colspan="10">The ranking did not load. Reload the page to try again.</td></tr>';
+      $("rows").innerHTML = '<tr><td colspan="11">The ranking did not load. Reload the page to try again.</td></tr>';
     });
   }
   function setShow(all){
@@ -131,6 +138,6 @@
     $("snap").addEventListener("change", render);
     document.querySelectorAll("#show button").forEach(b => b.addEventListener("click", () => { setShow(b.dataset.v === "all"); render(); }));
   }).catch(() => {
-    $("rows").innerHTML = '<tr><td colspan="10">The ranking data did not load. Reload the page to try again.</td></tr>';
+    $("rows").innerHTML = '<tr><td colspan="11">The ranking data did not load. Reload the page to try again.</td></tr>';
   });
 })();

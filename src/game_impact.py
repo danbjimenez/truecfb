@@ -82,6 +82,11 @@ def impact(asof, game_id, F, V, teams):
 
     gd = det[det.game_id == game_id]
     winner = r.home if r.margin_home > 0 else r.away
+    # Display only (the racing look, 29 Nov 2026): P1 after this game, for each team's gap, and the bests a
+    # Game Rating is measured against (at today's ratings), for the BEST and PB tags.
+    lead = E.by_rating(after_tab)[0]
+    fbs_games = det[det.opp != "FCS"]
+    season_best = round(float(fbs_games[fbs_games.margin > 0].game_rating.max()), 1) if len(fbs_games) else None
     sides = []
     for team, fbs, pts, opp_pts in ((r.home, r.home_fbs, r.home_pts, r.away_pts),
                                     (r.away, r.away_fbs, r.away_pts, r.home_pts)):
@@ -98,6 +103,10 @@ def impact(asof, game_id, F, V, teams):
                          "rating_before": round(b, 1), "rating_after": round(a, 1), "change": round(a - b, 1),
                          "rank_before": rk_b[team], "rank_after": rk_a[team],
                          "bonus": round(a - 50.0, 1)})
+            own = fbs_games[fbs_games.team == team].game_rating
+            gr1 = round(float(line.game_rating), 1)
+            side["season_best"] = bool(line.margin > 0 and line.opp != "FCS" and season_best is not None and gr1 >= season_best)
+            side["team_best"] = bool(line.opp != "FCS" and len(own) > 1 and gr1 >= round(float(own.max()), 1))
         else:
             side.update({"rating": E.FCS_RATING, "bonus": E.FCS_RATING - 50.0})
         sides.append(side)
@@ -142,6 +151,7 @@ def impact(asof, game_id, F, V, teams):
         "season_type": r.season_type, "note": None if pd.isna(r.note) else str(r.note),
         "overtime": bool(r.ot), "neutral": bool(r.neutral),
         "matchup_rating": round(matchup), "matchup_pct": matchup_pct, "winner": winner, "teams": sides,
+        "leader": {"team": lead, "rating": round(float(after_tab.rating[lead]), 1)},
         "ripple": {
             "past_opponents_gained": [entry(t) for t in po.sort_values(ascending=False).index[:RIPPLE_SHOWN] if po[t] > 0],
             "past_opponents_lost": [entry(t) for t in po.sort_values().index[:RIPPLE_SHOWN] if po[t] < 0],
