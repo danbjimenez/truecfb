@@ -1,9 +1,9 @@
 """TrueCFB brand images in the racing look (src/look.py, docs/BRAND.md "Mark"), drawn from code so they stay in step.
 
   assets/brand/avatar.png       400 x 400  the X avatar: "True" over "CFB" (CFB on the red angled tab), on carbon
-  assets/brand/x-header.png    1500 x 500  the X header: a four-cornered track around the line, the top 12 on it
-                                           as cars (logos) spaced by their gap to P1
-  assets/brand/avatar-track.png 400 x 400  the avatar on a circle track, the top 12 around it
+  assets/brand/x-header.png    1500 x 500  the X header: a four-cornered track around the line, the top 25 on it
+                                           as cars (logos) spaced by their gap to P1, counterclockwise
+  assets/brand/avatar-track.png 400 x 400  the avatar on a circle track, the top 25 around it
   site/favicon.png               64 x 64   the avatar, small
   site/apple-touch-icon.png     180 x 180
   site/og.png                  1200 x 630  the share image for pages without their own
@@ -111,47 +111,72 @@ def at(path, s):
     return path[lo][1], path[lo][2]
 
 
-def x_header(site_dir, w=1500, h=500, n=12):
-    """The X header (Dan, 30 Nov 2026): a four-cornered track around the line, the current top 12 on it as
-    cars (their logos), spaced by their gap to P1, the way racing graphics show intervals. P1 runs down the right
-    side; the field trails back over the top. Everything sits inside the area X's phone app shows."""
+def normal_at(path, s, eps=6.0):
+    """The unit normal pointing to the inside of a clockwise path at distance s."""
+    import math
+    (xa, ya), (xb, yb) = at(path, s - eps), at(path, s + eps)
+    dx, dy = xb - xa, yb - ya
+    n = math.hypot(dx, dy) or 1.0
+    return -dy / n, dx / n          # clockwise on screen (y down): rotating the direction by -90° points inward
+
+
+def lanes(spots, d):
+    """Cars closer than a car's width run side by side, three wide in a pack: middle, outside, inside."""
+    out, last, run = [], None, 0
+    for s in spots:
+        run = run + 1 if last is not None and abs(s - last) < d * 0.8 else 0
+        out.append((s, (0, -1, 1)[run % 3]))
+        last = s
+    return out
+
+
+def x_header(site_dir, w=1500, h=500, n=25):
+    """The X header (Dan, 30 Nov 2026): a four-cornered track around the line, the current top 25 on it as cars
+    (their logos), spaced by their gap to P1, running counterclockwise as ovals do. P1 is on the left side heading
+    into turn 1 with open track ahead; the open stretch sits where the avatar covers the header. Close cars run
+    side by side. Everything sits inside the area X's phone app shows."""
     k = 2
     img = Image.new("RGB", (w * k, h * k), L.CARBON)
     d = ImageDraw.Draw(img)
     # Narrow and low enough to clear the phone's status bar, its back and search buttons, and the avatar
     x0, y0, x1, y1, r = 330 * k, 146 * k, 1170 * k, 436 * k, 104 * k
     path = oval(x0, y0, x1, y1, r)
-    bw = 19 * k
+    bw = 22 * k
     d.rounded_rectangle([x0 - bw, y0 - bw, x1 + bw, y1 + bw], radius=r + bw, fill="#262631")
     d.rounded_rectangle([x0 + bw, y0 + bw, x1 - bw, y1 - bw], radius=r - bw, fill=L.CARBON)
     d.rounded_rectangle([x0, y0, x1, y1], radius=r, outline=L.LINE, width=2 * k)
     cx = w * k / 2
-    big = L.font(900, 54 * k / L.S, 125)
     big = L.font(900, 48 * k / L.S, 125)
     d.text((cx, 258 * k), "College football's", font=big, fill=L.WHITE, anchor="ms")
     d.text((cx, 316 * k), "live leaderboard", font=big, fill=L.WHITE, anchor="ms")
     d.text((cx, 356 * k), "Every FBS team re-rated after every final.", font=L.font(500, 19 * k / L.S), fill=L.DIM, anchor="ms")
-    # The field: P1 low on the right side, the rest behind it by their gaps, back over the top straight
+    # Distances along the clockwise path; counterclockwise travel means the cars behind P1 sit at larger s.
+    straight, side_len, turn = (x1 - x0) - 2 * r, (y1 - y0) - 2 * r, 3.1416 * r / 2
+    total = path[-1][0]
+    s_left_mid = 2 * straight + side_len + 3 * turn + side_len * 0.5            # P1: halfway down the left side
+    empty = straight * 0.5 + turn + side_len * 0.5                              # open track ahead of P1
     teams = field(site_dir, n)
-    straight = (x1 - x0) - 2 * r
-    s_lead = straight + 3.1416 * r / 2 + ((y1 - y0) - 2 * r) * 0.9
-    per = (s_lead - 0.05 * straight) / max(g for _, g in teams)
-    dd = 42 * k
-    for team, g in reversed(teams):
-        x, y = at(path, s_lead - g * per)
-        car(img, team, x, y, dd)
-    lx, ly = at(path, s_lead)
-    f = L.font(800, 14 * k / L.S)
+    per = (total - empty) / max(g for _, g in teams)
+    dd, off = 29 * k, 19 * k
+    spots = [s_left_mid + g * per for _, g in teams]
+    placed = lanes(spots, dd)
+    for (team, g), (sp, lane) in reversed(list(zip(teams, placed))):
+        x, y = at(path, sp)
+        nx, ny = normal_at(path, sp)
+        car(img, team, x + nx * off * lane, y + ny * off * lane, dd)
+    lx, ly = at(path, s_left_mid)
+    f = L.font(800, 13 * k / L.S)
     tw = d.textlength("P1", font=f)
-    d.rectangle([lx - dd / 2 - 14 * k - tw - 12 * k, ly - 12 * k, lx - dd / 2 - 14 * k, ly + 12 * k], fill=L.RED)
-    d.text((lx - dd / 2 - 14 * k - tw / 2 - 6 * k, ly + 1 * k), "P1", font=f, fill=L.WHITE, anchor="mm")
+    tx = lx + dd / 2 + 26 * k
+    d.rectangle([tx, ly - 11 * k, tx + tw + 12 * k, ly + 11 * k], fill=L.RED)
+    d.text((tx + 6 * k + tw / 2, ly + 1 * k), "P1", font=f, fill=L.WHITE, anchor="mm")
     d.rectangle([0, h * k - 8 * k, w * k, h * k], fill=L.RED)
     return img.resize((w, h), Image.LANCZOS)
 
 
-def avatar_track(site_dir, size=400, n=12):
-    """The avatar on a circle track (Dan, 30 Nov 2026): True over CFB in the middle, the top 12 around it as
-    cars spaced by their gap to P1, the way F1 shows intervals on a circle instead of a track map."""
+def avatar_track(site_dir, size=400, n=25):
+    """The avatar on a circle track (Dan, 30 Nov 2026): True over CFB in the middle, the top 25 around it as cars
+    spaced by their gap to P1, counterclockwise, the way F1 shows intervals on a circle instead of a track map."""
     import math
     k = 4
     N = size * k
@@ -160,15 +185,19 @@ def avatar_track(site_dir, size=400, n=12):
     c, R = N / 2, N * 0.395
     m = mark(int(size * 0.56)).resize((int(N * 0.56), int(N * 0.56)), Image.LANCZOS)
     img.paste(m, (int(c - m.width / 2), int(c - m.height / 2)))
-    bw = N * 0.03
+    bw = N * 0.035
     d.ellipse([c - R - bw, c - R - bw, c + R + bw, c + R + bw], outline="#262631", width=int(2 * bw))
     d.ellipse([c - R, c - R, c + R, c + R], outline=L.LINE, width=k)
     teams = field(site_dir, n)
-    lead_a = -60                      # P1 at about two o'clock, heading clockwise
-    per = 200 / max(g for _, g in teams)        # the field trails back over 200 degrees
-    for team, g in reversed(teams):
-        a = math.radians(lead_a - g * per)
-        car(img, team, c + R * math.cos(a), c + R * math.sin(a), N * 0.105)
+    dd = N * 0.078
+    lead = 200.0                      # P1 at about eight o'clock, heading counterclockwise (screen angles, y down)
+    per = 300 / max(g for _, g in teams)          # the field trails back over 300 degrees
+    arc = [(lead + g * per) for _, g in teams]    # behind P1: clockwise on screen (y down), so a larger angle
+    placed = lanes([math.radians(a) * R for a in arc], dd)
+    for (team, g), a, (_, lane) in reversed(list(zip(teams, arc, placed))):
+        t = math.radians(a)
+        rr = R + lane * dd * 0.55
+        car(img, team, c + rr * math.cos(t), c + rr * math.sin(t), dd)
     return img.resize((size, size), Image.LANCZOS)
 
 
