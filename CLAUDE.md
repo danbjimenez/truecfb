@@ -1,6 +1,6 @@
 # TrueCFB: working notes for Claude
 
-TrueCFB is Dan Jimenez's open-source college football ranking: every FBS team rated on results alone, with a public, deterministic formula (2026.4, 29 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
+TrueCFB is Dan Jimenez's open-source college football ranking, positioned as college football's live leaderboard: every FBS team rated on results alone, with a public, deterministic formula (2026.4, 29 Nov 2026; versions are year.release, and 2026.1 was released as v1.0 on 21 Nov 2026). Live at truecfb.com, posts as @truecfb on X. This repo is the whole project: formula, site, data jobs and the X bot.
 
 Read before changing things:
 - `README.md`: the rules, exact definitions, anchor games, how to run it.
@@ -27,9 +27,10 @@ Read before changing things:
 | `src/build_pages.py`, `src/templates/team.html` | Called by `run_all.py`: team pages (`site/team/<slug>.html`), the parts of `index.html` and `team.html` between `<!--gen:...-->` markers, `rankings.json`, `llms.txt`, `sitemap.xml` |
 | `src/fetch_polls.py`, `src/fetch_colors.py` | AP/CFP polls and team colors (display only) |
 | `src/game_impact.py` | What one game changed; post text |
-| `src/card.py` | The 1200 × 675 result card |
+| `src/look.py`, `src/brand_assets.py` | The racing look (Saira, carbon, red frame) shared by the redrawn cards; the avatar, X header, favicon and share image |
+| `src/card.py` | The 1200 × 675 Final (result) card; its old color tokens still serve the cards not yet redrawn |
 | `src/cfp_card.py` | The weekly "TrueCFB vs the CFP ranking" card and post |
-| `src/top25_card.py`, `src/bracket_card.py` | The weekly Top 25 card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
+| `src/top25_card.py`, `src/bracket_card.py` | The weekly Live Leaderboard (Top 25) card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
 | `src/bubble_cards.py` | Playoff-bubble cards (face-off, Record vs Strength), drawn by hand |
 | `src/fetch_lines.py`, `src/build_bracket.py` | Betting lines from CFBD (display only); the site's `/bracket` page data (`site/bracket.json`, `site/bracket.png`) |
 | `src/bot_drafts.py`, `src/bot_post.py` | X bot: drafts to Telegram, posting |
