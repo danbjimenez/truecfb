@@ -22,7 +22,7 @@ BASE = {"game_id": 1, "season": 2026, "week": 13, "day": "2026-11-27", "season_t
 
 def check(res):
     img = C.render(res)
-    assert img.size == (1200, 675)
+    assert img.size == (1920, 2400)
 
 
 def test_regular():

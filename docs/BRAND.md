@@ -49,11 +49,12 @@ The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, 
   - **Compared value:** two numbers head to head (a game's two Game Ratings, a new rank) take `up`/`down` themselves, display font at 700.
   - **Before → after:** old value muted, muted arrow, new value in ink at 700; a change chip sits between the old value and the arrow (56.5 −1.3 → 55.2).
   - Display type stops at 700. Cards use the design system's share-card sizes (about 3× the site); nothing that must be read goes below 16px on a 1200 × 675 card.
+- **Every card posted to X is 4:5** (Dan, 30 Nov 2026: made to look best expanded on a phone, where a tall card fills the screen's width and shows about twice the area of a 16:9 one): 1920 × 2400, a 960 × 1200 layout at 2× (`look.TALL`). Lists run as one column of rows; panels sit side by side under the headline. The bubble cards (drawn by hand) are still 16:9.
 - Text runs the full width of its panel or column (no 65-character cap).
 
 ## Final card (X posts; the result card)
 
-1200 × 675, drawn by `src/card.py` from the game's `game_impact` result (redesigned 29 Nov 2026 in the racing look):
+1920 × 2400 (4:5 since 30 Nov 2026), drawn by `src/card.py` from the game's `game_impact` result (redesigned 29 Nov 2026 in the racing look). Top to bottom: the two teams, "How each Game Rating adds up", and "What moved" in two panels side by side:
 - The red tab with TrueCFB, then "FINAL, SAT NOV 28" ("FINAL (OT)" after overtime).
 - **Two team rows, visitor on top:** the position after the game in a white box (P1's box red; "FCS" for an FCS team), a sliver in the team's color, the logo, the name in capitals with record and Home/Road/Neutral site, the score (the loser's dimmed), and the Game Rating, blue for the higher and orange for the lower. The season's best Game Rating so far is purple with a BEST tag; a team's own best of the season gets a green PB tag.
 - **The math:** for each rated team a strip of its Game Rating's parts (Win 70 or Loss 30, Opp. strength, Margin, Venue; Limit or Postseason on results saved before 2026.3 / 2026.4) and a white box with the total.
@@ -73,18 +74,18 @@ The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, 
 
 ## Live Leaderboard card (X posts; the weekly Top 25)
 
-2400 × 1350, drawn by `src/top25_card.py` when a week's games are all final (redesigned 29 Nov 2026 in the racing look):
+1920 × 2400 (4:5 since 30 Nov 2026), drawn by `src/top25_card.py` when a week's games are all final (redesigned 29 Nov 2026 in the racing look):
 - The red tab with TrueCFB and "LIVE LEADERBOARD, GAMES THROUGH WEEK 13", the headline under it ("GEORGIA STAYS P1", "… TAKES P1").
-- **Top right, two panels:** the Gap from P2 to P1 ("Texas to Georgia 0.2") and the week's best Game Rating in purple with its BEST tag ("USC, 45-10 at UCLA 97.5").
-- **Two towers,** P1 to P13 and P14 to P25. Each row: the position box (P1 red), a team-color sliver, the team's logo on a white disc (read like a car number on a timing tower, Dan, 30 Nov 2026), team in capitals and record, a green PB tag when the team is at its best position of the season, the math (season averages of Win/Loss, Opp. strength, Margin, Venue) in dim type, the Team Rating, the gap to P1 ("LEADER" for P1), and the move (▲ blue, ▼ orange, = dim, NEW).
-- Teams that fell out are listed under the right tower ("OUT: Missouri (was P24)").
+- **Under the headline, two panels side by side:** the Gap from P2 to P1 ("Texas to Georgia 0.2") and the week's best Game Rating in purple with its BEST tag ("USC, 45-10 at UCLA 97.5").
+- **One tower,** P1 to P25. Each row: the position box (P1 red), a team-color sliver, the team's logo on a white disc (read like a car number on a timing tower, Dan, 30 Nov 2026), team in capitals and record, a green PB tag when the team is at its best position of the season, the math (season averages of Win/Loss, Opp. strength, Margin, Venue) in dim type, the Team Rating, the gap to P1 ("LEADER" for P1), and the move (▲ blue, ▼ orange, = dim, NEW).
+- Teams that fell out are listed under the tower ("OUT: Missouri (was P24)").
 - The post keeps Dan's format, with positions as P-numbers ("USC P22 ➡️ P15") and the opener "Week 13 Leaderboard is live!".
 
 ## TrueCFB Projected CFP Bracket card (X posts)
 
-2400 × 1350, drawn by `src/bracket_card.py` late in the season. Racing look since 30 Nov 2026 (it replaced the field-green design of 29 Nov).
+1920 × 2400 (4:5), drawn by `src/bracket_card.py` late in the season. Racing look since 30 Nov 2026 (it replaced the field-green design of 29 Nov). The site's bracket page links it as `/bracket.png`, so its share image is 4:5 too.
 - Red wordmark tab ("Projected CFP Bracket, games through week 13"), the headline "If the CFP used the Leaderboard", and under it, when title games are projected, one dim line saying how ("the higher-rated team wins by the betting spread").
-- **The Gap at the cut line**, top right: how far the first team out trails the last at-large team in ("Iowa to Texas Tech 1.7").
+- **The Gap at the cut line**, a full-width panel under the headline: how far the first team out trails the last at-large team in ("Iowa to Texas Tech 1.7").
 - **First round on the left, quarterfinals on the right**, each team a Leaderboard row: seed in the white box, color sliver, logo, name over record, how it got in ("Projected SEC champion", "At-large", "Notre Dame, top 12") and its TrueCFB position when it differs from the seed (P25), Team Rating at the right. In each first-round pair the visitor (lower seed) is on top and the home team (higher seed) below (Dan's call). Pairs run 12/5, 9/8, 11/6, 10/7; each quarterfinal sits level with its pair (the winner's outlined slot on top, the bye team below), joined by straight gray bracket lines. No Matchup Ratings and no winners filled in: TrueCFB describes, it does not pick.
 - **First two out** (Dan, 29 Nov 2026): two rows of their own under the bracket, set apart, each with a gray "OUT" box.
 - **Projected title games** (Dan, 29 Nov 2026): a title game not yet played counts as a win for the higher-ranked team by the betting spread, and the ratings, records, seeds and first two out on the card are the engine's projection with those results. Footer: the CFP's rules in one line, truecfb.com.
@@ -105,5 +106,5 @@ Two cards for the argument over the last playoff spots, drawn by `src/bubble_car
 
 ## Best wins card (X post, 29 Nov 2026)
 
-`src/best_wins_card.py` (by hand for now; Dan's idea, after a bar chart of winners by resume value): the season's 25 highest Game Ratings in a win over an FBS team, one bar each, best first. Every bar starts at 70, the Game Rating of a plain win, and the axis says so ("a win starts at 70"); the header gives the math (70 for a win + Opp. strength + Margin + Venue). Racing look since 30 Nov 2026: asphalt bars capped in the winner's color with its logo on top and the Game Rating above, the season's best in purple with a BEST block across the top right; under the line, the score, at or vs, and the logo of the team beaten. Equal published Game Ratings share a rank. The opponent's strength is its Team Rating now, as on the team pages, so a win's Game Rating moves with the opponent's season.
+`src/best_wins_card.py` (by hand for now; Dan's idea, after a bar chart of winners by resume value): the season's 25 highest Game Ratings in a win over an FBS team, one bar each, best first. Every bar starts at 70, the Game Rating of a plain win, and the axis says so ("a win starts at 70"); the header gives the math (70 for a win + Opp. strength + Margin + Venue). Racing look and 4:5 since 30 Nov 2026: one row per win (rank box, the winner's sliver, logo and name, the score, at or vs and the team beaten), then a bar from 70 to the Game Rating, capped in the winner's color; the season's best is purple with a BEST panel under the headline. Equal published Game Ratings share a rank. The opponent's strength is its Team Rating now, as on the team pages, so a win's Game Rating moves with the opponent's season.
 

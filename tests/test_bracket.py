@@ -107,7 +107,7 @@ def test_text_and_card():
     assert GI.weighted_length(text) <= 280 and "truecfb.com" not in text
     assert "Byes: 1 S1, 2 S2, 3 B1, 4 Notre Dame" in text and "ratings unchanged" in text
     assert "First two out: S4, S5" in text and "First two out: S4" in BR.alt_text(snap)
-    assert len(BR.alt_text(snap)) <= 1000 and BR.render(snap).size == (2400, 1350)
+    assert len(BR.alt_text(snap)) <= 1000 and BR.render(snap).size == (1920, 2400)
 
 
 def test_draft():
@@ -117,7 +117,7 @@ def test_draft():
     BD.draft_bracket(site, espn, games, "none.json", bot)           # once per week
     assert open(os.path.join(bot, "new.txt")).read().split() == ["20260013"]
     d = json.load(open(os.path.join(bot, "drafts.json")))["20260013"]
-    assert d["kind"] == "bracket" and BD.image(d).size == (2400, 1350) and not BD.auto_ok(d)
+    assert d["kind"] == "bracket" and BD.image(d).size == (1920, 2400) and not BD.auto_ok(d)
 
 
 if __name__ == "__main__":

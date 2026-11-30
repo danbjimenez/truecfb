@@ -47,7 +47,7 @@ def test_snapshot_and_text():
     assert "Category Kings \U0001f451\nRecord: " in text and text.endswith("#CFP #CFB #CFBPlayoff")
     short = T25.post_short(snap)
     assert GI.weighted_length(short) <= 280 and short.endswith("#CFP #CFB #CFBPlayoff")
-    assert T25.render(snap).size == (2400, 1350)
+    assert T25.render(snap).size == (1920, 2400)
     p = snap["teams"][0]["parts"]
     assert (p["result"], p["strength"], p["margin"], p["venue"]) == (70.0, 10.0, 2.5, -3.0)
     assert set(p) == {"result", "strength", "margin", "venue"}
@@ -114,7 +114,7 @@ def test_one_draft_per_week():
     BD.draft_top25(s, bot)
     assert open(os.path.join(bot, "new.txt")).read().split() == ["202613", "2026013"]
     d = json.load(open(os.path.join(bot, "drafts.json")))["2026013"]
-    assert d["kind"] == "top25" and BD.image(d).size == (2400, 1350) and not BD.auto_ok(d)
+    assert d["kind"] == "top25" and BD.image(d).size == (1920, 2400) and not BD.auto_ok(d)
 
 
 if __name__ == "__main__":

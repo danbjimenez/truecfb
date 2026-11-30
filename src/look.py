@@ -5,7 +5,8 @@ for lower, purple (BEST) for the best of everyone and green (PB) for a team's pe
 One type family, Saira, in two widths: wide and heavy for headlines and the wordmark, normal for everything read.
 Team colors and logos mark teams; they never judge them and never feed a number.
 
-Cards are drawn at 2x a 1200 x 675 layout (2400 x 1350), so every coordinate below is in layout pixels.
+Cards are drawn at 2x a layout: 1200 x 675 (2400 x 1350), or TALL, 960 x 1200 (1920 x 2400, 4:5), the size of every card
+posted to X since 30 Nov 2026. Every coordinate below is in layout pixels.
 """
 import json
 import os
@@ -124,7 +125,8 @@ class Card:
     def footer(self, note=LINE_TEXT, y=None, size=14):
         y = self.h - 29 if y is None else y
         self.rect((40, y - 24, self.w - 40, y - 23), LINE)
-        self.text((40, y), note, font(500, size), DIM, "lm")
+        room = self.w - 80 - self.width("truecfb.com", font(700, size + 1)) - 24
+        self.text((40, y), note, self.fit(note, room, 500, size, widths=(100, 92, 84)), DIM, "lm")
         self.text((self.w - 40, y), "truecfb.com", font(700, size + 1), WHITE, "rm")
 
     def pos_box(self, x0, y0, x1, y1, label, p1=False, size=16):

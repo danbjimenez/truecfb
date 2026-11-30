@@ -1,5 +1,5 @@
 """The TrueCFB Projected CFP Bracket: the College Football Playoff's 2026-27 selection rules applied to the TrueCFB ranking,
-drawn as a card (2400 x 1350) with a short post for X.
+drawn as a card (1920 x 2400, 4:5) with a short post for X.
 
 The rules (CFP Management Committee, 23 Jan 2026; still 12 teams):
   - Automatic bids: the ACC, Big 12, Big Ten and SEC champions, wherever they are ranked; the highest-ranked
@@ -302,61 +302,66 @@ def cut_line(snap):
 
 
 def render(snap):
+    """The bracket in 4:5 (960 x 1200 layout, 1920 x 2400; Dan, 30 Nov 2026: made to be read expanded on a phone)."""
     import look as L
-    c = L.Card()
+    c = L.Card(size=L.TALL)
+    Wd = c.w
     s = by_seed(snap)
     colors = snap.get("colors", {})
 
     c.brand_tab(f"Projected CFP Bracket, {when(snap)}")
     text = "IF THE CFP USED THE LEADERBOARD"
-    c.text((40, 96), text, c.fit(text, 560, 900, 30, widths=(125, 112, 100)), L.WHITE, "lm")
+    c.text((40, 108), text, c.fit(text, Wd - 80, 900, 40, widths=(125, 112, 100)), L.WHITE, "lm")
     note = ("Title games projected: the higher-rated team wins by the betting spread" if snap.get("projected")
             else "Unplayed title games go to the higher-ranked team" if snap["assumed"] else "")
     if note:
-        c.text((40, 128), note, L.font(500, 13), L.DIM, "lm")
+        c.text((40, 148), note, c.fit(note, Wd - 80, 500, 17), L.DIM, "lm")
 
-    # Across the top, right: the Gap at the cut line
+    # The Gap at the cut line
     cut = cut_line(snap)
     if cut:
         last_in, first_out = cut
-        x0, x1 = 744, 1160
-        c.rect((x0, 22, x1, 116), L.ASPHALT)
-        c.text((x0 + 16, 42), "THE GAP, FIRST OUT TO LAST IN", L.font(700, 12), L.DIM, "lm")
+        x0, x1 = 40, Wd - 40
+        c.rect((x0, 172, x1, 252), L.ASPHALT)
+        c.text((x0 + 18, 194), "THE GAP, FIRST OUT TO LAST IN", L.font(700, 14), L.DIM, "lm")
         val = L.num(round(last_in["rating"] - first_out["rating"], 1))
-        vf = L.wide(900, 36)
-        c.text((x1 - 14, 88), val, vf, L.WHITE, "rm")
+        vf = L.wide(900, 40)
+        c.text((x1 - 16, 220), val, vf, L.WHITE, "rm")
         line = f"{first_out['team']} to {last_in['team']}"
-        c.text((x0 + 16, 92), line, c.fit(line, x1 - x0 - 46 - c.width(val, vf), 700, 15), L.WHITE, "lm")
+        c.text((x0 + 18, 230), line, c.fit(line, x1 - x0 - 60 - c.width(val, vf), 700, 19), L.WHITE, "lm")
 
-    BAR_L, BAR_R = 40, 560                 # first round
-    Q_L, Q_R = 640, 1160                   # quarterfinals
-    BH, GAP, PAIR_GAP, TOP = 40, 4, 16, 162
-    hf = L.font(700, 10)
-    c.text((BAR_L + 92, TOP - 8), "FIRST ROUND, AT THE HIGHER SEED", hf, L.DIM, "ls")
-    c.text((Q_L + 92, TOP - 8), "QUARTERFINALS", hf, L.DIM, "ls")
-    for r in (BAR_R - 12, Q_R - 12):
-        c.text((r, TOP - 8), "RATING", hf, L.WHITE, "rs")
+    BAR_L, BAR_R = 40, 488                 # first round
+    Q_L, Q_R = 528, Wd - 40                # quarterfinals
+    BH, GAP, PAIR_GAP, TOP = 72, 6, 22, 300
+    hf = L.font(700, 13)
+    c.text((BAR_L + 110, TOP - 10), "FIRST ROUND, AT THE HIGHER SEED", hf, L.DIM, "ls")
+    c.text((Q_L + 110, TOP - 10), "QUARTERFINALS", hf, L.DIM, "ls")
+    for r in (BAR_R - 14, Q_R - 14):
+        c.text((r, TOP - 10), "RATING", hf, L.WHITE, "rs")
 
     def team_row(x0, x1, y0, t, label, box=True):
         """One team: seed box, color sliver, logo, name over record and how it got in, Team Rating."""
         y1, ym = y0 + BH, y0 + BH / 2
         c.rect((x0, y0, x1, y1), L.ROW)
         if box:
-            c.pos_box(x0, y0, x0 + 40, y1, label, size=17)
+            c.pos_box(x0, y0, x0 + 52, y1, label, size=26)
         else:
-            c.rect((x0, y0, x0 + 40, y1), L.LINE)
-            c.text((x0 + 20, ym + 1), label, L.font(800, 11), L.WHITE, "mm")
-        c.rect((x0 + 44, y0 + 5, x0 + 49, y1 - 5), colors.get(t["team"]) or L.team_color(t["team"]))
-        c.logo(t["team"], x0 + 70, ym, 30)
+            c.rect((x0, y0, x0 + 52, y1), L.LINE)
+            c.text((x0 + 26, ym + 1), label, L.font(800, 15), L.WHITE, "mm")
+        c.rect((x0 + 56, y0 + 7, x0 + 62, y1 - 7), colors.get(t["team"]) or L.team_color(t["team"]))
+        c.logo(t["team"], x0 + 84, ym, 40)
         name = t["team"].upper()
-        nf = c.fit(name, x1 - x0 - 98 - 80, 700, 17, widths=(100, 90, 80, 70))
-        c.text((x0 + 92, ym - 7), name, nf, L.WHITE, "lm")
+        rate = f"{t['rating']:.1f}"
+        rf = L.font(800, 25)
+        room = x1 - x0 - 110 - c.width(rate, rf) - 26
+        nf = c.fit(name, room, 700, 23, widths=(100, 90, 80, 70))
+        c.text((x0 + 110, ym - 11), name, nf, L.WHITE, "lm")
         if "seed" in t:
             sub = f"{t['wins']}-{t['losses']} · {t['tag']}" + (f" · P{t['rank']}" if t["rank"] != t["seed"] else "")
         else:
             sub = f"{t['wins']}-{t['losses']} · P{t['rank']}"
-        c.text((x0 + 92, ym + 10), sub, L.font(500, 11), L.DIM, "lm")
-        c.text((x1 - 12, ym + 1), f"{t['rating']:.1f}", L.font(800, 18), L.WHITE, "rm")
+        c.text((x0 + 110, ym + 16), sub, c.fit(sub, room, 500, 15), L.DIM, "lm")
+        c.text((x1 - 14, ym + 1), rate, rf, L.WHITE, "rm")
 
     def wire(points):
         c.d.line([L.P(*p) for p in points], fill=WIRE, width=2 * L.S, joint="curve")
@@ -368,24 +373,25 @@ def render(snap):
         team_row(BAR_L, BAR_R, y1, s[hi], str(hi))          # the home team (higher seed) below
         # Quarterfinal, level with the pair: the first-round winner's slot on top, the bye team below
         c.d.rectangle([*L.P(Q_L, y0), *L.P(Q_R, y0 + BH)], outline=L.LINE, width=L.S)
-        c.text((Q_L + 16, y0 + BH / 2 + 1), f"Winner of {hi}-{lo}", L.font(600, 14), L.DIM, "lm")
+        c.text((Q_L + 18, y0 + BH / 2 + 1), f"Winner of {hi}-{lo}", L.font(600, 18), L.DIM, "lm")
         b = BYE[(hi, lo)]
         team_row(Q_L, Q_R, y1, s[b], str(b))
         ya, yb = y0 + BH / 2, y1 + BH / 2
-        xm = BAR_R + 30
+        xm = (BAR_R + Q_L) / 2
         wire([(BAR_R, ya), (xm, ya)]); wire([(BAR_R, yb), (xm, yb)]); wire([(xm, ya), (xm, yb)])
         wire([(xm, (ya + yb) / 2), (Q_L, (ya + yb) / 2)])
         last = y1 + BH
 
     # The first two out, under the bracket
     if snap.get("first_out"):
-        oy = last + 24
-        ow = (Q_R - BAR_L - 16) / 2
+        oy = last + 30
+        c.text((40, oy), "FIRST TWO OUT", hf, L.DIM, "lm")
+        ow = (Wd - 80 - 12) / 2
         for j, t in enumerate(snap["first_out"]):
-            x0 = BAR_L + j * (ow + 16)
-            team_row(x0, x0 + ow, oy, t, "OUT", box=False)
+            x0 = 40 + j * (ow + 12)
+            team_row(x0, x0 + ow, oy + 14, t, "OUT", box=False)
     c.footer("CFP rules: ACC, Big 12, Big Ten and SEC champions, the best other champion, Notre Dame if top 12, "
-             "then at-large. Top 4 seeds get byes.")
+             "then at-large. Top 4 seeds get byes.", size=15)
     return c.img
 
 
