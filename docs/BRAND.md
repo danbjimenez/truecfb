@@ -75,7 +75,7 @@ The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, 
 2400 × 1350, drawn by `src/top25_card.py` when a week's games are all final (redesigned 29 Nov 2026 in the racing look):
 - The red tab with TrueCFB and "LIVE LEADERBOARD, GAMES THROUGH WEEK 13", the headline under it ("GEORGIA STAYS P1", "… TAKES P1").
 - **Top right, two panels:** the Gap from P2 to P1 ("Texas to Georgia 0.2") and the week's best Game Rating in purple with its BEST tag ("USC, 45-10 at UCLA 97.5").
-- **Two towers,** P1 to P13 and P14 to P25. Each row: the position box (P1 red), a team-color sliver, team in capitals and record, a green PB tag when the team is at its best position of the season, the math (season averages of Win/Loss, Opp. strength, Margin, Venue) in dim type, the Team Rating, the gap to P1 ("LEADER" for P1), and the move (▲ blue, ▼ orange, = dim, NEW).
+- **Two towers,** P1 to P13 and P14 to P25. Each row: the position box (P1 red), a team-color sliver, the team's logo on a white disc (read like a car number on a timing tower, Dan, 30 Nov 2026), team in capitals and record, a green PB tag when the team is at its best position of the season, the math (season averages of Win/Loss, Opp. strength, Margin, Venue) in dim type, the Team Rating, the gap to P1 ("LEADER" for P1), and the move (▲ blue, ▼ orange, = dim, NEW).
 - Teams that fell out are listed under the right tower ("OUT: Missouri (was P24)").
 - The post keeps Dan's format, with positions as P-numbers ("USC P22 ➡️ P15") and the opener "Week 13 Leaderboard is live!".
 
