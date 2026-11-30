@@ -1,0 +1,58 @@
+name: Delete bot posts from X
+
+# One-time cleanup (Dan, 30 Nov 2026): deletes every post in data/bot/posted.json from @truecfb and marks
+# each one deleted. Cannot be undone. Run by hand only, with "DELETE" typed as the confirmation.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DELETE to remove every logged bot post from X'
+        required: true
+
+permissions:
+  contents: write
+
+# Never at the same time as a post.
+concurrency:
+  group: post-to-x
+  queue: max
+
+jobs:
+  delete:
+    if: inputs.confirm == 'DELETE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -q -r requirements.txt
+
+      - name: Delete
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python src/delete_posts.py data/bot
+
+      - name: Record it
+        if: always()
+        run: |
+          git add data/bot/posted.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "truecfb-refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Deleted the bot's old posts from X"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
+          echo "::error::could not record the deletions after three tries"; exit 1

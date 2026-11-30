@@ -1,0 +1,9 @@
+TrueCFB is college football's live leaderboard.
+
+Every FBS team, re-rated after every final, by one public formula. Results only: no polls, no committee, no reputation.
+
+Every team is measured by its gap to P1.
+
+Built by a former NASCAR race engineer.
+
+#CFB #CollegeFootball

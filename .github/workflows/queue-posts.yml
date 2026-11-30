@@ -1,0 +1,74 @@
+name: Queue posts
+
+# By hand: drafts one-off posts and sends them to Telegram for Dan's tap (30 Nov 2026, after the cleanup).
+# - top25_again rebuilds this week's Live Leaderboard draft if it was never posted (new wording or look).
+# - note drafts a post from data/bot/notes/<id>.txt with a fixed image from the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      top25_again:
+        description: "Rebuild this week's Live Leaderboard draft"
+        type: boolean
+        default: false
+      note:
+        description: "Note id to draft from data/bot/notes/<id>.txt (YYYYMMDDNN), or blank"
+        required: false
+        default: ""
+      note_image:
+        description: "Image for the note, a repo path"
+        required: false
+        default: "assets/brand/x-header.png"
+
+permissions:
+  contents: write
+
+# Same group as refresh.yml, so the two never edit drafts.json at once.
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -q -r requirements.txt
+
+      - name: Draft
+        env:
+          TOP25_AGAIN: ${{ inputs.top25_again }}
+          NOTE: ${{ inputs.note }}
+          NOTE_IMAGE: ${{ inputs.note_image }}
+        run: |
+          rm -f data/bot/new.txt
+          if [ -n "$NOTE" ]; then python src/bot_drafts.py note data/bot "$NOTE" "$NOTE_IMAGE" "data/bot/notes/$NOTE.txt"; fi
+          if [ "$TOP25_AGAIN" = "true" ]; then python src/bot_drafts.py top25 site data/bot again; fi
+
+      - name: Save the drafts
+        run: |
+          git add data/bot/drafts.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "truecfb-refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Queue posts for Telegram"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
+          echo "::error::could not save the drafts"; exit 1
+
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python src/bot_drafts.py send data/bot

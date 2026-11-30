@@ -31,7 +31,11 @@
           When the site's current point is a finished week with no draft yet, drafts the weekly "TrueCFB
           Top 25" post (top25_card.py) and adds its id to <bot_dir>/new.txt (run it after cfp, which starts
           the file). The id is season * 1000 + the week (2026013; 900 the regular-season final, 999 the
-          season final). It waits for Dan's tap like the CFP card.
+          season final). It waits for Dan's tap like the CFP card. With "again" it rebuilds a draft that was
+          made but never posted (30 Nov 2026: week 13's draft, redrawn with the new wording).
+  note:   bot_drafts.py note <bot_dir> <id> <image> <text_file>
+          A one-off post with a fixed image from the repo (the intro post, 30 Nov 2026). Id: a date and a number,
+          YYYYMMDDNN (2026113001), which can never be a game, CFP, Top 25 or bracket id. Waits for Dan's tap.
 
 Every number in a draft comes from the engine through game_impact.py. Nothing here changes a rating.
 """
@@ -113,8 +117,14 @@ def draft(games_csv, src_dir, season, bot_dir, site_dir, given):
     print(f"new drafts: {len(made)} | handled this season: {len(live['handled'])}")
 
 
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+
 def image(d):
-    """The draft's card, drawn again from the numbers saved in the draft."""
+    """The draft's card, drawn again from the numbers saved in the draft (a note's image is a repo file)."""
+    if d.get("kind") == "note":
+        from PIL import Image
+        return Image.open(os.path.join(ROOT, d["image"])).convert("RGB")
     if d.get("kind") == "cfp":
         return CFP.render(d["cfp"])
     if d.get("kind") == "ap":
@@ -179,7 +189,7 @@ def draft_cfp(site_dir, data_dir, polls_dir, bot_dir):
 
 def auto_ok(d, today=None):
     """A game result recent enough to post without a tap. A backlog after an outage, or a CFP card, is not."""
-    if d.get("kind") in ("cfp", "ap", "top25", "bracket") or not d.get("impact") or not d.get("day"):
+    if d.get("kind") in ("cfp", "ap", "top25", "bracket", "note") or not d.get("impact") or not d.get("day"):
         return False
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
     return 0 <= (today - date.fromisoformat(d["day"])).days <= AUTO_DAYS
@@ -210,14 +220,14 @@ def draft_bracket(site_dir, espn_path, games_csv, lines_path, bot_dir):
                                            "label": f"Projected CFP Bracket, {BR.when(snap)}", "bracket": snap})
 
 
-def draft_top25(site_dir, bot_dir):
+def draft_top25(site_dir, bot_dir, again=False):
     snap = T25.snapshot(site_dir)
     if snap is None:
         print("the current point is not a finished week: no Top 25 draft")
         return
     key = str(T25.key(snap))
     drafts = load(os.path.join(bot_dir, "drafts.json"), {})
-    if key in drafts or key in load(os.path.join(bot_dir, "posted.json"), {}):
+    if key in load(os.path.join(bot_dir, "posted.json"), {}) or (key in drafts and not again):
         print(f"Top 25 draft {key} already made")
         return
     text = T25.post_text(snap)
@@ -231,6 +241,26 @@ def draft_top25(site_dir, bot_dir):
     with open(path, "w") as f:
         f.write("\n".join(ids + [key]))
     print(f"--- Top 25 draft {key} ({drafts[key]['length']} of {GI.MAX_POST})\n{text}\n")
+
+
+def draft_note(bot_dir, key, image_path, text_file):
+    if not (len(key) == 10 and key.isdigit()):
+        sys.exit("a note's id is YYYYMMDDNN")
+    if not os.path.exists(os.path.join(ROOT, image_path)):
+        sys.exit(f"no image at {image_path}")
+    text = open(os.path.join(ROOT, text_file)).read().strip()
+    if key in load(os.path.join(bot_dir, "posted.json"), {}):
+        print(f"note {key} already posted")
+        return
+    drafts = load(os.path.join(bot_dir, "drafts.json"), {})
+    drafts[key] = {"kind": "note", "post": text, "length": GI.weighted_length(text), "alt": text, "image": image_path,
+                   "label": "Note", "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    save(os.path.join(bot_dir, "drafts.json"), drafts)
+    path = os.path.join(bot_dir, "new.txt")
+    ids = [x for x in open(path).read().split() if x] if os.path.exists(path) else []
+    with open(path, "w") as f:
+        f.write("\n".join([i for i in ids if i != key] + [key]))
+    print(f"--- note {key} ({drafts[key]['length']} of {GI.MAX_POST})\n{text}\n")
 
 
 def send_card(gid, d, auto=False):
@@ -328,7 +358,9 @@ def main():
     elif cmd == "bracket":
         draft_bracket(*sys.argv[2:7])
     elif cmd == "top25":
-        draft_top25(*sys.argv[2:4])
+        draft_top25(*sys.argv[2:4], again=len(sys.argv) > 4 and sys.argv[4] == "again")
+    elif cmd == "note":
+        draft_note(*sys.argv[2:6])
     elif cmd == "send":
         send(sys.argv[2], auto=len(sys.argv) > 3 and sys.argv[3] == "auto")
     else:

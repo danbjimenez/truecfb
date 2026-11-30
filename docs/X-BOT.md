@@ -56,3 +56,9 @@ From final whistle to post: about 5 to 10 minutes.
 - Automated informational posts are allowed; automated mentions of accounts that did not opt in are not.
 - Self-serve API replies are only accepted when the author tagged or quoted @truecfb (since 23 Feb 2026).
 - AI reply bots: as of 23 Nov 2026 the Help Center automation rules still require X's prior written approval, while the developer docs dropped that on 17 Nov 2026. See `docs/REPLY-BOT.md` for the reply bot plan.
+
+## Cleanup and one-off posts (30 Nov 2026)
+
+- **Delete bot posts** (`delete-posts.yml`, by hand, type DELETE to confirm): deletes every post in `data/bot/posted.json` from @truecfb and marks each `deleted_at`. Entries stay, so the bot never posts the same game twice. Posts made by hand are not in the log and are not touched. Used once, for the switch to the racing look.
+- **Queue posts** (`queue-posts.yml`, by hand): rebuilds this week's Live Leaderboard draft if it was never posted, and/or drafts a one-off note from `data/bot/notes/<YYYYMMDDNN>.txt` with a repo image (the intro post: `2026113001` with `assets/brand/x-header.png`). Both go to Telegram for a tap.
+
