@@ -337,7 +337,11 @@ def card_for(book, res):
     n = len(teams)
     kind = "head to head" if n == 2 else "side by side" if n <= 4 else "table"
     return snap, (f"Card ({kind}): {', '.join(t['team'] for t in snap['teams'])} "
-                  "(posted with the reply; for a reply you send yourself, save the image and attach it)")
+                  "(attached when the bot posts; to send it yourself, use the button under the card)")
+
+
+CARD_TIP = ("To send it yourself with the card: long-press this card and tap Copy, tap Reply on X below, then "
+            "long-press in X's reply box and Paste (or save the card to Photos and attach it).")
 
 
 def card_png(snap):
@@ -374,8 +378,14 @@ def send(outbox_path):
         if m.get("card"):
             try:
                 token = os.environ["TELEGRAM_BOT_TOKEN"]
-                r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", timeout=60,
-                                  data={"chat_id": chat, "caption": m.get("reply", "")[:1024]},
+                data = {"chat_id": chat, "caption": m.get("reply", "")[:1024]}
+                if m.get("picked") and m.get("reply") and m.get("id"):
+                    # X's reply link carries text only, so the card goes in by hand: copy it here, tap the
+                    # button right under it, paste it in X's reply box (Dan, 1 Dec 2026).
+                    data["caption"] = (m["reply"] + "\n\n" + CARD_TIP)[:1024]
+                    data["reply_markup"] = json.dumps({"inline_keyboard": [[
+                        {"text": "Reply on X (you send it)", "url": intent_link(m["id"], m["reply"])}]]})
+                r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", timeout=60, data=data,
                                   files={"photo": ("h2h.png", card_png(m["card"]).getvalue(), "image/png")})
                 if r.status_code != 200:
                     raise RuntimeError(f"Telegram sendPhoto {r.status_code}: {r.text[:200]}")
