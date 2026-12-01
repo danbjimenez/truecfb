@@ -735,6 +735,148 @@
      "13"
     ]
    }
+  },
+  "2127523366898925840": {
+   "at": "2026-12-01T03:44:37Z",
+   "user": "150c613edd8e7c48",
+   "thread": "2127523366898925840",
+   "picked": true,
+   "mode": "quote",
+   "model": "grok-4.7",
+   "lookups": [
+    "team",
+    "upcoming",
+    "rankings",
+    "what_if",
+    "matchup",
+    "matchup",
+    "what_if",
+    "what_if"
+   ],
+   "status": "drafted",
+   "reply": "A win at UCF would not have made BYU #3. It would have lifted them from #10 to #6, past Tennessee, Wake Forest, Texas Tech and Alabama.",
+   "by": "grok-4.7",
+   "card": {
+    "season": 2026,
+    "when": "through week 13",
+    "teams": [
+     {
+      "team": "Texas",
+      "rank": 2,
+      "rating": 75.7,
+      "wins": 10,
+      "losses": 2,
+      "cfp": null,
+      "ap": 5,
+      "conf": "SEC",
+      "parts": {
+       "result": 63.3,
+       "strength": 9.8,
+       "margin": 3.4,
+       "venue": -0.8
+      },
+      "best": {
+       "opp": "Tennessee",
+       "site": "A",
+       "pf": 20,
+       "pa": 17,
+       "ot": false,
+       "gr": 94.3,
+       "date": "09-26"
+      },
+      "low": {
+       "opp": "Florida",
+       "site": "H",
+       "pf": 24,
+       "pa": 27,
+       "ot": false,
+       "gr": 42.0,
+       "date": "10-17"
+      },
+      "path": [
+       21,
+       19,
+       3,
+       1,
+       2,
+       6,
+       10,
+       3,
+       2,
+       3,
+       2,
+       2,
+       2
+      ]
+     },
+     {
+      "team": "BYU",
+      "rank": 10,
+      "rating": 67.8,
+      "wins": 10,
+      "losses": 2,
+      "cfp": null,
+      "ap": 9,
+      "conf": "Big 12",
+      "parts": {
+       "result": 63.3,
+       "strength": 2.1,
+       "margin": 2.9,
+       "venue": -0.5
+      },
+      "best": {
+       "opp": "Notre Dame",
+       "site": "H",
+       "pf": 28,
+       "pa": 24,
+       "ot": false,
+       "gr": 91.7,
+       "date": "10-17"
+      },
+      "low": {
+       "opp": "UCF",
+       "site": "A",
+       "pf": 31,
+       "pa": 39,
+       "ot": true,
+       "gr": 30.9,
+       "date": "10-24"
+      },
+      "path": [
+       53,
+       46,
+       20,
+       17,
+       12,
+       12,
+       3,
+       14,
+       14,
+       14,
+       11,
+       11,
+       10
+      ]
+     }
+    ],
+    "meeting": null,
+    "games": [],
+    "weeks": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ]
+   }
   }
  }
 }
