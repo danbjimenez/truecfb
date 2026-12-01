@@ -492,6 +492,249 @@
    "thread": "2127432732061966467",
    "status": "skipped",
    "why": "already answered them in this thread"
+  },
+  "2127529199023927310": {
+   "at": "2026-12-01T03:18:54Z",
+   "user": "38703c4ad49b99e4",
+   "thread": "2127529199023927310",
+   "picked": true,
+   "mode": "quote",
+   "model": "grok-4.7",
+   "lookups": [
+    "polls",
+    "team",
+    "team",
+    "team",
+    "team",
+    "stakes",
+    "matchup",
+    "matchup",
+    "matchup",
+    "matchup",
+    "matchup"
+   ],
+   "status": "drafted",
+   "reply": "Alabama leads BYU on a tougher schedule, not the record, while Iowa and USC sit behind BYU. BYU's extra win pulls the other way against Alabama and outweighs USC's tougher slate. The same 10-2 leaves BYU ahead of Iowa on who it played.",
+   "by": "grok-4.7",
+   "card": {
+    "season": 2026,
+    "when": "through week 13",
+    "teams": [
+     {
+      "team": "Alabama",
+      "rank": 9,
+      "rating": 68.4,
+      "wins": 9,
+      "losses": 3,
+      "cfp": null,
+      "ap": 13,
+      "conf": "SEC",
+      "parts": {
+       "result": 60.0,
+       "strength": 4.7,
+       "margin": 4.2,
+       "venue": -0.5
+      },
+      "best": {
+       "opp": "Kentucky",
+       "site": "A",
+       "pf": 45,
+       "pa": 17,
+       "ot": false,
+       "gr": 93.0,
+       "date": "09-12"
+      },
+      "low": {
+       "opp": "Auburn",
+       "site": "H",
+       "pf": 23,
+       "pa": 30,
+       "ot": false,
+       "gr": 38.9,
+       "date": "11-28"
+      },
+      "path": [
+       23,
+       20,
+       4,
+       4,
+       1,
+       1,
+       5,
+       4,
+       3,
+       1,
+       3,
+       6,
+       9
+      ]
+     },
+     {
+      "team": "BYU",
+      "rank": 10,
+      "rating": 67.8,
+      "wins": 10,
+      "losses": 2,
+      "cfp": null,
+      "ap": 9,
+      "conf": "Big 12",
+      "parts": {
+       "result": 63.3,
+       "strength": 2.1,
+       "margin": 2.9,
+       "venue": -0.5
+      },
+      "best": {
+       "opp": "Notre Dame",
+       "site": "H",
+       "pf": 28,
+       "pa": 24,
+       "ot": false,
+       "gr": 91.7,
+       "date": "10-17"
+      },
+      "low": {
+       "opp": "UCF",
+       "site": "A",
+       "pf": 31,
+       "pa": 39,
+       "ot": true,
+       "gr": 30.9,
+       "date": "10-24"
+      },
+      "path": [
+       53,
+       46,
+       20,
+       17,
+       12,
+       12,
+       3,
+       14,
+       14,
+       14,
+       11,
+       11,
+       10
+      ]
+     },
+     {
+      "team": "Iowa",
+      "rank": 12,
+      "rating": 66.1,
+      "wins": 10,
+      "losses": 2,
+      "cfp": null,
+      "ap": 11,
+      "conf": "Big Ten",
+      "parts": {
+       "result": 63.3,
+       "strength": -0.6,
+       "margin": 3.9,
+       "venue": -0.5
+      },
+      "best": {
+       "opp": "Washington",
+       "site": "A",
+       "pf": 41,
+       "pa": 24,
+       "ot": false,
+       "gr": 85.9,
+       "date": "10-09"
+      },
+      "low": {
+       "opp": "Minnesota",
+       "site": "A",
+       "pf": 10,
+       "pa": 13,
+       "ot": false,
+       "gr": 33.1,
+       "date": "10-24"
+      },
+      "path": [
+       11,
+       83,
+       67,
+       32,
+       38,
+       33,
+       26,
+       38,
+       25,
+       23,
+       22,
+       15,
+       12
+      ]
+     },
+     {
+      "team": "USC",
+      "rank": 15,
+      "rating": 65.4,
+      "wins": 9,
+      "losses": 3,
+      "cfp": null,
+      "ap": 12,
+      "conf": "Big Ten",
+      "parts": {
+       "result": 60.0,
+       "strength": 3.6,
+       "margin": 2.3,
+       "venue": -0.5
+      },
+      "best": {
+       "opp": "UCLA",
+       "site": "A",
+       "pf": 45,
+       "pa": 10,
+       "ot": false,
+       "gr": 97.5,
+       "date": "11-28"
+      },
+      "low": {
+       "opp": "Oregon",
+       "site": "H",
+       "pf": 27,
+       "pa": 41,
+       "ot": false,
+       "gr": 37.2,
+       "date": "09-26"
+      },
+      "path": [
+       1,
+       8,
+       12,
+       18,
+       20,
+       24,
+       21,
+       32,
+       20,
+       21,
+       23,
+       22,
+       15
+      ]
+     }
+    ],
+    "meeting": null,
+    "games": [],
+    "weeks": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ]
+   }
   }
  }
 }
