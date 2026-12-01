@@ -131,6 +131,37 @@ def test_card_for_picks_the_teams():
     assert RB.card_for(BOOK, {"card": ["Utah", "utah"], "pairs": []}) == (None, None)
 
 
+def test_card_goes_to_telegram_with_the_reply_button():
+    import tempfile
+    import reply_bot as RB
+    snap = H.snapshot(BOOK, "Utah", "BYU")
+    out = os.path.join(tempfile.mkdtemp(), "outbox.json")
+    json.dump([{"id": "555", "mode": "quote", "picked": True, "reply": "Utah's record is the difference.",
+                "card": snap, "text": "draft"}], open(out, "w"))
+    photos, messages = [], []
+    keep = RB.requests.post, RB.tg, os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+
+    class Ok:
+        status_code = 200
+    RB.requests.post = lambda url, data=None, files=None, **k: photos.append((url, data, files)) or Ok()
+    RB.tg = lambda method, body: messages.append(body)
+    os.environ.update(TELEGRAM_BOT_TOKEN="t", TELEGRAM_CHAT_ID="1")
+    try:
+        RB.send(out)
+    finally:
+        RB.requests.post, RB.tg = keep[0], keep[1]
+        for k, v in zip(("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"), keep[2:]):
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+    url, data, files = photos[0]
+    assert url.endswith("/sendPhoto") and files["photo"][1][:8] == b"\x89PNG\r\n\x1a\n"
+    assert data["caption"].startswith("Utah's record is the difference.") and RB.CARD_TIP in data["caption"]
+    button = json.loads(data["reply_markup"])["inline_keyboard"][0][0]
+    assert button["text"] == "Reply on X (you send it)" and "in_reply_to=555" in button["url"]
+    assert messages and messages[0]["text"] == "draft"          # the draft with its buttons still follows
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
