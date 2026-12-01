@@ -30,6 +30,7 @@ Read before changing things:
 | `src/look.py`, `src/brand_assets.py` | The racing look (Saira, carbon, red frame) shared by the redrawn cards; the avatar, X header, favicon and share image |
 | `src/card.py` | The 1200 × 675 Final (result) card; its old color tokens still serve the cards not yet redrawn |
 | `src/cfp_card.py` | The weekly "TrueCFB vs the CFP ranking" card and post |
+| `src/h2h_card.py` | The head-to-head card for a shared post about two teams (reply bot) |
 | `src/top25_card.py`, `src/bracket_card.py` | The weekly Live Leaderboard (Top 25) card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
 | `src/bubble_cards.py` | Playoff-bubble cards (face-off, Record vs Strength), drawn by hand |
 | `src/best_wins_card.py` | Best wins of the season (top 25 Game Ratings in a win), drawn by hand |

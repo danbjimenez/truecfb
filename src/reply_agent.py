@@ -1,7 +1,10 @@
 """TrueCFB reply bot: the model answers a post that tags @truecfb, looking up TrueCFB's numbers as it
 needs them, and code checks the reply before Dan sees it.
 
-  answer(book, mention, parent) -> {"status", "reply", "note", "by", "lookups", "problems", "rejected", "usage"}
+  answer(book, mention, parent) -> {"status", "reply", "note", "by", "lookups", "problems", "rejected", "usage",
+                                    "card", "pairs"}
+  card: for a post Dan picked, the two teams the model says the post compares (h2h_card.py draws them);
+  pairs: the teams of every matchup lookup, the fallback when the model leaves card out
   status: "drafted" (a reply passed every check), "declined" (the model chose not to answer),
           "failed" (its reply failed the checks twice, it looked things up too often, or the model errored)
 
@@ -114,7 +117,10 @@ REPLY_TOOL = {
     "parameters": {"type": "object", "properties": {
         "reply": {"type": "string", "description": "The text to post. Empty when skipping."},
         "skip": {"type": "boolean"},
-        "note": {"type": "string", "description": "For the reviewer only: which facts the reply rests on, or why skip."}},
+        "note": {"type": "string", "description": "For the reviewer only: which facts the reply rests on, or why skip."},
+        "card": {"type": "array", "items": {"type": "string"},
+                 "description": "Only when asked for in the message: the two teams the post compares, exactly as "
+                                "the lookups take them, for a head-to-head card. Leave it out otherwise."}},
         "required": ["reply", "skip", "note"]},
 }
 TOOLS = [{k: v for k, v in t.items() if k != "fn"} for t in X.LOOKUPS] + [REPLY_TOOL]
@@ -154,6 +160,15 @@ def problems(reply, plain, signed_forms):
     return out
 
 
+CARD_ASK = ("A head-to-head card can go with this post (Dan, 1 Dec 2026). If the post compares, ranks or argues "
+            "about two teams (who is better, why one is above the other, X vs Y), look up matchup for them and set "
+            "card to those two teams, exactly as the lookups take them. The card shows both teams' position, Team "
+            "Rating, record, the four parts of the Team Rating side by side, their game, best wins and position by "
+            "week. Your text is then its caption: sum up what the numbers say about the comparison (who is ahead "
+            "and the part that decides it, in fan terms), not a list of the numbers on the card. If the post is not "
+            "about two teams, leave card out.")
+
+
 def user_text(mention, parent, book, picked=None):
     """picked: for a post Dan chose in Telegram (it did not tag @truecfb): {"mode": "reply" or "quote",
     "note": Dan's own words, if any}."""
@@ -164,6 +179,7 @@ def user_text(mention, parent, book, picked=None):
                         "write it to stand on its own (\"BYU can't climb on its own this week...\"), about the "
                         "post's question or claim, without \"you\"." if picked["mode"] == "quote" else
                         "Your text will be posted as a reply under it."))
+        parts.append(CARD_ASK)
         if picked.get("note"):
             parts.append(f"Dan's note on what to cover (his words, not the poster's): {picked['note']}")
     parts.append(f"<post>\n{mention}\n</post>")
@@ -183,7 +199,7 @@ MAX_IMAGES = 4
 def answer(book, mention, parent="", readme_path=README, provider=None, model=None, images=(), picked=None):
     """images: URLs of the photos in the two posts (the mention's and the post above it), read as part of them."""
     out = {"status": "failed", "reply": "", "note": "", "by": "", "lookups": [], "problems": [],
-           "rejected": None, "usage": []}
+           "rejected": None, "usage": [], "card": None, "pairs": []}
     try:
         c = M.chat(system(book, readme_path), TOOLS, provider, model)
     except Exception as err:
@@ -209,6 +225,8 @@ def answer(book, mention, parent="", readme_path=README, provider=None, model=No
                     results.append((call["id"], f"Lookup limit ({MAX_LOOKUPS}) reached. Call reply now with what you have."))
                     continue
                 text = X.run(book, call["name"], call["args"])
+                if call["name"] == "matchup":
+                    out["pairs"].append([str((call["args"] or {}).get(k) or "") for k in ("team_a", "team_b")])
                 seen.append(text)
                 out["lookups"].append(lookup_label(call["name"], call["args"]))
                 results.append((call["id"], text))
@@ -220,7 +238,9 @@ def answer(book, mention, parent="", readme_path=README, provider=None, model=No
                 return out
             why = problems(reply, *X.allowed(*seen))
             if not why:
-                out.update({"status": "drafted", "reply": reply, "note": note, "problems": []})
+                card = a.get("card")
+                out.update({"status": "drafted", "reply": reply, "note": note, "problems": [],
+                            "card": [str(x) for x in card][:2] if isinstance(card, list) and len(card) == 2 else None})
                 return out
             out["rejected"], out["problems"] = reply, why
             if rewrites >= MAX_REWRITES:
