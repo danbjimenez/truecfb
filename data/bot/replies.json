@@ -350,7 +350,7 @@
    "by": "grok-4.7"
   },
   "2127432732061966467": {
-   "at": "2026-12-01T01:16:13Z",
+   "at": "2026-12-01T02:24:36Z",
    "user": "57f0c8b460d35fc5",
    "thread": "2127432732061966467",
    "picked": true,
@@ -362,8 +362,129 @@
     "team"
    ],
    "status": "drafted",
-   "reply": "BYU is ahead of Iowa because it played the tougher schedule. Both went 10-2, and Iowa's bigger wins pull the other way without outweighing that. Notre Dame is BYU's best win, and a 2-point overtime win at Kansas is not what separates them.",
-   "by": "grok-4.7"
+   "reply": "BYU is ahead of Iowa because of a tougher schedule, not because one win is weighted extra. The records match and Iowa has bigger wins, but BYU beat Notre Dame, now #4, and lost at Utah, now #3, while Iowa's best win was at Washington, now #31.",
+   "by": "grok-4.7",
+   "card": {
+    "season": 2026,
+    "when": "through week 13",
+    "teams": [
+     {
+      "team": "BYU",
+      "rank": 10,
+      "rating": 67.8,
+      "wins": 10,
+      "losses": 2,
+      "cfp": null,
+      "ap": 9,
+      "conf": "Big 12",
+      "parts": {
+       "result": 63.3,
+       "strength": 2.1,
+       "margin": 2.9,
+       "venue": -0.5
+      },
+      "best": {
+       "opp": "Notre Dame",
+       "site": "H",
+       "pf": 28,
+       "pa": 24,
+       "ot": false,
+       "gr": 91.7,
+       "date": "10-17"
+      },
+      "low": {
+       "opp": "UCF",
+       "site": "A",
+       "pf": 31,
+       "pa": 39,
+       "ot": true,
+       "gr": 30.9,
+       "date": "10-24"
+      },
+      "path": [
+       53,
+       46,
+       20,
+       17,
+       12,
+       12,
+       3,
+       14,
+       14,
+       14,
+       11,
+       11,
+       10
+      ]
+     },
+     {
+      "team": "Iowa",
+      "rank": 12,
+      "rating": 66.1,
+      "wins": 10,
+      "losses": 2,
+      "cfp": null,
+      "ap": 11,
+      "conf": "Big Ten",
+      "parts": {
+       "result": 63.3,
+       "strength": -0.6,
+       "margin": 3.9,
+       "venue": -0.5
+      },
+      "best": {
+       "opp": "Washington",
+       "site": "A",
+       "pf": 41,
+       "pa": 24,
+       "ot": false,
+       "gr": 85.9,
+       "date": "10-09"
+      },
+      "low": {
+       "opp": "Minnesota",
+       "site": "A",
+       "pf": 10,
+       "pa": 13,
+       "ot": false,
+       "gr": 33.1,
+       "date": "10-24"
+      },
+      "path": [
+       11,
+       83,
+       67,
+       32,
+       38,
+       33,
+       26,
+       38,
+       25,
+       23,
+       22,
+       15,
+       12
+      ]
+     }
+    ],
+    "meeting": null,
+    "games": [],
+    "weeks": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ]
+   }
   }
  }
 }
