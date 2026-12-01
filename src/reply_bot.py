@@ -226,14 +226,13 @@ def draft(site_dir, bot_dir, outbox_path):
         pid, user = p["id"], who(p.get("author_id", ""))
         picked = None
         if pick:
+            # A link Dan sends is always drafted (Dan, 1 Dec 2026): again if it was drafted or answered before,
+            # and @truecfb's own posts too. The draft says when @truecfb already answered it.
             old = state["items"].get(pid, {})
-            if old.get("status") in ("drafted", "posted") or p.get("author_id") == uid:
-                why = "that post is @truecfb's own" if p.get("author_id") == uid else (
-                    "already replied" if old.get("status") == "posted" else "a draft for it is already in Telegram")
-                outbox.append({"id": None, "text": f"Not drafted: {why}. https://x.com/i/status/{pid}"})
-                continue
-            tagged = uid in {m.get("id") for m in p.get("entities", {}).get("mentions", [])}
-            picked = {"mode": "reply" if tagged else "quote", "note": note}
+            own = p.get("author_id") == uid
+            tagged = own or uid in {m.get("id") for m in p.get("entities", {}).get("mentions", [])}
+            before = [x for x in old.get("earlier", []) + [old.get("reply_id")] if x]
+            picked = {"mode": "reply" if tagged else "quote", "note": note, "before": before}
         else:
             state["newest"] = pid if not state.get("newest") or int(pid) > int(state["newest"]) else state["newest"]
             if pid in state["items"] or p.get("author_id") == uid:
@@ -243,6 +242,8 @@ def draft(site_dir, bot_dir, outbox_path):
         item = {"at": now(), "user": user, "thread": p.get("conversation_id")}
         if picked:
             item.update({"picked": True, "mode": picked["mode"]})
+            if picked["before"]:
+                item["earlier"] = picked["before"]
         state["items"][pid] = item
         text = question_text(p.get("text", ""))
         link = f"https://x.com/i/status/{pid}"
@@ -277,7 +278,9 @@ def draft(site_dir, bot_dir, outbox_path):
                 if picked and picked["mode"] == "quote" else "Reply draft (a post you picked)" if picked else "Reply draft")
         top = [kind + ("" if live() else " (draft mode: posting is off)"), "",
                f"Asked: {text[:500]}", *([f"Your note: {note}"] if picked and note else []), *([f"Above: {par_text[:500]}"] if par_text else []),
-               *([f"Images read: {len(images)}"] if images else []), link]
+               *([f"Images read: {len(images)}"] if images else []),
+               *([f"@truecfb already answered this post: https://x.com/{HANDLE}/status/{picked['before'][-1]}"]
+                 if picked and picked["before"] else []), link]
         looked = "Looked up: " + (", ".join(res["lookups"]) or "nothing")
         if res["status"] == "declined":
             item["status"] = "skipped"; item["why"] = "model: nothing to answer"   # its note goes to Telegram only
@@ -422,7 +425,7 @@ def post(bot_dir, mention_id, msg_id=None, mode=None):
     else:
         # A reply: the post must tag @truecfb (X only allows API replies when it does).
         tagged = {m.get("id") for m in data.get("entities", {}).get("mentions", [])}
-        if uid not in tagged:
+        if uid not in tagged and data.get("author_id") != uid:      # @truecfb may always answer its own post
             tell("Not posted: that post does not tag @truecfb, so X will not take a reply.", msg_id)
             sys.exit("not tagged")
         # Reply to the asker only: leave out everyone else the thread would mention by default.

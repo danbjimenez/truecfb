@@ -48,7 +48,7 @@ def run_draft(bot, site):
 def test_quote_when_the_post_does_not_tag_us():
     bot, site = setup("BYU is in, right?")
     outbox, state = run_draft(bot, site)
-    assert SEEN["picked"] == {"mode": "quote", "note": "the playoff angle"}
+    assert SEEN["picked"] == {"mode": "quote", "note": "the playoff angle", "before": []}
     assert outbox[0]["id"] == "555" and outbox[0]["mode"] == "quote" and "Quote post draft" in outbox[0]["text"]
     assert "Your note: the playoff angle" in outbox[0]["text"]
     assert state["items"]["555"]["mode"] == "quote" and state["newest"] is None
@@ -84,11 +84,32 @@ def test_reply_when_the_post_tags_us():
     assert sent[0]["reply_markup"]["inline_keyboard"][1][0]["callback_data"] == "rpost:555"
 
 
-def test_own_post_and_drafted_post_are_not_drafted_again():
+def test_a_link_is_always_drafted():
+    # Dan, 1 Dec 2026: "If I send it a link, draft it." Again if it was drafted before...
     bot, site = setup("BYU is in, right?")
     run_draft(bot, site)
-    outbox, _ = run_draft(bot, site)
-    assert outbox[0]["id"] is None and "already in Telegram" in outbox[0]["text"], outbox
+    outbox, state = run_draft(bot, site)
+    assert outbox[0]["id"] == "555" and not any("Not drafted" in m["text"] for m in outbox), outbox
+    # ...again if @truecfb already answered it, and the draft says so...
+    state["items"]["555"].update({"status": "posted", "reply_id": "777"})
+    json.dump(state, open(os.path.join(bot, "replies.json"), "w"))
+    outbox, state = run_draft(bot, site)
+    assert outbox[0]["id"] == "555" and "already answered this post: https://x.com/truecfb/status/777" in outbox[0]["text"]
+    assert state["items"]["555"]["status"] == "drafted" and state["items"]["555"]["earlier"] == ["777"]
+
+
+def test_truecfbs_own_post_is_drafted_as_a_reply():
+    bot, site = setup("Week 13 Leaderboard")
+    RB.one_post = lambda a, pid: ([{"id": "555", "author_id": "99", "text": "Week 13 Leaderboard",
+                                    "conversation_id": "555", "images": [], "entities": {}}], {})
+    outbox, state = run_draft(bot, site)
+    assert outbox[0]["id"] == "555" and outbox[0]["mode"] == "reply" and SEEN["picked"]["mode"] == "reply"
+    bodies = []
+    RB.tell = lambda text, msg=None: None
+    RB.requests.get = lambda *a, **k: Resp(200, {"data": {"id": "555", "author_id": "99", "entities": {}}})
+    RB.requests.post = lambda url, json=None, **k: bodies.append(json) or Resp(201, {"data": {"id": "778"}})
+    RB.post(bot, "555", None, None)
+    assert bodies and bodies[0]["reply"]["in_reply_to_tweet_id"] == "555", bodies
 
 
 if __name__ == "__main__":
