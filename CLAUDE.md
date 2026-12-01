@@ -30,6 +30,7 @@ Read before changing things:
 | `src/look.py`, `src/brand_assets.py` | The racing look (Saira, carbon, red frame) shared by the redrawn cards; the avatar, X header, favicon and share image |
 | `src/card.py` | The 1200 × 675 Final (result) card; its old color tokens still serve the cards not yet redrawn |
 | `src/cfp_card.py` | The weekly "TrueCFB vs the CFP ranking" card and post |
+| `src/answer_post.py`, `.claude/skills/answer-post/` | Answering one post from a Claude Code session: Dan pastes a link, the session looks up the numbers, writes the caption in his voice, checks it like the bot does, and builds a card for the argument |
 | `src/h2h_card.py` | Comparison cards for a shared post about teams: 2 head to head, 3-4 side by side, 5-16 a table (reply bot) |
 | `src/top25_card.py`, `src/bracket_card.py` | The weekly Live Leaderboard (Top 25) card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
 | `src/bubble_cards.py` | Playoff-bubble cards (face-off, Record vs Strength), drawn by hand |
@@ -58,6 +59,8 @@ A full re-run takes about 15 seconds. After changing anything in `src/`, re-run 
 Since 2026.3 exact ties are ordered by name (`engine.by_rating`, a stable sort), so local runs should match what the GitHub jobs publish; before that, the order of tied teams could differ on an Apple Silicon Mac.
 
 ## How we work
+
+- **Answering posts:** scheduled and automatic posts run through the Telegram bot; one-off answers (Dan pastes an X link here) use the `answer-post` skill (since 1 Dec 2026).
 
 - Branch, open a PR, and merge when Dan says "merge". Cloudflare deploys `main` automatically (branch previews build too).
 - The jobs commit to `main` on their own (ratings, drafts, posted log). Pull before starting work.

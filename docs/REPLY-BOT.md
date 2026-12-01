@@ -127,6 +127,9 @@ A perfect analyst for every question isn't possible; showing the math is. Every 
 
 ### Answering a post Dan picks (28 Nov 2026)
 
+**Since 1 Dec 2026 (Dan's call), one-off answers are made in a Claude Code session instead:** Dan pastes the link there, and the `answer-post` skill (`.claude/skills/answer-post/SKILL.md`, `src/answer_post.py`) uses the same lookups and number check, writes in Dan's voice and builds a graphic for the argument. Sharing a link in Telegram still works as a backup.
+
+
 When Dan sees a post @truecfb should answer, he shares its link with the Telegram bot; any words after the link are his note on what to cover ("focus on the playoff angle"). The Worker (Dan's chat only) starts "Reply drafts" with that post id, and the draft arrives like any other.
 - **Quote post or reply.** X allows API replies only to posts that tag @truecfb, so a picked post that doesn't is drafted as a **quote post** ("Post as quote" button): it shows on @truecfb's timeline above their post, and the model is told to write it to stand on its own. A picked post that does tag @truecfb gets a normal reply ("Post reply").
 - **Or send it yourself as a reply.** Every picked draft also has a **Reply on X (you send it)** button: X's web intent link (`x.com/intent/post?in_reply_to=<id>&text=...`), which opens X's reply box under the post with the draft filled in. Dan taps Post himself, logged in as @truecfb, so it can go under a post that doesn't tag @truecfb (X has no API for saved drafts). It is not recorded as posted in `replies.json`. Make sure the X app or browser is on the @truecfb account.
