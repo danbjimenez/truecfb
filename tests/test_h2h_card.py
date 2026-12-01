@@ -1,4 +1,4 @@
-"""Tests for the head-to-head card and how the reply bot picks its two teams. No model, no X, no keys.
+"""Tests for the comparison cards (2 teams, 3-4, a table of 5-16) and how the reply bot picks the teams. No model, no X, no keys.
 
   python tests/test_h2h_card.py        (or: python -m pytest tests)
 """
@@ -39,6 +39,22 @@ def test_snapshot_is_the_published_numbers():
         if s["meeting"]:
             ga, gb = s["meeting"]
             assert ga["opp"] == lo["team"] and gb["opp"] == hi["team"] and (ga["pf"], ga["pa"]) == (gb["pa"], gb["pf"])
+
+
+def test_groups_and_tables():
+    for n in (3, 4, 5, 9, 16):
+        teams = ORDER[n:2 * n] if n < 16 else ORDER[:16]
+        s = H.snapshot(BOOK, *reversed(teams))
+        json.dumps(s)
+        assert [t["team"] for t in s["teams"]] == teams, "best first"
+        assert H.render(s).size == (1920, 2400) and len(H.alt(s)) <= 1000
+        if n <= 4:
+            names = set(teams)
+            for g in s["games"]:
+                assert g["team"] in names and g["opp"] in names
+        else:
+            assert s["games"] == [] and s["meeting"] is None
+    assert A.CARD_MAX == H.MAX_TEAMS
 
 
 def test_card_draws():
@@ -86,9 +102,9 @@ def ask(fake, picked):
 def test_the_model_names_the_card_teams():
     look = ("matchup", {"team_a": "Utah", "team_b": "BYU"})
     text = "On results alone Utah has the edge, and its record is what puts it there."
-    fake = Fake([look], [reply(text, ["Utah", "BYU"])])
+    fake = Fake([look], [reply(text, ["Utah", "BYU", "Texas Tech"])])
     res = ask(fake, {"mode": "quote", "note": ""})
-    assert res["status"] == "drafted" and res["card"] == ["Utah", "BYU"] and res["pairs"] == [["Utah", "BYU"]]
+    assert res["status"] == "drafted" and res["card"] == ["Utah", "BYU", "Texas Tech"] and res["pairs"] == [["Utah", "BYU"]]
     assert A.CARD_ASK in fake.sent[0]
     assert "card" in next(t for t in fake.tools if t["name"] == "reply")["parameters"]["properties"]
     # a mention (not a picked post) is not asked for a card
@@ -101,11 +117,17 @@ def test_card_for_picks_the_teams():
     import reply_bot as RB
     snap, line = RB.card_for(BOOK, {"card": ["utah", "BYU"], "pairs": []})
     assert {t["team"] for t in snap["teams"]} == {"Utah", "BYU"} and "head to head" in line
+    snap, line = RB.card_for(BOOK, {"card": ORDER[:3] + [ORDER[0]], "pairs": []})
+    assert [t["team"] for t in snap["teams"]] == ORDER[:3] and "side by side" in line, "repeats dropped"
+    snap, line = RB.card_for(BOOK, {"card": ORDER[:16], "pairs": []})
+    assert len(snap["teams"]) == 16 and "table" in line
+    snap, line = RB.card_for(BOOK, {"card": ORDER[:17], "pairs": []})
+    assert snap is None and "16 at most" in line
     snap, _ = RB.card_for(BOOK, {"card": None, "pairs": [["Georgia", "Texas"], ["Utah", "BYU"]]})
     assert {t["team"] for t in snap["teams"]} == {"Utah", "BYU"}, "the last matchup looked up"
     assert RB.card_for(BOOK, {"card": None, "pairs": []}) == (None, None)
     snap, line = RB.card_for(BOOK, {"card": ["Utah", "Not A Team"], "pairs": []})
-    assert snap is None and line.startswith("No head-to-head card")
+    assert snap is None and line.startswith("No card")
     assert RB.card_for(BOOK, {"card": ["Utah", "utah"], "pairs": []}) == (None, None)
 
 
