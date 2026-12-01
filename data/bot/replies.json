@@ -348,6 +348,22 @@
    "status": "drafted",
    "reply": "On results, Iowa belongs with Indiana, and USC is a step behind. Indiana is #11 and Iowa #12 in TrueCFB, Indiana ahead on who it played. USC played the tougher schedule, but the 27-13 loss at Indiana is the extra win that outweighs it.",
    "by": "grok-4.7"
+  },
+  "2127432732061966467": {
+   "at": "2026-12-01T01:16:13Z",
+   "user": "57f0c8b460d35fc5",
+   "thread": "2127432732061966467",
+   "picked": true,
+   "mode": "quote",
+   "model": "grok-4.7",
+   "lookups": [
+    "matchup",
+    "team",
+    "team"
+   ],
+   "status": "drafted",
+   "reply": "BYU is ahead of Iowa because it played the tougher schedule. Both went 10-2, and Iowa's bigger wins pull the other way without outweighing that. Notre Dame is BYU's best win, and a 2-point overtime win at Kansas is not what separates them.",
+   "by": "grok-4.7"
   }
  }
 }
