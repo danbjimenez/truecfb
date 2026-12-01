@@ -316,20 +316,24 @@ def draft(site_dir, bot_dir, outbox_path):
 
 
 def card_for(book, res):
-    """The head-to-head card for a picked post (Dan, 1 Dec 2026): the two teams the model named, or failing that
-    the last two it looked up with matchup. Returns (snapshot or None, a line for the Telegram draft)."""
+    """The comparison card for a picked post (Dan, 1 Dec 2026): the teams the model named (2 to 16), or failing
+    that the last two it looked up with matchup. Returns (snapshot or None, a line for the Telegram draft)."""
     import h2h_card as H
-    pair = res.get("card") or (res.get("pairs") or [None])[-1]
-    if not pair:
+    names = res.get("card") or (res.get("pairs") or [None])[-1]
+    if not names:
         return None, None
     try:
-        a, b = (X.team_name(book, t, book.current) for t in pair)
-        if a == b:
+        teams = list(dict.fromkeys(X.team_name(book, t, book.current) for t in names))
+        if len(teams) < 2:
             return None, None
-        snap = H.snapshot(book, a, b)
+        if len(teams) > H.MAX_TEAMS:
+            return None, f"No card: {len(teams)} teams named, {H.MAX_TEAMS} at most"
+        snap = H.snapshot(book, *teams)
     except Exception as err:      # a name that isn't a current FBS team, or a team with no games yet
-        return None, f"No head-to-head card: {str(err)[:120]}"
-    return snap, (f"Card: head to head, {snap['teams'][0]['team']} vs {snap['teams'][1]['team']} "
+        return None, f"No card: {str(err)[:120]}"
+    n = len(teams)
+    kind = "head to head" if n == 2 else "side by side" if n <= 4 else "table"
+    return snap, (f"Card ({kind}): {', '.join(t['team'] for t in snap['teams'])} "
                   "(posted with the reply; for a reply you send yourself, save the image and attach it)")
 
 

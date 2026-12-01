@@ -3,7 +3,7 @@ needs them, and code checks the reply before Dan sees it.
 
   answer(book, mention, parent) -> {"status", "reply", "note", "by", "lookups", "problems", "rejected", "usage",
                                     "card", "pairs"}
-  card: for a post Dan picked, the two teams the model says the post compares (h2h_card.py draws them);
+  card: for a post Dan picked, the 2 to 16 teams the model says the post compares (h2h_card.py draws them);
   pairs: the teams of every matchup lookup, the fallback when the model leaves card out
   status: "drafted" (a reply passed every check), "declined" (the model chose not to answer),
           "failed" (its reply failed the checks twice, it looked things up too often, or the model errored)
@@ -119,8 +119,8 @@ REPLY_TOOL = {
         "skip": {"type": "boolean"},
         "note": {"type": "string", "description": "For the reviewer only: which facts the reply rests on, or why skip."},
         "card": {"type": "array", "items": {"type": "string"},
-                 "description": "Only when asked for in the message: the two teams the post compares, exactly as "
-                                "the lookups take them, for a head-to-head card. Leave it out otherwise."}},
+                 "description": "Only when asked for in the message: the teams the post compares (2 to 16), exactly "
+                                "as the lookups take them, for a comparison card. Leave it out otherwise."}},
         "required": ["reply", "skip", "note"]},
 }
 TOOLS = [{k: v for k, v in t.items() if k != "fn"} for t in X.LOOKUPS] + [REPLY_TOOL]
@@ -160,13 +160,16 @@ def problems(reply, plain, signed_forms):
     return out
 
 
-CARD_ASK = ("A head-to-head card can go with this post (Dan, 1 Dec 2026). If the post compares, ranks or argues "
-            "about two teams (who is better, why one is above the other, X vs Y), look up matchup for them and set "
-            "card to those two teams, exactly as the lookups take them. The card shows both teams' position, Team "
-            "Rating, record, the four parts of the Team Rating side by side, their game, best wins and position by "
-            "week. Your text is then its caption: sum up what the numbers say about the comparison (who is ahead "
-            "and the part that decides it, in fan terms), not a list of the numbers on the card. If the post is not "
-            "about two teams, leave card out.")
+CARD_MAX = 16          # h2h_card.MAX_TEAMS
+CARD_ASK = ("A comparison card can go with this post (Dan, 1 Dec 2026). If the post compares, ranks or argues about "
+            "teams (who is better, why one is above another, X vs Y, how a group or a conference stacks up), set card "
+            "to those teams, exactly as the lookups take them: two teams get a head-to-head card, three or four a "
+            "side-by-side card, five to 16 a table. The card shows each team's position, Team Rating, record and the "
+            "four parts of the Team Rating side by side (with two to four teams also their games against each other, "
+            "best wins and position by week). Look up matchup for two teams, or the teams you need. Your text is then "
+            "the card's caption: sum up what the numbers say about the comparison (who is ahead and the part that "
+            "decides it, in fan terms), not a list of the numbers on the card. If the post is not about specific "
+            "teams, or names more than 16, leave card out.")
 
 
 def user_text(mention, parent, book, picked=None):
@@ -240,7 +243,7 @@ def answer(book, mention, parent="", readme_path=README, provider=None, model=No
             if not why:
                 card = a.get("card")
                 out.update({"status": "drafted", "reply": reply, "note": note, "problems": [],
-                            "card": [str(x) for x in card][:2] if isinstance(card, list) and len(card) == 2 else None})
+                            "card": [str(x) for x in card] if isinstance(card, list) and 2 <= len(card) <= CARD_MAX else None})
                 return out
             out["rejected"], out["problems"] = reply, why
             if rewrites >= MAX_REWRITES:
