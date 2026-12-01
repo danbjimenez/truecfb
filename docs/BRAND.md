@@ -90,6 +90,10 @@ The look changed on 29 Nov 2026 (Dan): a racing look in the F1 broadcast style, 
 - **First two out** (Dan, 29 Nov 2026): two rows of their own under the bracket, set apart, each with a gray "OUT" box.
 - **Projected title games** (Dan, 29 Nov 2026): a title game not yet played counts as a win for the higher-ranked team by the betting spread, and the ratings, records, seeds and first two out on the card are the engine's projection with those results. Footer: the CFP's rules in one line, truecfb.com.
 
+## Head-to-head card (X replies and quote posts, 1 Dec 2026)
+
+For a post Dan shares in Telegram that compares or argues about two teams (`src/h2h_card.py`, 4:5). The higher-ranked team on the left. Each team: P box (red for P1), color sliver, logo, name, record and conference, CFP and AP ranks, Team Rating. Then the gap in Team Rating; the Team Rating split into its four average parts (win/loss, opponent strength, margin, venue) with a bar from the middle toward the team each part favors, in that team's color; their game if they played, each team's best win and lowest Game Rating; and each team's position after every week (below P50 sits on the bottom line, "P50+"). Line and bar colors are the team colors lightened to read on carbon; when the two look alike (same hue family), the second team's turns white. The post's text is the caption: what the numbers say, not the card's numbers again.
+
 ## The site, after the posted cards (facelift, 29 Nov 2026)
 
 Dan asked for the site to use what the X cards settled:

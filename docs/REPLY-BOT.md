@@ -129,6 +129,7 @@ When Dan sees a post @truecfb should answer, he shares its link with the Telegra
 - The same checks as a mention: the author's opt-out, posts marked sensitive, every number checked against the engine. Not drafted twice, and never @truecfb's own posts.
 - A picked post is not a mention: it does not move the Worker's record of the newest mention handled.
 - Each quote post is approved by Dan, like every reply; X's automation rules still apply (no bulk or keyword-driven posting).
+- **Head-to-head card (1 Dec 2026, Dan's call).** When the picked post compares or argues about two teams, the model sets `card` to those two teams (or, if it leaves it out, the last two it looked up with `matchup`) and its text becomes the caption: what the numbers say about the comparison, not the card's numbers again. `src/h2h_card.py` draws the card from the engine's published files; the numbers are saved with the draft (`replies.json`), so the card posted is the one Dan saw. Telegram gets the card as a photo, with the reply as its caption, just above the draft. **Post reply** attaches it. For **Reply on X (you send it)**, save the photo from Telegram and attach it in X's reply box: X's intent link can only fill in text. X's docs say quote posts through the API need an Enterprise plan (read 1 Dec 2026), so **Post as quote** may be refused with or without a card; none has been posted that way yet.
 
 ### The pieces
 
@@ -140,6 +141,7 @@ When Dan sees a post @truecfb should answer, he shares its link with the Telegra
 | `src/reply_whatif.py`, `site/whatif.json` | What-ifs: the frozen engine re-run on the newest season with one made-up result added; the file is the season's unrounded engine inputs, written by `run_all.py` |
 | `src/reply_model.py` | The conversation with the model, with tool calls, for Grok (xAI) and Claude. Grok when `XAI_API_KEY` is set, Claude with `REPLY_PROVIDER=claude` |
 | `src/reply_bot.py` | `draft` (read mentions, filter, the model answers, save), `send` (Telegram), `post` (one approved reply) |
+| `src/h2h_card.py`, `tests/test_h2h_card.py` | The head-to-head card for a picked post about two teams, and its tests |
 | `src/reply_eval.py`, `data/bot/reply_samples.json` | 83 made-up mentions, each marked reply, skip or either (how-it-works, why-is-X-ranked-there, the CFP, best losses, games not yet played, a player question, prompt injections), to try a model on |
 | `tests/test_reply_bot.py` | Every lookup on every season; the Game Rating split against every published game; the number and wording checks; the loop, the rewrite and skips with a stand-in model |
 | `.github/workflows/reply-draft.yml` | Started by the Worker; drafts and sends to Telegram |

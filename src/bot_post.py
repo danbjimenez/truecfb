@@ -60,6 +60,11 @@ def upload_card(auth, d):
     """Upload the result card and set its alt text. Returns the media id."""
     png = io.BytesIO()
     BD.image(d).save(png, format="PNG", optimize=True)
+    return upload_png(auth, png, d.get("alt", d["post"]))
+
+
+def upload_png(auth, png, alt):
+    """Upload a PNG (a BytesIO) and set its alt text. Returns the media id."""
     r = requests.post("https://api.x.com/2/media/upload", auth=auth, timeout=60,
                       data={"media_category": "tweet_image"},
                       files={"media": ("card.png", png.getvalue(), "image/png")})
@@ -73,7 +78,7 @@ def upload_card(auth, d):
         if r.status_code not in (200, 201):
             raise RuntimeError(f"card upload refused ({r.status_code}): {x_error(r)}")
         media_id = r.json()["media_id_string"]
-    alt = d.get("alt", d["post"])[:1000]
+    alt = alt[:1000]
     m = requests.post("https://api.x.com/2/media/metadata", auth=auth, timeout=30,
                       json={"id": media_id, "metadata": {"alt_text": {"text": alt}}})
     if m.status_code not in (200, 201):   # the post still goes out; alt text is a nice-to-have

@@ -38,6 +38,7 @@ from requests_oauthlib import OAuth1
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reply_agent as A  # noqa: E402
 import reply_book as R  # noqa: E402
+import reply_facts as X  # noqa: E402
 
 HANDLE = "truecfb"
 API = "https://api.x.com/2"
@@ -290,12 +291,15 @@ def draft(site_dir, bot_dir, outbox_path):
                 "", looked])})
             continue
         item.update({"status": "drafted", "reply": res["reply"], "by": res["by"]})
+        snap, card_line = (card_for(book, res) if picked else (None, None))
+        if snap:
+            item["card"] = snap
         seen_threads.add((user, item["thread"]))
         drafted += 1
         outbox.append({"id": pid, "mode": item.get("mode", "reply"), "picked": bool(picked), "reply": res["reply"],
-                       "text": "\n".join(top + [
+                       "card": snap, "text": "\n".join(top + [
             "", f"Reply (written by {res['by']}, every number checked against the engine):", res["reply"],
-            "", *([f"Based on: {res['note']}"] if res["note"] else []), looked])})
+            "", *([f"Based on: {res['note']}"] if res["note"] else []), *([card_line] if card_line else []), looked])})
 
     if skipped:
         outbox.append({"id": None, "text": "Mentions not drafted:\n" + "\n".join(f"- {s}" for s in skipped)})
@@ -309,6 +313,32 @@ def draft(site_dir, bot_dir, outbox_path):
         save(os.path.join(site_dir, "replies.json"), {"newest": state.get("newest"), "updated": now()})
     save(outbox_path, outbox)
     print(f"{drafted} draft(s), {len(skipped)} not drafted")
+
+
+def card_for(book, res):
+    """The head-to-head card for a picked post (Dan, 1 Dec 2026): the two teams the model named, or failing that
+    the last two it looked up with matchup. Returns (snapshot or None, a line for the Telegram draft)."""
+    import h2h_card as H
+    pair = res.get("card") or (res.get("pairs") or [None])[-1]
+    if not pair:
+        return None, None
+    try:
+        a, b = (X.team_name(book, t, book.current) for t in pair)
+        if a == b:
+            return None, None
+        snap = H.snapshot(book, a, b)
+    except Exception as err:      # a name that isn't a current FBS team, or a team with no games yet
+        return None, f"No head-to-head card: {str(err)[:120]}"
+    return snap, (f"Card: head to head, {snap['teams'][0]['team']} vs {snap['teams'][1]['team']} "
+                  "(posted with the reply; for a reply you send yourself, save the image and attach it)")
+
+
+def card_png(snap):
+    import io
+    import h2h_card as H
+    png = io.BytesIO()
+    H.render(snap).save(png, format="PNG", optimize=True)
+    return png
 
 
 def intent_link(post_id, text):
@@ -334,6 +364,16 @@ def send(outbox_path):
                 # so it can go under a post that does not tag @truecfb. Not recorded as posted.
                 rows.insert(0, [{"text": "Reply on X (you send it)", "url": intent_link(m["id"], m["reply"])}])
             body["reply_markup"] = {"inline_keyboard": rows}
+        if m.get("card"):
+            try:
+                token = os.environ["TELEGRAM_BOT_TOKEN"]
+                r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", timeout=60,
+                                  data={"chat_id": chat, "caption": m.get("reply", "")[:1024]},
+                                  files={"photo": ("h2h.png", card_png(m["card"]).getvalue(), "image/png")})
+                if r.status_code != 200:
+                    raise RuntimeError(f"Telegram sendPhoto {r.status_code}: {r.text[:200]}")
+            except Exception as err:
+                print(f"::warning::could not send the card to Telegram: {scrub(err)}")
         try:
             tg("sendMessage", body)
         except Exception as err:
@@ -386,6 +426,14 @@ def post(bot_dir, mention_id, msg_id=None, mode=None):
         body = {"text": item["reply"], "reply": {"in_reply_to_tweet_id": mention_id}}
         if others:
             body["reply"]["exclude_reply_user_ids"] = sorted(others)
+    if item.get("card"):
+        import bot_post as BP
+        import h2h_card as H
+        try:
+            body["media"] = {"media_ids": [BP.upload_png(a, card_png(item["card"]), H.alt(item["card"]))]}
+        except Exception as err:
+            tell(f"Not posted: the head-to-head card did not upload ({scrub(err)}).", msg_id)
+            sys.exit("card upload failed")
     r = requests.post(f"{API}/tweets", json=body, auth=a, timeout=30)
     if r.status_code not in (200, 201):
         why = x_error(r)
