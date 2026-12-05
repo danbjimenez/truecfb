@@ -18978,5 +18978,246 @@
    }
   },
   "created": "2026-12-05T05:08:10Z"
+ },
+ "401874049": {
+  "post": "New Mexico moves up to #31 in the TrueCFB ranking with a 30-27 win over #40-ranked North Dakota State. New Mexico's Team Rating rises 1.0 to 59.1. North Dakota State falls to #45.\n#GoLobos #GoBison",
+  "length": 197,
+  "alt": "FINAL: New Mexico 30, North Dakota State 27 · home win\nMatchup Rating 113\nNew Mexico: Game Rating 71.3 · Team Rating 59.1 (+0.9)\nNorth Dakota State: Game Rating 41.3 · Team Rating 53.5 (-1.0)\nRipple: Oklahoma +0.1 (beat New Mexico)",
+  "day": "2026-12-04",
+  "matchup_rating": 113,
+  "teams": [
+   "New Mexico",
+   "North Dakota State"
+  ],
+  "impact": {
+   "game_id": 401874049,
+   "season": 2026,
+   "week": 14,
+   "day": "2026-12-04",
+   "season_type": "regular",
+   "note": "Mountain West Championship",
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 113,
+   "matchup_pct": 75,
+   "winner": "New Mexico",
+   "teams": [
+    {
+     "team": "New Mexico",
+     "fbs": true,
+     "points": 30,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 3.5,
+      "margin": 0.75,
+      "venue": -3.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 82,
+     "game_rating": 71.3,
+     "rating_before": 58.1,
+     "rating_after": 59.1,
+     "change": 0.9,
+     "rank_before": 32,
+     "rank_after": 31,
+     "bonus": 9.1,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "North Dakota State",
+     "fbs": true,
+     "points": 27,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 9.1,
+      "margin": -0.75,
+      "venue": 3.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 38,
+     "game_rating": 41.3,
+     "rating_before": 54.5,
+     "rating_after": 53.5,
+     "change": -1.0,
+     "rank_before": 40,
+     "rank_after": 45,
+     "bonus": 3.5,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Utah",
+    "rating": 76.0
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Oklahoma",
+      "change": 0.09,
+      "rating_after": 65.3,
+      "rank_before": 16,
+      "rank_after": 16,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico State",
+      "change": 0.07,
+      "rating_after": 27.9,
+      "rank_before": 130,
+      "rank_after": 130,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Central Michigan",
+      "change": 0.07,
+      "rating_after": 41.0,
+      "rank_before": 106,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Northern Illinois",
+      "change": -0.09,
+      "rating_after": 22.8,
+      "rank_before": 136,
+      "rank_after": 136,
+      "link": [
+       {
+        "vs": "North Dakota State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sacramento State",
+      "change": -0.08,
+      "rating_after": 20.8,
+      "rank_before": 138,
+      "rank_after": 138,
+      "link": [
+       {
+        "vs": "North Dakota State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Jacksonville State",
+      "change": -0.07,
+      "rating_after": 51.8,
+      "rank_before": 57,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "North Dakota State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oklahoma",
+      "change": 0.09,
+      "rating_after": 65.3,
+      "rank_before": 16,
+      "rank_after": 16,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Northern Illinois",
+      "change": -0.09,
+      "rating_after": 22.8,
+      "rank_before": 136,
+      "rank_after": 136,
+      "link": [
+       {
+        "vs": "North Dakota State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sacramento State",
+      "change": -0.08,
+      "rating_after": 20.8,
+      "rank_before": 138,
+      "rank_after": 138,
+      "link": [
+       {
+        "vs": "North Dakota State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico State",
+      "change": 0.07,
+      "rating_after": 27.9,
+      "rank_before": 130,
+      "rank_after": 130,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Central Michigan",
+      "change": 0.07,
+      "rating_after": 41.0,
+      "rank_before": 106,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 6
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-05T06:31:42Z"
  }
 }
