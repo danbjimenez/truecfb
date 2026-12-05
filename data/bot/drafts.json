@@ -18247,5 +18247,246 @@
    }
   },
   "created": "2026-12-05T02:31:31Z"
+ },
+ "401869546": {
+  "post": "Georgia Southern moves up to #37 in the TrueCFB ranking with a 41-17 win over #43-ranked Louisiana Tech. Georgia Southern's Team Rating rises 1.7 to 55.2. Louisiana Tech falls to #53.\n#HailSouthern #LATech",
+  "length": 205,
+  "alt": "FINAL: Georgia Southern 41, Louisiana Tech 17 · home win\nMatchup Rating 107\nGeorgia Southern: Game Rating 75.2 · Team Rating 55.2 (+1.6)\nLouisiana Tech: Game Rating 32.2 · Team Rating 52.2 (-1.6)\nRipple: James Madison +0.2 (beat Georgia Southern)",
+  "day": "2026-12-04",
+  "matchup_rating": 107,
+  "teams": [
+   "Georgia Southern",
+   "Louisiana Tech"
+  ],
+  "impact": {
+   "game_id": 401869546,
+   "season": 2026,
+   "week": 14,
+   "day": "2026-12-04",
+   "season_type": "regular",
+   "note": "Sun Belt Championship",
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 107,
+   "matchup_pct": 68,
+   "winner": "Georgia Southern",
+   "teams": [
+    {
+     "team": "Georgia Southern",
+     "fbs": true,
+     "points": 41,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 2.2,
+      "margin": 6.0,
+      "venue": -3.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 88,
+     "game_rating": 75.2,
+     "rating_before": 53.5,
+     "rating_after": 55.2,
+     "change": 1.6,
+     "rank_before": 45,
+     "rank_after": 37,
+     "bonus": 5.2,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Louisiana Tech",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 5.2,
+      "margin": -6.0,
+      "venue": 3.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 27,
+     "game_rating": 32.2,
+     "rating_before": 53.8,
+     "rating_after": 52.2,
+     "change": -1.6,
+     "rank_before": 43,
+     "rank_after": 53,
+     "bonus": 2.2,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 75.9
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "James Madison",
+      "change": 0.19,
+      "rating_after": 53.7,
+      "rank_before": 46,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": 0.18,
+      "rating_after": 35.1,
+      "rank_before": 118,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Marshall",
+      "change": 0.18,
+      "rating_after": 41.4,
+      "rank_before": 104,
+      "rank_after": 103,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Southern Miss",
+      "change": -0.19,
+      "rating_after": 33.3,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Louisiana Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UL Monroe",
+      "change": -0.19,
+      "rating_after": 25.1,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "Louisiana Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "South Alabama",
+      "change": -0.18,
+      "rating_after": 44.6,
+      "rank_before": 89,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Louisiana Tech",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Southern Miss",
+      "change": -0.19,
+      "rating_after": 33.3,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Louisiana Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": 0.19,
+      "rating_after": 53.7,
+      "rank_before": 46,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UL Monroe",
+      "change": -0.19,
+      "rating_after": 25.1,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "Louisiana Tech",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": 0.18,
+      "rating_after": 35.1,
+      "rank_before": 118,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "South Alabama",
+      "change": -0.18,
+      "rating_after": 44.6,
+      "rank_before": 89,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Louisiana Tech",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 27
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-05T03:46:15Z"
  }
 }
