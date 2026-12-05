@@ -19460,5 +19460,246 @@
    }
   },
   "created": "2026-12-05T20:21:27Z"
+ },
+ "401869536": {
+  "post": "Toledo moves up to #48 in the TrueCFB ranking with a 17-16 win over #75-ranked Buffalo. Toledo's Team Rating rises 1.1 to 53.0. Buffalo falls to #79.\n#ToledoRockets #UBBulls",
+  "length": 173,
+  "alt": "FINAL: Toledo 17, Buffalo 16 · neutral site\nMatchup Rating 100\nToledo: Game Rating 67.1 · Team Rating 53.0 (+1.1) · #56 → #48\nBuffalo: Game Rating 32.8 · Team Rating 46.9 (-1.1) · #75 → #79\nRipple: Michigan State +0.1 (beat Toledo) · Florida International -0.1 (beat Buffalo)",
+  "day": "2026-12-05",
+  "matchup_rating": 100,
+  "teams": [
+   "Buffalo",
+   "Toledo"
+  ],
+  "impact": {
+   "game_id": 401869536,
+   "season": 2026,
+   "week": 14,
+   "day": "2026-12-05",
+   "season_type": "regular",
+   "note": "MAC Championship",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 100,
+   "matchup_pct": 56,
+   "winner": "Toledo",
+   "teams": [
+    {
+     "team": "Buffalo",
+     "fbs": true,
+     "points": 16,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 3.0,
+      "margin": -0.25,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 28,
+     "game_rating": 32.8,
+     "rating_before": 48.0,
+     "rating_after": 46.9,
+     "change": -1.1,
+     "rank_before": 75,
+     "rank_after": 79,
+     "bonus": -3.1,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Toledo",
+     "fbs": true,
+     "points": 17,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -3.1,
+      "margin": 0.25,
+      "venue": 0.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 76,
+     "game_rating": 67.1,
+     "rating_before": 51.9,
+     "rating_after": 53.0,
+     "change": 1.1,
+     "rank_before": 56,
+     "rank_after": 48,
+     "bonus": 3.0,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Utah",
+    "rating": 76.0
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Michigan State",
+      "change": 0.12,
+      "rating_after": 46.3,
+      "rank_before": 80,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "San Diego State",
+      "change": 0.12,
+      "rating_after": 45.2,
+      "rank_before": 87,
+      "rank_after": 87,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sacramento State",
+      "change": 0.12,
+      "rating_after": 20.9,
+      "rank_before": 138,
+      "rank_after": 138,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Florida International",
+      "change": -0.1,
+      "rating_after": 36.0,
+      "rank_before": 112,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Buffalo",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Miami (OH)",
+      "change": -0.1,
+      "rating_after": 46.9,
+      "rank_before": 79,
+      "rank_after": 78,
+      "link": [
+       {
+        "vs": "Buffalo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Akron",
+      "change": -0.09,
+      "rating_after": 27.0,
+      "rank_before": 131,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Buffalo",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Michigan State",
+      "change": 0.12,
+      "rating_after": 46.3,
+      "rank_before": 80,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "San Diego State",
+      "change": 0.12,
+      "rating_after": 45.2,
+      "rank_before": 87,
+      "rank_after": 87,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sacramento State",
+      "change": 0.12,
+      "rating_after": 20.9,
+      "rank_before": 138,
+      "rank_after": 138,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Eastern Michigan",
+      "change": 0.12,
+      "rating_after": 34.3,
+      "rank_before": 120,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Temple",
+      "change": 0.1,
+      "rating_after": 30.2,
+      "rank_before": 127,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 11
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-05T20:51:28Z"
  }
 }
