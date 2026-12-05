@@ -1,5 +1,5 @@
 {
- "newest": "2129041770290049133",
+ "newest": "2129333415338266859",
  "items": {
   "2125457972080038164": {
    "at": "2026-11-25T05:16:02Z",
@@ -927,6 +927,29 @@
    ],
    "status": "drafted",
    "reply": "Right. A Utah win moves BYU up. Texas Tech falls behind Alabama and BYU, from #8 to #10. BYU's season is done, so that's the climb.",
+   "by": "grok-4.7"
+  },
+  "2129333415338266859": {
+   "at": "2026-12-05T21:54:08Z",
+   "user": "866bd1a3954dd951",
+   "thread": "2129320066655412410",
+   "model": "grok-4.7",
+   "lookups": [
+    "rankings",
+    "upcoming",
+    "stakes",
+    "polls",
+    "what_if",
+    "what_if",
+    "what_if",
+    "upcoming",
+    "conference",
+    "conference",
+    "conference",
+    "conference"
+   ],
+   "status": "drafted",
+   "reply": "Utah already beat Texas Tech and sits atop TrueCFB, and Wake Forest already beat Miami. A Georgia win would put Georgia at #1 and leave Texas at #3. A close Indiana win would move Indiana past Texas Tech.",
    "by": "grok-4.7"
   }
  }
