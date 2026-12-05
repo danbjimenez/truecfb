@@ -19219,5 +19219,246 @@
    }
   },
   "created": "2026-12-05T06:31:42Z"
+ },
+ "401858318": {
+  "post": "Wake Forest moves up to #5 in the TrueCFB ranking with a 34-31 win over #5-ranked Miami. Wake Forest's Team Rating rises 1.6 to 71.9. Miami falls to #6.\n#GoDeacs #GoCanes",
+  "length": 170,
+  "alt": "FINAL: Wake Forest 34, Miami 31 · neutral site\nMatchup Rating 143\nWake Forest: Game Rating 92.0 · Team Rating 71.9 (+1.6) · #7 → #5\nMiami: Game Rating 51.2 · Team Rating 71.2 (-1.6) · #5 → #6\nRipple: NC State +0.1 (lost to Wake Forest) · Boston College -0.2 (lost to Miami)",
+  "day": "2026-12-05",
+  "matchup_rating": 143,
+  "teams": [
+   "Miami",
+   "Wake Forest"
+  ],
+  "impact": {
+   "game_id": 401858318,
+   "season": 2026,
+   "week": 14,
+   "day": "2026-12-05",
+   "season_type": "regular",
+   "note": "ACC Championship",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 143,
+   "matchup_pct": 99,
+   "winner": "Wake Forest",
+   "teams": [
+    {
+     "team": "Miami",
+     "fbs": true,
+     "points": 31,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 21.9,
+      "margin": -0.75,
+      "venue": 0.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 53,
+     "game_rating": 51.2,
+     "rating_before": 72.9,
+     "rating_after": 71.2,
+     "change": -1.6,
+     "rank_before": 5,
+     "rank_after": 6,
+     "bonus": 21.2,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Wake Forest",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 21.2,
+      "margin": 0.75,
+      "venue": 0.0
+     },
+     "record": [
+      12,
+      1
+     ],
+     "game_rating_pct": 99,
+     "game_rating": 92.0,
+     "rating_before": 70.3,
+     "rating_after": 71.9,
+     "change": 1.6,
+     "rank_before": 7,
+     "rank_after": 5,
+     "bonus": 21.9,
+     "season_best": false,
+     "team_best": true
+    }
+   ],
+   "leader": {
+    "team": "Utah",
+    "rating": 76.0
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "NC State",
+      "change": 0.15,
+      "rating_after": 45.3,
+      "rank_before": 86,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "California",
+      "change": 0.14,
+      "rating_after": 41.8,
+      "rank_before": 101,
+      "rank_after": 100,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": 0.14,
+      "rating_after": 44.5,
+      "rank_before": 93,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Boston College",
+      "change": -0.17,
+      "rating_after": 44.8,
+      "rank_before": 88,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Pittsburgh",
+      "change": -0.16,
+      "rating_after": 48.1,
+      "rank_before": 73,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Clemson",
+      "change": -0.15,
+      "rating_after": 57.0,
+      "rank_before": 33,
+      "rank_after": 33,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Boston College",
+      "change": -0.17,
+      "rating_after": 44.8,
+      "rank_before": 88,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Pittsburgh",
+      "change": -0.16,
+      "rating_after": 48.1,
+      "rank_before": 73,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Clemson",
+      "change": -0.15,
+      "rating_after": 57.0,
+      "rank_before": 33,
+      "rank_after": 33,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "NC State",
+      "change": 0.15,
+      "rating_after": 45.3,
+      "rank_before": 86,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Wake Forest",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "North Carolina",
+      "change": -0.14,
+      "rating_after": 53.3,
+      "rank_before": 46,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "Miami",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 16
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-05T20:21:27Z"
  }
 }
