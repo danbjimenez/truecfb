@@ -18006,5 +18006,246 @@
    ]
   },
   "created": "2026-12-02T00:31:13Z"
+ },
+ "401869535": {
+  "post": "Jacksonville State upsets #35-ranked Liberty 20-17 on the road and moves up to #57 in the TrueCFB ranking. Jacksonville State's Team Rating rises 2.2 to 51.7. Liberty falls to #40.\n#JaxState #LibertyFlames",
+  "length": 205,
+  "alt": "FINAL: Jacksonville State 20, Liberty 17 · road win\nMatchup Rating 106\nJacksonville State: Game Rating 77.8 · Team Rating 51.7 (+2.2)\nLiberty: Game Rating 28.0 · Team Rating 54.0 (-2.2)\nRipple: North Dakota State +0.2 (beat Jacksonville State)",
+  "day": "2026-12-04",
+  "matchup_rating": 106,
+  "teams": [
+   "Liberty",
+   "Jacksonville State"
+  ],
+  "impact": {
+   "game_id": 401869535,
+   "season": 2026,
+   "week": 14,
+   "day": "2026-12-04",
+   "season_type": "regular",
+   "note": "Conference USA Championship",
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 106,
+   "matchup_pct": 65,
+   "winner": "Jacksonville State",
+   "teams": [
+    {
+     "team": "Liberty",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 1.7,
+      "margin": -0.75,
+      "venue": -3.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 21,
+     "game_rating": 28.0,
+     "rating_before": 56.2,
+     "rating_after": 54.0,
+     "change": -2.2,
+     "rank_before": 35,
+     "rank_after": 40,
+     "bonus": 4.0,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Jacksonville State",
+     "fbs": true,
+     "points": 20,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": 4.0,
+      "margin": 0.75,
+      "venue": 3.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 92,
+     "game_rating": 77.8,
+     "rating_before": 49.5,
+     "rating_after": 51.7,
+     "change": 2.2,
+     "rank_before": 68,
+     "rank_after": 57,
+     "bonus": 1.7,
+     "season_best": false,
+     "team_best": true
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 75.9
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Dakota State",
+      "change": 0.22,
+      "rating_after": 54.5,
+      "rank_before": 40,
+      "rank_after": 39,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ohio",
+      "change": 0.18,
+      "rating_after": 45.7,
+      "rank_before": 85,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia Southern",
+      "change": 0.14,
+      "rating_after": 53.5,
+      "rank_before": 47,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Coastal Carolina",
+      "change": -0.21,
+      "rating_after": 35.0,
+      "rank_before": 118,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": -0.21,
+      "rating_after": 53.5,
+      "rank_before": 44,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ball State",
+      "change": -0.17,
+      "rating_after": 29.2,
+      "rank_before": 128,
+      "rank_after": 128,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "North Dakota State",
+      "change": 0.22,
+      "rating_after": 54.5,
+      "rank_before": 40,
+      "rank_after": 39,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": -0.21,
+      "rating_after": 35.0,
+      "rank_before": 118,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": -0.21,
+      "rating_after": 53.5,
+      "rank_before": 44,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ohio",
+      "change": 0.18,
+      "rating_after": 45.7,
+      "rank_before": 85,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Ball State",
+      "change": -0.17,
+      "rating_after": 29.2,
+      "rank_before": 128,
+      "rank_after": 128,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 6
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-05T02:31:31Z"
  }
 }
