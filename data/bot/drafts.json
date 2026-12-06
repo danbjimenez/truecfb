@@ -20183,5 +20183,246 @@
    }
   },
   "created": "2026-12-06T04:36:32Z"
+ },
+ "401869532": {
+  "post": "UTSA keeps its #27 spot in the TrueCFB ranking with a 39-38 overtime win over #41-ranked North Texas. UTSA's Team Rating rises 0.8 to 60.8. North Texas falls to #47.\n#BirdsUp #GMG",
+  "length": 179,
+  "alt": "FINAL: UTSA 39, North Texas 38 (OT) · home win\nMatchup Rating 114\nUTSA: Game Rating 70.4 · Team Rating 60.8 (+0.8) · #27\nNorth Texas: Game Rating 43.5 · Team Rating 53.1 (-0.8) · #41 → #47\nRipple: Colorado State +0.1 (lost to UTSA) · UNLV -0.1 (lost to North Texas)",
+  "day": "2026-12-05",
+  "matchup_rating": 114,
+  "teams": [
+   "UTSA",
+   "North Texas"
+  ],
+  "impact": {
+   "game_id": 401869532,
+   "season": 2026,
+   "week": 14,
+   "day": "2026-12-05",
+   "season_type": "regular",
+   "note": "American Championship",
+   "overtime": true,
+   "neutral": false,
+   "matchup_rating": 114,
+   "matchup_pct": 76,
+   "winner": "UTSA",
+   "teams": [
+    {
+     "team": "UTSA",
+     "fbs": true,
+     "points": 39,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 3.1,
+      "margin": 0.25,
+      "venue": -3.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 81,
+     "game_rating": 70.4,
+     "rating_before": 60.0,
+     "rating_after": 60.8,
+     "change": 0.8,
+     "rank_before": 27,
+     "rank_after": 27,
+     "bonus": 10.8,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "North Texas",
+     "fbs": true,
+     "points": 38,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 10.8,
+      "margin": -0.25,
+      "venue": 3.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 41,
+     "game_rating": 43.5,
+     "rating_before": 53.9,
+     "rating_after": 53.1,
+     "change": -0.8,
+     "rank_before": 41,
+     "rank_after": 47,
+     "bonus": 3.1,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Colorado State",
+      "change": 0.07,
+      "rating_after": 35.6,
+      "rank_before": 116,
+      "rank_after": 116,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas",
+      "change": 0.07,
+      "rating_after": 74.0,
+      "rank_before": 3,
+      "rank_after": 3,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": 0.06,
+      "rating_after": 44.5,
+      "rank_before": 91,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "UNLV",
+      "change": -0.07,
+      "rating_after": 49.6,
+      "rank_before": 66,
+      "rank_after": 67,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Indiana",
+      "change": -0.07,
+      "rating_after": 67.9,
+      "rank_before": 9,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Charlotte",
+      "change": -0.07,
+      "rating_after": 24.1,
+      "rank_before": 134,
+      "rank_after": 134,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Colorado State",
+      "change": 0.07,
+      "rating_after": 35.6,
+      "rank_before": 116,
+      "rank_after": 116,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UNLV",
+      "change": -0.07,
+      "rating_after": 49.6,
+      "rank_before": 66,
+      "rank_after": 67,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas",
+      "change": 0.07,
+      "rating_after": 74.0,
+      "rank_before": 3,
+      "rank_after": 3,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Indiana",
+      "change": -0.07,
+      "rating_after": 67.9,
+      "rank_before": 9,
+      "rank_after": 10,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Charlotte",
+      "change": -0.07,
+      "rating_after": 24.1,
+      "rank_before": 134,
+      "rank_after": 134,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 6
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-06T05:11:37Z"
  }
 }

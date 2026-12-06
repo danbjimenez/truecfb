@@ -10,33 +10,33 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 - Matchup Rating: the pot the two teams in a game split, 100 plus both teams' strengths.
 - Conference Rating: the plain average of its members' Team Ratings. Published, not used in the formula.
 
-## Current ranking: 2026 season, through week 13 (games through 28 Nov 2026)
+## Current ranking: 2026 season, through week 14 (games through 5 Dec 2026)
 
-1. [Georgia](https://truecfb.com/team/georgia): Team Rating 75.9, 11-1, SEC
-2. [Texas](https://truecfb.com/team/texas): Team Rating 75.7, 10-2, SEC
-3. [Utah](https://truecfb.com/team/utah): Team Rating 75.0, 12-0, Big 12
-4. [Notre Dame](https://truecfb.com/team/notre-dame): Team Rating 73.7, 11-1, FBS Independents
-5. [Miami](https://truecfb.com/team/miami): Team Rating 72.8, 11-1, ACC
-6. [Tennessee](https://truecfb.com/team/tennessee): Team Rating 70.6, 10-2, SEC
-7. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 70.3, 11-1, ACC
-8. [Texas Tech](https://truecfb.com/team/texas-tech): Team Rating 68.7, 11-1, Big 12
-9. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.4, 9-3, SEC
-10. [BYU](https://truecfb.com/team/byu): Team Rating 67.8, 10-2, Big 12
-11. [Indiana](https://truecfb.com/team/indiana): Team Rating 66.3, 10-2, Big Ten
+1. [Georgia](https://truecfb.com/team/georgia): Team Rating 77.7, 12-1, SEC
+2. [Utah](https://truecfb.com/team/utah): Team Rating 76.0, 13-0, Big 12
+3. [Texas](https://truecfb.com/team/texas): Team Rating 74.0, 10-3, SEC
+4. [Notre Dame](https://truecfb.com/team/notre-dame): Team Rating 73.5, 11-1, FBS Independents
+5. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 71.9, 12-1, ACC
+6. [Miami](https://truecfb.com/team/miami): Team Rating 71.2, 11-2, ACC
+7. [Tennessee](https://truecfb.com/team/tennessee): Team Rating 70.5, 10-2, SEC
+8. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.6, 9-3, SEC
+9. [BYU](https://truecfb.com/team/byu): Team Rating 67.9, 10-2, Big 12
+10. [Indiana](https://truecfb.com/team/indiana): Team Rating 67.9, 11-2, Big Ten
+11. [Texas Tech](https://truecfb.com/team/texas-tech): Team Rating 67.7, 11-2, Big 12
 12. [Iowa](https://truecfb.com/team/iowa): Team Rating 66.1, 10-2, Big Ten
-13. [UCLA](https://truecfb.com/team/ucla): Team Rating 65.8, 10-2, Big Ten
-14. [Florida](https://truecfb.com/team/florida): Team Rating 65.7, 8-4, SEC
-15. [USC](https://truecfb.com/team/usc): Team Rating 65.4, 9-3, Big Ten
-16. [Oklahoma](https://truecfb.com/team/oklahoma): Team Rating 65.3, 8-4, SEC
-17. [Ole Miss](https://truecfb.com/team/ole-miss): Team Rating 65.1, 8-4, SEC
-18. [Houston](https://truecfb.com/team/houston): Team Rating 64.3, 9-3, Big 12
+13. [Florida](https://truecfb.com/team/florida): Team Rating 65.7, 8-4, SEC
+14. [Oklahoma](https://truecfb.com/team/oklahoma): Team Rating 65.3, 8-4, SEC
+15. [USC](https://truecfb.com/team/usc): Team Rating 65.3, 9-3, Big Ten
+16. [Ole Miss](https://truecfb.com/team/ole-miss): Team Rating 65.1, 8-4, SEC
+17. [Houston](https://truecfb.com/team/houston): Team Rating 64.4, 9-3, Big 12
+18. [UCLA](https://truecfb.com/team/ucla): Team Rating 64.1, 10-3, Big Ten
 19. [Ohio State](https://truecfb.com/team/ohio-state): Team Rating 64.0, 8-4, Big Ten
-20. [LSU](https://truecfb.com/team/lsu): Team Rating 64.0, 7-5, SEC
-21. [Oregon](https://truecfb.com/team/oregon): Team Rating 63.7, 8-4, Big Ten
-22. [Auburn](https://truecfb.com/team/auburn): Team Rating 63.7, 8-4, SEC
+20. [Auburn](https://truecfb.com/team/auburn): Team Rating 63.8, 8-4, SEC
+21. [LSU](https://truecfb.com/team/lsu): Team Rating 63.7, 7-5, SEC
+22. [Oregon](https://truecfb.com/team/oregon): Team Rating 63.5, 8-4, Big Ten
 23. [Kentucky](https://truecfb.com/team/kentucky): Team Rating 63.0, 8-4, SEC
 24. [Arizona](https://truecfb.com/team/arizona): Team Rating 61.8, 9-3, Big 12
-25. [Louisville](https://truecfb.com/team/louisville): Team Rating 60.8, 8-4, ACC
+25. [Louisville](https://truecfb.com/team/louisville): Team Rating 60.9, 8-4, ACC
 
 All 138 FBS teams, with conference, record, strength (the key `bonus`) and the AP and CFP ranks: [rankings.json](https://truecfb.com/rankings.json)
 
