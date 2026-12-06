@@ -1,5 +1,5 @@
 {
- "newest": "2129381003110302040",
+ "newest": "2129443510705344961",
  "items": {
   "2125457972080038164": {
    "at": "2026-11-25T05:16:02Z",
@@ -982,6 +982,21 @@
    "thread": "2129320066655412410",
    "status": "skipped",
    "why": "already answered them in this thread"
+  },
+  "2129443510705344961": {
+   "at": "2026-12-06T05:15:58Z",
+   "user": "60d011322946296c",
+   "thread": "2129436537268195421",
+   "model": "grok-4.7",
+   "lookups": [
+    "matchup",
+    "team",
+    "team",
+    "polls"
+   ],
+   "status": "drafted",
+   "reply": "On results, Indiana is ahead of Iowa. A tougher schedule is most of the gap, and the title-game win over UCLA is their best result. The projection kept the committee's order going into week 14, Iowa at #10 and Indiana at #11.",
+   "by": "grok-4.7"
   }
  }
 }
