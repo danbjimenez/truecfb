@@ -25,8 +25,8 @@
    "wins": 12,
    "losses": 1,
    "bonus": 28,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 1,
+   "ap_rank": 1,
    "url": "https://truecfb.com/team/georgia"
   },
   {
@@ -37,8 +37,8 @@
    "wins": 13,
    "losses": 0,
    "bonus": 26,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 2,
+   "ap_rank": 2,
    "url": "https://truecfb.com/team/utah"
   },
   {
@@ -49,8 +49,8 @@
    "wins": 10,
    "losses": 3,
    "bonus": 24,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 5,
+   "ap_rank": 5,
    "url": "https://truecfb.com/team/texas"
   },
   {
@@ -61,8 +61,8 @@
    "wins": 11,
    "losses": 1,
    "bonus": 24,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 3,
+   "ap_rank": 3,
    "url": "https://truecfb.com/team/notre-dame"
   },
   {
@@ -73,8 +73,8 @@
    "wins": 12,
    "losses": 1,
    "bonus": 22,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 4,
+   "ap_rank": 4,
    "url": "https://truecfb.com/team/wake-forest"
   },
   {
@@ -85,8 +85,8 @@
    "wins": 11,
    "losses": 2,
    "bonus": 21,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 7,
+   "ap_rank": 6,
    "url": "https://truecfb.com/team/miami"
   },
   {
@@ -97,8 +97,8 @@
    "wins": 10,
    "losses": 2,
    "bonus": 21,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 6,
+   "ap_rank": 7,
    "url": "https://truecfb.com/team/tennessee"
   },
   {
@@ -109,8 +109,8 @@
    "wins": 9,
    "losses": 3,
    "bonus": 19,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 13,
+   "ap_rank": 13,
    "url": "https://truecfb.com/team/alabama"
   },
   {
@@ -121,8 +121,8 @@
    "wins": 10,
    "losses": 2,
    "bonus": 18,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 8,
+   "ap_rank": 10,
    "url": "https://truecfb.com/team/byu"
   },
   {
@@ -133,8 +133,8 @@
    "wins": 11,
    "losses": 2,
    "bonus": 18,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 9,
+   "ap_rank": 8,
    "url": "https://truecfb.com/team/indiana"
   },
   {
@@ -145,8 +145,8 @@
    "wins": 11,
    "losses": 2,
    "bonus": 18,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 10,
+   "ap_rank": 9,
    "url": "https://truecfb.com/team/texas-tech"
   },
   {
@@ -157,8 +157,8 @@
    "wins": 10,
    "losses": 2,
    "bonus": 16,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 11,
+   "ap_rank": 11,
    "url": "https://truecfb.com/team/iowa"
   },
   {
@@ -169,8 +169,8 @@
    "wins": 8,
    "losses": 4,
    "bonus": 16,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 19,
+   "ap_rank": 18,
    "url": "https://truecfb.com/team/florida"
   },
   {
@@ -181,8 +181,8 @@
    "wins": 8,
    "losses": 4,
    "bonus": 15,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 14,
+   "ap_rank": 17,
    "url": "https://truecfb.com/team/oklahoma"
   },
   {
@@ -193,8 +193,8 @@
    "wins": 9,
    "losses": 3,
    "bonus": 15,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 12,
+   "ap_rank": 12,
    "url": "https://truecfb.com/team/usc"
   },
   {
@@ -205,8 +205,8 @@
    "wins": 8,
    "losses": 4,
    "bonus": 15,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 21,
+   "ap_rank": 24,
    "url": "https://truecfb.com/team/ole-miss"
   },
   {
@@ -217,8 +217,8 @@
    "wins": 9,
    "losses": 3,
    "bonus": 14,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 18,
+   "ap_rank": 16,
    "url": "https://truecfb.com/team/houston"
   },
   {
@@ -229,8 +229,8 @@
    "wins": 10,
    "losses": 3,
    "bonus": 14,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 15,
+   "ap_rank": 15,
    "url": "https://truecfb.com/team/ucla"
   },
   {
@@ -241,8 +241,8 @@
    "wins": 8,
    "losses": 4,
    "bonus": 14,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 20,
+   "ap_rank": 22,
    "url": "https://truecfb.com/team/ohio-state"
   },
   {
@@ -253,8 +253,8 @@
    "wins": 8,
    "losses": 4,
    "bonus": 14,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 23,
+   "ap_rank": 23,
    "url": "https://truecfb.com/team/auburn"
   },
   {
@@ -277,8 +277,8 @@
    "wins": 8,
    "losses": 4,
    "bonus": 14,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 17,
+   "ap_rank": 20,
    "url": "https://truecfb.com/team/oregon"
   },
   {
@@ -289,7 +289,7 @@
    "wins": 8,
    "losses": 4,
    "bonus": 13,
-   "cfp_rank": null,
+   "cfp_rank": 24,
    "ap_rank": null,
    "url": "https://truecfb.com/team/kentucky"
   },
@@ -301,8 +301,8 @@
    "wins": 9,
    "losses": 3,
    "bonus": 12,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 16,
+   "ap_rank": 14,
    "url": "https://truecfb.com/team/arizona"
   },
   {
@@ -326,7 +326,7 @@
    "losses": 2,
    "bonus": 11,
    "cfp_rank": null,
-   "ap_rank": null,
+   "ap_rank": 21,
    "url": "https://truecfb.com/team/boise-state"
   },
   {
@@ -373,7 +373,7 @@
    "wins": 8,
    "losses": 4,
    "bonus": 9,
-   "cfp_rank": null,
+   "cfp_rank": 25,
    "ap_rank": null,
    "url": "https://truecfb.com/team/wisconsin"
   },
@@ -386,7 +386,7 @@
    "losses": 2,
    "bonus": 9,
    "cfp_rank": null,
-   "ap_rank": null,
+   "ap_rank": 25,
    "url": "https://truecfb.com/team/new-mexico"
   },
   {
@@ -397,8 +397,8 @@
    "wins": 8,
    "losses": 4,
    "bonus": 9,
-   "cfp_rank": null,
-   "ap_rank": null,
+   "cfp_rank": 22,
+   "ap_rank": 19,
    "url": "https://truecfb.com/team/washington"
   },
   {
