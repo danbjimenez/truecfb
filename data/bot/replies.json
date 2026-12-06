@@ -970,9 +970,11 @@
     "what_if",
     "stakes"
    ],
-   "status": "drafted",
+   "status": "posted",
    "reply": "Fair point. Texas Tech played a tougher schedule than Indiana and Iowa, and that's why they're still ahead. The 34-33 loss to Utah dropped them from #8 to #10 in TrueCFB, and a close win over UCLA would move Indiana past them.",
-   "by": "grok-4.7"
+   "by": "grok-4.7",
+   "reply_id": "2129367742344216835",
+   "posted": "2026-12-06T00:10:06Z"
   }
  }
 }
