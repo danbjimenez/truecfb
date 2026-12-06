@@ -19942,5 +19942,246 @@
    }
   },
   "created": "2026-12-06T00:51:39Z"
+ },
+ "401869534": {
+  "post": "Indiana moves up to #9 in the TrueCFB ranking with a 31-21 win over #13-ranked UCLA. Indiana's Team Rating rises 1.6 to 67.9. UCLA falls to #18.\n#IUFB #GoBruins",
+  "length": 160,
+  "alt": "FINAL: Indiana 31, UCLA 21 · neutral site\nMatchup Rating 132\nIndiana: Game Rating 86.6 · Team Rating 67.9 (+1.6) · #11 → #9\nUCLA: Game Rating 45.4 · Team Rating 64.1 (-1.7) · #13 → #18\nRipple: North Texas +0.1 (lost to Indiana) · California -0.2 (lost to UCLA)",
+  "day": "2026-12-05",
+  "matchup_rating": 132,
+  "teams": [
+   "Indiana",
+   "UCLA"
+  ],
+  "impact": {
+   "game_id": 401869534,
+   "season": 2026,
+   "week": 14,
+   "day": "2026-12-05",
+   "season_type": "regular",
+   "note": "Big Ten Championship",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 132,
+   "matchup_pct": 96,
+   "winner": "Indiana",
+   "teams": [
+    {
+     "team": "Indiana",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 14.1,
+      "margin": 2.5,
+      "venue": 0.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 97,
+     "game_rating": 86.6,
+     "rating_before": 66.3,
+     "rating_after": 67.9,
+     "change": 1.6,
+     "rank_before": 11,
+     "rank_after": 9,
+     "bonus": 17.9,
+     "season_best": false,
+     "team_best": true
+    },
+    {
+     "team": "UCLA",
+     "fbs": true,
+     "points": 21,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 17.9,
+      "margin": -2.5,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 43,
+     "game_rating": 45.4,
+     "rating_before": 65.8,
+     "rating_after": 64.1,
+     "change": -1.7,
+     "rank_before": 13,
+     "rank_after": 18,
+     "bonus": 14.1,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Texas",
+      "change": 0.14,
+      "rating_after": 53.9,
+      "rank_before": 43,
+      "rank_after": 41,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": 0.13,
+      "rating_after": 34.6,
+      "rank_before": 119,
+      "rank_after": 119,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Northwestern",
+      "change": 0.12,
+      "rating_after": 55.4,
+      "rank_before": 36,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "California",
+      "change": -0.17,
+      "rating_after": 41.7,
+      "rank_before": 100,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wisconsin",
+      "change": -0.17,
+      "rating_after": 59.3,
+      "rank_before": 30,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "San Diego State",
+      "change": -0.16,
+      "rating_after": 44.9,
+      "rank_before": 87,
+      "rank_after": 87,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "California",
+      "change": -0.17,
+      "rating_after": 41.7,
+      "rank_before": 100,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wisconsin",
+      "change": -0.17,
+      "rating_after": 59.3,
+      "rank_before": 30,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "San Diego State",
+      "change": -0.16,
+      "rating_after": 44.9,
+      "rank_before": 87,
+      "rank_after": 87,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Nevada",
+      "change": -0.15,
+      "rating_after": 37.4,
+      "rank_before": 110,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": -0.15,
+      "rating_after": 51.8,
+      "rank_before": 56,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "UCLA",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 17
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-06T04:36:32Z"
  }
 }
