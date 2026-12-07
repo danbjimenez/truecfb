@@ -18,6 +18,11 @@ position chart.
 
 Five to MAX_TEAMS, a rankings table: a row per team, columns for Team Rating and its four parts.
 
+The position chart marks conference championship weekend "CG" (a shaded column; the point whose games are all
+played in December, before the postseason), and the two-team card lists the title games its teams played. A
+playoff or bowl preview (preview_card.py) adds "seed", "host" and "label" to the snapshot: seeds in the headline,
+"<label>, at <host>" in the brand tab.
+
 Usage: h2h_card.py <site_dir> <bot_dir> <out.png> <team> <team> [<team> ...]
 """
 import os
@@ -60,9 +65,12 @@ def snapshot(book, *teams):
             "low": _game(min(gs, key=lambda g: g[6])) if gs else None,
             "path": [next((r[0] for r in snaps[k] if r[1] == t), None) for k in keys]})
     out.sort(key=lambda x: x["rank"])
+    cg = title_week(book, y, keys)
     snap = {"season": y, "when": book.when(y), "teams": out, "meeting": None, "games": [],
-            "weeks": [("F" if k == "final" else str(int(k[1:]) - 1) if k.startswith("w") else
-                       str(len([x for x in keys if x.startswith("w")]) + 1)) for k in keys]}
+            "weeks": [("CG" if k == cg else "F" if k == "final" else str(int(k[1:]) - 1) if k.startswith("w") else
+                       str(len([x for x in keys if x.startswith("w")]) + 1)) for k in keys],
+            "title_games": [{"team": t["team"], **_game(g)} for t in out for g in book.games(t["team"], y)
+                            if cg and g[-1] == cg]}
     if len(out) == 2:
         m = book.meeting(out[0]["team"], out[1]["team"], y)
         snap["meeting"] = [_game(g) for g in m] if m else None
@@ -74,6 +82,17 @@ def snapshot(book, *teams):
                     snap["games"].append({"team": ta["team"], **_game(m[0]), "opp_gr": m[1][6]})
         snap["games"].sort(key=lambda g: (int(g["date"][:2]) < 7, g["date"]))
     return snap
+
+
+def title_week(book, y, keys):
+    """The snapshot id of conference championship weekend: the last regular-season point whose games are all
+    played in December (bowls and the playoff go to "final"), or None when the season has not reached it."""
+    dates = {}
+    for t in book.teams(y):
+        for g in book.games(t, y):
+            dates.setdefault(g[-1], set()).add(g[0])
+    weeks = [k for k in keys if k != "final" and dates.get(k) and all(d.startswith("12-") for d in dates[k])]
+    return weeks[-1] if weeks else None
 
 
 # ---------- words ----------
@@ -109,13 +128,18 @@ def alt(snap):
         return s
     if len(ts) == 2:
         a, b = ts
-        head = (f"Head to head, TrueCFB, {snap['when']}: {a['team']} {num(gap(snap))} ahead of {b['team']} "
-                f"in Team Rating. ")
+        g = gap(snap)
+        hi, lo = (a, b) if g >= 0 else (b, a)
+        head = (f"Head to head, TrueCFB, {snap['when']}: " + (f"{a['team']} and {b['team']} level" if not g else
+                f"{hi['team']} {num(abs(g))} ahead of {lo['team']}") + " in Team Rating. ")
         meet = ""
         if snap["meeting"]:
             g = snap["meeting"][0]
             meet = f" They played: {a['team']} {g['pf']}-{g['pa']} {where(g)} {b['team']}."
         body = one(a) + " " + one(b) + meet
+        if snap.get("title_games"):
+            body += " Conference title games: " + "; ".join(
+                f"{g['team']} {result(g)} {where(g)} {g['opp']}" for g in snap["title_games"]) + "."
     else:
         head = f"{len(ts)} teams side by side by TrueCFB Team Rating, {snap['when']}. "
         body = " ".join(one(t, len(ts) <= 4) for t in ts)
@@ -185,11 +209,23 @@ def chart(c, snap, teams, col, top, bottom):
     n = len(snap["weeks"])
     X = lambda i: left + (right - left) * (i / max(n - 1, 1))
     Y = lambda r: top + (bottom - top) * ((min(r, lo) - 1) / (lo - 1))
+    if "CG" in snap["weeks"]:                       # conference championship weekend, shaded
+        i = snap["weeks"].index("CG")
+        x0 = (X(i - 1) + X(i)) / 2 if i else X(i) - 20
+        x1 = (X(i) + X(i + 1)) / 2 if i < n - 1 else right + 20
+        c.rect((x0, top - 12, x1, bottom + 4), "#22222c")
+        tg = snap.get("title_games")
+        if tg is not None and len(teams) == 2:
+            note = "CG = TITLE GAMES: " + ("; ".join(f"{g['team']} {result(g)} {where(g)} {g['opp']}" for g in tg)
+                                           if tg else "neither team played")
+        else:
+            note = "CG = conference title games"
+        c.text((W - 40, top - 26), note, c.fit(note, W - 80 - 300, 600, 13), L.DIM, "rm")
     for r in sorted({1, lo // 2 if lo > 10 else 5, lo}):
         c.rect((left, Y(r), right, Y(r) + .5), L.LINE)
         c.text((left - 12, Y(r)), f"P{r}" + ("+" if r == lo and worst > lo else ""), L.font(600, 12), L.FAINT, "rm")
     for i, wk in enumerate(snap["weeks"]):
-        c.text((X(i), bottom + 16), wk, L.font(600, 12), L.FAINT, "mm")
+        c.text((X(i), bottom + 16), wk, L.font(700 if wk == "CG" else 600, 12), L.WHITE if wk == "CG" else L.FAINT, "mm")
     c.text((left - 12, bottom + 16), "WK", L.font(700, 11), L.FAINT, "rm")
     d = ImageDraw.Draw(c.img)
     ends = []
@@ -239,8 +275,12 @@ def render_two(snap):
     W = c.w
     A, B = snap["teams"]
     COL = dict(zip((A["team"], B["team"]), colors(A, B)))
-    c.brand_tab(f"Head to head, {snap['when']}")
-    head = f"{A['team']} vs {B['team']}".upper()
+    seed = snap.get("seed") or {}
+    if snap.get("label"):
+        c.brand_tab(snap["label"] + (f", at {snap['host']}" if snap.get("host") else ""))
+    else:
+        c.brand_tab(f"Head to head, {snap['when']}")
+    head = " vs ".join(f"{seed[t['team']]} {t['team']}" if t["team"] in seed else t["team"] for t in (A, B)).upper()
     c.text((40, 108), head, c.fit(head, W - 80, 900, 44, widths=(125, 112, 100, 90)), L.WHITE, "lm")
 
     # --- the two teams ---
@@ -267,11 +307,11 @@ def render_two(snap):
     c.rect((40, gy - 22, W - 40, gy + 22), L.ROW)
     c.text((56, gy + 1), "GAP IN TEAM RATING", L.font(700, 14), L.DIM, "lm")
     g = gap(snap)
-    lab = f"{A['team'].upper()} AHEAD BY" if g > 0 else "LEVEL"
+    lab = f"{(A if g > 0 else B)['team'].upper()} AHEAD BY"     # a preview can put the lower-rated host on the left
     vf = L.wide(900, 24)
-    vw = c.width(num(g), vf)
-    c.text((W - 56, gy + 1), num(g), vf, L.WHITE, "rm")
-    if g > 0:
+    vw = c.width(num(abs(g)), vf)
+    c.text((W - 56, gy + 1), num(abs(g)) if g else "EVEN", vf, L.WHITE, "rm")
+    if g:
         c.text((W - 56 - vw - 10, gy + 1), lab, L.font(700, 14), L.DIM, "rm")
 
     # --- where the Team Rating comes from ---
