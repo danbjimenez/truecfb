@@ -21538,5 +21538,246 @@
   },
   "length": 217,
   "created": "2026-12-06T18:46:57Z"
+ },
+ "401862844": {
+  "post": "Army moves up to #77 in the TrueCFB ranking with a 27-24 win over #92-ranked Navy. Army's Team Rating rises 1.5 to 47.3. Navy falls to #96.\n#GoArmy #GoNavy",
+  "length": 155,
+  "alt": "FINAL: Army 27, Navy 24 · neutral site\nMatchup Rating 90\nArmy: Game Rating 63.7 · Team Rating 47.3 (+1.5) · #82 → #77\nNavy: Game Rating 26.6 · Team Rating 42.9 (-1.5) · #92 → #96\nRipple: Louisiana Tech +0.1 (beat Army) · North Texas -0.1 (beat Navy)",
+  "day": "2026-12-12",
+  "matchup_rating": 90,
+  "teams": [
+   "Army",
+   "Navy"
+  ],
+  "impact": {
+   "game_id": 401862844,
+   "season": 2026,
+   "week": 15,
+   "day": "2026-12-12",
+   "season_type": "regular",
+   "note": null,
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 90,
+   "matchup_pct": 37,
+   "winner": "Army",
+   "teams": [
+    {
+     "team": "Army",
+     "fbs": true,
+     "points": 27,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -7.1,
+      "margin": 0.75,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      5
+     ],
+     "game_rating_pct": 71,
+     "game_rating": 63.7,
+     "rating_before": 45.8,
+     "rating_after": 47.3,
+     "change": 1.5,
+     "rank_before": 82,
+     "rank_after": 77,
+     "bonus": -2.7,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Navy",
+     "fbs": true,
+     "points": 24,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -2.7,
+      "margin": -0.75,
+      "venue": 0.0
+     },
+     "record": [
+      5,
+      7
+     ],
+     "game_rating_pct": 18,
+     "game_rating": 26.6,
+     "rating_before": 44.5,
+     "rating_after": 42.9,
+     "change": -1.5,
+     "rank_before": 92,
+     "rank_after": 96,
+     "bonus": -7.1,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Louisiana Tech",
+      "change": 0.14,
+      "rating_after": 52.3,
+      "rank_before": 54,
+      "rank_after": 54,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "East Carolina",
+      "change": 0.14,
+      "rating_after": 43.5,
+      "rank_before": 94,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": 0.13,
+      "rating_after": 44.7,
+      "rank_before": 91,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "North Texas",
+      "change": -0.15,
+      "rating_after": 53.0,
+      "rank_before": 47,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UAB",
+      "change": -0.14,
+      "rating_after": 41.5,
+      "rank_before": 102,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Notre Dame",
+      "change": -0.13,
+      "rating_after": 73.4,
+      "rank_before": 4,
+      "rank_after": 4,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "North Texas",
+      "change": -0.15,
+      "rating_after": 53.0,
+      "rank_before": 47,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UAB",
+      "change": -0.14,
+      "rating_after": 41.5,
+      "rank_before": 102,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "Navy",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisiana Tech",
+      "change": 0.14,
+      "rating_after": 52.3,
+      "rank_before": 54,
+      "rank_after": 54,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "East Carolina",
+      "change": 0.14,
+      "rating_after": 43.5,
+      "rank_before": 94,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": 0.13,
+      "rating_after": 44.7,
+      "rank_before": 91,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 10
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-12T23:26:29Z"
  }
 }

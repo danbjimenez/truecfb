@@ -10,18 +10,18 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 - Matchup Rating: the pot the two teams in a game split, 100 plus both teams' strengths.
 - Conference Rating: the plain average of its members' Team Ratings. Published, not used in the formula.
 
-## Current ranking: 2026 season, through week 14 (games through 5 Dec 2026)
+## Current ranking: 2026 season, through week 15 (games through 12 Dec 2026)
 
 1. [Georgia](https://truecfb.com/team/georgia): Team Rating 77.7, 12-1, SEC
 2. [Utah](https://truecfb.com/team/utah): Team Rating 76.0, 13-0, Big 12
 3. [Texas](https://truecfb.com/team/texas): Team Rating 74.0, 10-3, SEC
-4. [Notre Dame](https://truecfb.com/team/notre-dame): Team Rating 73.5, 11-1, FBS Independents
+4. [Notre Dame](https://truecfb.com/team/notre-dame): Team Rating 73.4, 11-1, FBS Independents
 5. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 71.9, 12-1, ACC
 6. [Miami](https://truecfb.com/team/miami): Team Rating 71.2, 11-2, ACC
 7. [Tennessee](https://truecfb.com/team/tennessee): Team Rating 70.5, 10-2, SEC
 8. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.6, 9-3, SEC
 9. [BYU](https://truecfb.com/team/byu): Team Rating 67.9, 10-2, Big 12
-10. [Indiana](https://truecfb.com/team/indiana): Team Rating 67.9, 11-2, Big Ten
+10. [Indiana](https://truecfb.com/team/indiana): Team Rating 67.8, 11-2, Big Ten
 11. [Texas Tech](https://truecfb.com/team/texas-tech): Team Rating 67.7, 11-2, Big 12
 12. [Iowa](https://truecfb.com/team/iowa): Team Rating 66.1, 10-2, Big Ten
 13. [Florida](https://truecfb.com/team/florida): Team Rating 65.7, 8-4, SEC
