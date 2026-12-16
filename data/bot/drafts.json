@@ -22368,5 +22368,246 @@
   },
   "length": 217,
   "created": "2026-12-13T02:20:57Z"
+ },
+ "401874403": {
+  "post": "IS4S Salute to Veterans Bowl\nTulsa moves up to #69 in the TrueCFB ranking with a 29-23 win over #108-ranked Kennesaw State. Tulsa's Team Rating rises 1.0 to 49.4.\n#Tulsa #KennesawState",
+  "length": 184,
+  "alt": "IS4S Salute to Veterans Bowl\nFINAL: Tulsa 29, Kennesaw State 23 · neutral site\nMatchup Rating 88\nTulsa: Game Rating 60.6 · Team Rating 49.4 (+1.1)\nKennesaw State: Game Rating 27.9 · Team Rating 39.1 (-1.1)\nRipple: North Texas +0.2 (beat Tulsa)",
+  "day": "2026-12-15",
+  "matchup_rating": 88,
+  "teams": [
+   "Tulsa",
+   "Kennesaw State"
+  ],
+  "impact": {
+   "game_id": 401874403,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-15",
+   "season_type": "postseason",
+   "note": "IS4S Salute to Veterans Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 88,
+   "matchup_pct": 34,
+   "winner": "Tulsa",
+   "teams": [
+    {
+     "team": "Tulsa",
+     "fbs": true,
+     "points": 29,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -10.9,
+      "margin": 1.5,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 67,
+     "game_rating": 60.6,
+     "rating_before": 48.4,
+     "rating_after": 49.4,
+     "change": 1.1,
+     "rank_before": 72,
+     "rank_after": 69,
+     "bonus": -0.6,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Kennesaw State",
+     "fbs": true,
+     "points": 23,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -0.6,
+      "margin": -1.5,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 20,
+     "game_rating": 27.9,
+     "rating_before": 40.2,
+     "rating_after": 39.1,
+     "change": -1.1,
+     "rank_before": 108,
+     "rank_after": 108,
+     "bonus": -10.9,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Texas",
+      "change": 0.19,
+      "rating_after": 53.2,
+      "rank_before": 48,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "Tulsa",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Navy",
+      "change": 0.19,
+      "rating_after": 43.1,
+      "rank_before": 96,
+      "rank_after": 96,
+      "link": [
+       {
+        "vs": "Tulsa",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UTSA",
+      "change": 0.19,
+      "rating_after": 60.8,
+      "rank_before": 27,
+      "rank_after": 27,
+      "link": [
+       {
+        "vs": "Tulsa",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Delaware",
+      "change": -0.21,
+      "rating_after": 40.0,
+      "rank_before": 107,
+      "rank_after": 107,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Liberty",
+      "change": -0.2,
+      "rating_after": 53.9,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Middle Tennessee",
+      "change": -0.2,
+      "rating_after": 40.9,
+      "rank_before": 105,
+      "rank_after": 105,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Delaware",
+      "change": -0.21,
+      "rating_after": 40.0,
+      "rank_before": 107,
+      "rank_after": 107,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Liberty",
+      "change": -0.2,
+      "rating_after": 53.9,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Middle Tennessee",
+      "change": -0.2,
+      "rating_after": 40.9,
+      "rank_before": 105,
+      "rank_after": 105,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Missouri State",
+      "change": -0.2,
+      "rating_after": 31.4,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Jacksonville State",
+      "change": -0.2,
+      "rating_after": 51.7,
+      "rank_before": 56,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Kennesaw State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 30
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-16T02:16:22Z"
  }
 }
