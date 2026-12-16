@@ -22609,5 +22609,254 @@
    }
   },
   "created": "2026-12-16T02:16:22Z"
+ },
+ "401874404": {
+  "post": "Frisco Football Classic\nNorth Texas moves up to #40 in the TrueCFB ranking with a 44-35 win over #80-ranked Buffalo. North Texas's Team Rating rises 1.2 to 54.4. Buffalo falls to #84.\n#GMG #UBBulls",
+  "length": 197,
+  "alt": "Frisco Football Classic\nFINAL: North Texas 44, Buffalo 35 · neutral site\nMatchup Rating 100\nNorth Texas: Game Rating 67.9 · Team Rating 54.4 (+1.2)\nBuffalo: Game Rating 32.2 · Team Rating 45.6 (-1.2)\nRipple: UTSA +0.3 (beat North Texas) · Toledo -0.3 (lost to Buffalo)",
+  "day": "2026-12-15",
+  "matchup_rating": 100,
+  "teams": [
+   "North Texas",
+   "Buffalo"
+  ],
+  "impact": {
+   "game_id": 401874404,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-15",
+   "season_type": "postseason",
+   "note": "Frisco Football Classic",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 100,
+   "matchup_pct": 56,
+   "winner": "North Texas",
+   "teams": [
+    {
+     "team": "North Texas",
+     "fbs": true,
+     "points": 44,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -4.4,
+      "margin": 2.25,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      5
+     ],
+     "game_rating_pct": 77,
+     "game_rating": 67.9,
+     "rating_before": 53.2,
+     "rating_after": 54.4,
+     "change": 1.2,
+     "rank_before": 46,
+     "rank_after": 40,
+     "bonus": 4.4,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Buffalo",
+     "fbs": true,
+     "points": 35,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 4.4,
+      "margin": -2.25,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      5
+     ],
+     "game_rating_pct": 27,
+     "game_rating": 32.2,
+     "rating_before": 46.8,
+     "rating_after": 45.6,
+     "change": -1.2,
+     "rank_before": 80,
+     "rank_after": 84,
+     "bonus": -4.4,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "UTSA",
+      "change": 0.32,
+      "rating_after": 61.1,
+      "rank_before": 27,
+      "rank_after": 25,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Navy",
+      "change": 0.23,
+      "rating_after": 43.3,
+      "rank_before": 96,
+      "rank_after": 95,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulane",
+      "change": 0.22,
+      "rating_after": 43.6,
+      "rank_before": 94,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Toledo",
+      "change": -0.27,
+      "rating_after": 52.7,
+      "rank_before": 48,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Buffalo",
+        "result": "lost to"
+       },
+       {
+        "vs": "Buffalo",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Massachusetts",
+      "change": -0.22,
+      "rating_after": 35.2,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Buffalo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ball State",
+      "change": -0.21,
+      "rating_after": 28.9,
+      "rank_before": 128,
+      "rank_after": 128,
+      "link": [
+       {
+        "vs": "Buffalo",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "UTSA",
+      "change": 0.32,
+      "rating_after": 61.1,
+      "rank_before": 27,
+      "rank_after": 25,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Toledo",
+      "change": -0.27,
+      "rating_after": 52.7,
+      "rank_before": 48,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Buffalo",
+        "result": "lost to"
+       },
+       {
+        "vs": "Buffalo",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Navy",
+      "change": 0.23,
+      "rating_after": 43.3,
+      "rank_before": 96,
+      "rank_after": 95,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulane",
+      "change": 0.22,
+      "rating_after": 43.6,
+      "rank_before": 94,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": 0.22,
+      "rating_after": 49.6,
+      "rank_before": 69,
+      "rank_after": 67,
+      "link": [
+       {
+        "vs": "North Texas",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 35
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-16T05:46:39Z"
  }
 }
