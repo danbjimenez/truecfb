@@ -31,7 +31,7 @@ Read before changing things:
 | `src/card.py` | The 1200 × 675 Final (result) card; its old color tokens still serve the cards not yet redrawn |
 | `src/cfp_card.py` | The weekly "TrueCFB vs the CFP ranking" card and post |
 | `src/answer_post.py`, `.claude/skills/answer-post/` | Answering one post from a Claude Code session: Dan pastes a link, the session looks up the numbers, writes the caption in his voice, checks it like the bot does, and builds a card for the argument. Each answer is logged in the skill's EXAMPLES.md and teaches CARDS.md |
-| `src/card_library.py`, `src/game_by_game_card.py` | The answer-card library: one card per kind of question (head to head, side by side, stack up, game by game), grown with each reply |
+| `src/card_library.py`, `src/game_by_game_card.py`, `src/season_card.py`, `src/neighbors_card.py`, `src/conference_card.py`, `src/preview_card.py` | The answer-card library: one card per kind of question (head to head, side by side, stack up, game by game, one team's season, a team vs its CFP/AP neighbors, conference vs conference, a playoff or bowl game preview with its post), grown with each reply |
 | `src/h2h_card.py` | Comparison cards for a shared post about teams: 2 head to head, 3-4 side by side, 5-16 a table (reply bot) |
 | `src/top25_card.py`, `src/bracket_card.py` | The weekly Live Leaderboard (Top 25) card and post; the Projected CFP Bracket card and post (title games projected by the betting spread) |
 | `src/bubble_cards.py` | Playoff-bubble cards (face-off, Record vs Strength), drawn by hand |
