@@ -22858,5 +22858,254 @@
    }
   },
   "created": "2026-12-16T05:46:39Z"
+ },
+ "401932016": {
+  "post": "TransPerfect San Juan Bowl\nFresno State moves up to #79 in the TrueCFB ranking with a 38-7 win over #90-ranked South Alabama. Fresno State's Team Rating rises 2.4 to 47.1. South Alabama falls to #98.\n#FresnoState #SouthAlabama",
+  "length": 226,
+  "alt": "TransPerfect San Juan Bowl\nFINAL: Fresno State 38, South Alabama 7 · neutral site\nMatchup Rating 90\nFresno State: Game Rating 70.2 · Team Rating 47.1 (+2.4)\nSouth Alabama: Game Rating 19.3 · Team Rating 42.5 (-2.2)\nRipple: Oregon State +0.7 (lost to Fresno State)",
+  "day": "2026-12-16",
+  "matchup_rating": 90,
+  "teams": [
+   "Fresno State",
+   "South Alabama"
+  ],
+  "impact": {
+   "game_id": 401932016,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-16",
+   "season_type": "postseason",
+   "note": "TransPerfect San Juan Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 90,
+   "matchup_pct": 35,
+   "winner": "Fresno State",
+   "teams": [
+    {
+     "team": "Fresno State",
+     "fbs": true,
+     "points": 38,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -7.5,
+      "margin": 7.75,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 80,
+     "game_rating": 70.2,
+     "rating_before": 44.7,
+     "rating_after": 47.1,
+     "change": 2.4,
+     "rank_before": 91,
+     "rank_after": 79,
+     "bonus": -2.9,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "South Alabama",
+     "fbs": true,
+     "points": 7,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -2.9,
+      "margin": -7.75,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 7,
+     "game_rating": 19.3,
+     "rating_before": 44.7,
+     "rating_after": 42.5,
+     "change": -2.2,
+     "rank_before": 90,
+     "rank_after": 98,
+     "bonus": -7.5,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Oregon State",
+      "change": 0.7,
+      "rating_after": 51.7,
+      "rank_before": 59,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       },
+       {
+        "vs": "Fresno State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": 0.56,
+      "rating_after": 36.4,
+      "rank_before": 113,
+      "rank_after": 112,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": 0.55,
+      "rating_after": 36.2,
+      "rank_before": 115,
+      "rank_after": 114,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "UL Monroe",
+      "change": -0.4,
+      "rating_after": 24.8,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "South Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Southern Miss",
+      "change": -0.39,
+      "rating_after": 32.9,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "South Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas State",
+      "change": -0.38,
+      "rating_after": 35.2,
+      "rank_before": 116,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "South Alabama",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oregon State",
+      "change": 0.7,
+      "rating_after": 51.7,
+      "rank_before": 59,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       },
+       {
+        "vs": "Fresno State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": 0.56,
+      "rating_after": 36.4,
+      "rank_before": 113,
+      "rank_after": 112,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": 0.55,
+      "rating_after": 36.2,
+      "rank_before": 115,
+      "rank_after": 114,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Boise State",
+      "change": 0.55,
+      "rating_after": 61.5,
+      "rank_before": 27,
+      "rank_after": 25,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas State",
+      "change": 0.54,
+      "rating_after": 53.1,
+      "rank_before": 50,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Fresno State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 86
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-17T04:01:39Z"
  }
 }
