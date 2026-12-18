@@ -1,5 +1,5 @@
 {
- "newest": "2129755172033404952",
+ "newest": "2134012885080678590",
  "items": {
   "2125457972080038164": {
    "at": "2026-11-25T05:16:02Z",
@@ -1015,6 +1015,21 @@
    ],
    "status": "drafted",
    "reply": "Indiana, the Big Ten champion, sits ahead of Iowa. A tougher schedule is most of the difference, and the 31-21 title-game win over UCLA is the extra win.",
+   "by": "grok-4.7"
+  },
+  "2134012885080678590": {
+   "at": "2026-12-18T19:51:26Z",
+   "user": "ecc67b1bee195f52",
+   "thread": "2134012646835867928",
+   "model": "grok-4.7",
+   "lookups": [
+    "team",
+    "team",
+    "matchup",
+    "what_if"
+   ],
+   "status": "drafted",
+   "reply": "On results, yes. Florida Atlantic was #58, 6.1 above UConn, so a road win is an upset here. It lifts UConn 2.7.",
    "by": "grok-4.7"
   }
  }
