@@ -23107,5 +23107,246 @@
    }
   },
   "created": "2026-12-17T04:01:39Z"
+ },
+ "401874405": {
+  "post": "CURE Auto Insurance Boca Raton Bowl\nUConn upsets #55-ranked Florida Atlantic 42-17 on the road and moves up to #73 in the TrueCFB ranking. UConn's Team Rating rises 2.7 to 48.3. Florida Atlantic falls to #68.\n#UConn #FAU",
+  "length": 220,
+  "alt": "CURE Auto Insurance Boca Raton Bowl\nFINAL: UConn 42, Florida Atlantic 17 · road win\nMatchup Rating 98\nUConn: Game Rating 78.4 · Team Rating 48.3 (+2.7)\nFlorida Atlantic: Game Rating 19.1 · Team Rating 49.2 (-2.9)\nRipple: Syracuse +0.3 (beat UConn)",
+  "day": "2026-12-18",
+  "matchup_rating": 98,
+  "teams": [
+   "Florida Atlantic",
+   "UConn"
+  ],
+  "impact": {
+   "game_id": 401874405,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-18",
+   "season_type": "postseason",
+   "note": "CURE Auto Insurance Boca Raton Bowl",
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 98,
+   "matchup_pct": 49,
+   "winner": "UConn",
+   "teams": [
+    {
+     "team": "Florida Atlantic",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": -1.7,
+      "margin": -6.25,
+      "venue": -3.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 7,
+     "game_rating": 19.1,
+     "rating_before": 52.1,
+     "rating_after": 49.2,
+     "change": -2.9,
+     "rank_before": 55,
+     "rank_after": 68,
+     "bonus": -0.8,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "UConn",
+     "fbs": true,
+     "points": 42,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": -0.8,
+      "margin": 6.25,
+      "venue": 3.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 92,
+     "game_rating": 78.4,
+     "rating_before": 45.6,
+     "rating_after": 48.3,
+     "change": 2.7,
+     "rank_before": 85,
+     "rank_after": 73,
+     "bonus": -1.7,
+     "season_best": false,
+     "team_best": true
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Syracuse",
+      "change": 0.32,
+      "rating_after": 46.4,
+      "rank_before": 82,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "UConn",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "North Carolina",
+      "change": 0.31,
+      "rating_after": 53.6,
+      "rank_before": 46,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "UConn",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wyoming",
+      "change": 0.3,
+      "rating_after": 43.3,
+      "rank_before": 96,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "UConn",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "UTSA",
+      "change": -0.47,
+      "rating_after": 60.7,
+      "rank_before": 26,
+      "rank_after": 27,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": -0.44,
+      "rating_after": 49.2,
+      "rank_before": 68,
+      "rank_after": 69,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rice",
+      "change": -0.43,
+      "rating_after": 31.7,
+      "rank_before": 124,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "UTSA",
+      "change": -0.47,
+      "rating_after": 60.7,
+      "rank_before": 26,
+      "rank_after": 27,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulsa",
+      "change": -0.44,
+      "rating_after": 49.2,
+      "rank_before": 68,
+      "rank_after": 69,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rice",
+      "change": -0.43,
+      "rating_after": 31.7,
+      "rank_before": 124,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Army",
+      "change": -0.43,
+      "rating_after": 47.2,
+      "rank_before": 77,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": -0.42,
+      "rating_after": 44.4,
+      "rank_before": 89,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "Florida Atlantic",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 80
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-18T19:46:44Z"
  }
 }
