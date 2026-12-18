@@ -23348,5 +23348,246 @@
    }
   },
   "created": "2026-12-18T19:46:44Z"
+ },
+ "401874406": {
+  "post": "Union Home Mortgage Gasparilla Bowl\nAlabama keeps its #8 spot in the TrueCFB ranking with a 37-27 win over #50-ranked Cincinnati. Alabama's Team Rating rises 0.5 to 69.0. Cincinnati falls to #54.\n#RollTide #Bearcats",
+  "length": 215,
+  "alt": "Union Home Mortgage Gasparilla Bowl\nFINAL: Alabama 37, Cincinnati 27 · neutral site\nMatchup Rating 121\nAlabama: Game Rating 74.6 · Team Rating 69.0 (+0.6)\nCincinnati: Game Rating 46.5 · Team Rating 52.1 (-0.6)\nRipple: Tennessee +0.1 (beat Alabama) · Arizona -0.1 (beat Cincinnati)",
+  "day": "2026-12-18",
+  "matchup_rating": 121,
+  "teams": [
+   "Alabama",
+   "Cincinnati"
+  ],
+  "impact": {
+   "game_id": 401874406,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-18",
+   "season_type": "postseason",
+   "note": "Union Home Mortgage Gasparilla Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 121,
+   "matchup_pct": 86,
+   "winner": "Alabama",
+   "teams": [
+    {
+     "team": "Alabama",
+     "fbs": true,
+     "points": 37,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 2.1,
+      "margin": 2.5,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 87,
+     "game_rating": 74.6,
+     "rating_before": 68.5,
+     "rating_after": 69.0,
+     "change": 0.6,
+     "rank_before": 8,
+     "rank_after": 8,
+     "bonus": 19.0,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Cincinnati",
+     "fbs": true,
+     "points": 27,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 19.0,
+      "margin": -2.5,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 45,
+     "game_rating": 46.5,
+     "rating_before": 52.7,
+     "rating_after": 52.1,
+     "change": -0.6,
+     "rank_before": 50,
+     "rank_after": 54,
+     "bonus": 2.1,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Tennessee",
+      "change": 0.11,
+      "rating_after": 70.4,
+      "rank_before": 7,
+      "rank_after": 7,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kentucky",
+      "change": 0.11,
+      "rating_after": 62.9,
+      "rank_before": 23,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Vanderbilt",
+      "change": 0.11,
+      "rating_after": 48.0,
+      "rank_before": 76,
+      "rank_after": 76,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Arizona",
+      "change": -0.11,
+      "rating_after": 61.8,
+      "rank_before": 24,
+      "rank_after": 24,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Iowa State",
+      "change": -0.11,
+      "rating_after": 52.3,
+      "rank_before": 54,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Houston",
+      "change": -0.11,
+      "rating_after": 64.4,
+      "rank_before": 17,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Tennessee",
+      "change": 0.11,
+      "rating_after": 70.4,
+      "rank_before": 7,
+      "rank_after": 7,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Arizona",
+      "change": -0.11,
+      "rating_after": 61.8,
+      "rank_before": 24,
+      "rank_after": 24,
+      "link": [
+       {
+        "vs": "Cincinnati",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kentucky",
+      "change": 0.11,
+      "rating_after": 62.9,
+      "rank_before": 23,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Vanderbilt",
+      "change": 0.11,
+      "rating_after": 48.0,
+      "rank_before": 76,
+      "rank_after": 76,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "LSU",
+      "change": 0.11,
+      "rating_after": 63.7,
+      "rank_before": 22,
+      "rank_after": 21,
+      "link": [
+       {
+        "vs": "Alabama",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 33
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-18T23:16:33Z"
  }
 }
