@@ -23830,5 +23830,246 @@
    }
   },
   "created": "2026-12-19T04:31:46Z"
+ },
+ "401874296": {
+  "post": "College Football Playoff First Round Game\nIowa upsets #7-ranked Tennessee 25-24 on the road and moves up to #9 in the TrueCFB ranking. Iowa's Team Rating rises 2.3 to 68.3. Tennessee falls to #10.\n#Hawkeyes #GoVols",
+  "length": 214,
+  "alt": "College Football Playoff First Round Game\nFINAL: Iowa 25, Tennessee 24 · road win\nMatchup Rating 136\nIowa: Game Rating 91.4 · Team Rating 68.3 (+2.3)\nTennessee: Game Rating 45.0 · Team Rating 68.1 (-2.3)\nRipple: Purdue +0.4 (lost to Iowa) · LSU -0.5 (lost to Tennessee)",
+  "day": "2026-12-19",
+  "matchup_rating": 136,
+  "teams": [
+   "Tennessee",
+   "Iowa"
+  ],
+  "impact": {
+   "game_id": 401874296,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-19",
+   "season_type": "postseason",
+   "note": "College Football Playoff First Round Game",
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 136,
+   "matchup_pct": 97,
+   "winner": "Iowa",
+   "teams": [
+    {
+     "team": "Tennessee",
+     "fbs": true,
+     "points": 24,
+     "won": false,
+     "site": "home",
+     "parts": {
+      "result": 30.0,
+      "strength": 18.3,
+      "margin": -0.25,
+      "venue": -3.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 43,
+     "game_rating": 45.0,
+     "rating_before": 70.4,
+     "rating_after": 68.1,
+     "change": -2.3,
+     "rank_before": 7,
+     "rank_after": 10,
+     "bonus": 18.1,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Iowa",
+     "fbs": true,
+     "points": 25,
+     "won": true,
+     "site": "road",
+     "parts": {
+      "result": 70.0,
+      "strength": 18.1,
+      "margin": 0.25,
+      "venue": 3.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 99,
+     "game_rating": 91.4,
+     "rating_before": 66.0,
+     "rating_after": 68.3,
+     "change": 2.3,
+     "rank_before": 12,
+     "rank_after": 9,
+     "bonus": 18.3,
+     "season_best": false,
+     "team_best": true
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.4
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Purdue",
+      "change": 0.43,
+      "rating_after": 44.7,
+      "rank_before": 91,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Iowa",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Illinois",
+      "change": 0.43,
+      "rating_after": 52.1,
+      "rank_before": 57,
+      "rank_after": 55,
+      "link": [
+       {
+        "vs": "Iowa",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Nebraska",
+      "change": 0.43,
+      "rating_after": 55.4,
+      "rank_before": 39,
+      "rank_after": 36,
+      "link": [
+       {
+        "vs": "Iowa",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "LSU",
+      "change": -0.47,
+      "rating_after": 63.3,
+      "rank_before": 21,
+      "rank_after": 22,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas",
+      "change": -0.46,
+      "rating_after": 49.9,
+      "rank_before": 60,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.46,
+      "rating_after": 49.0,
+      "rank_before": 67,
+      "rank_after": 70,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "LSU",
+      "change": -0.47,
+      "rating_after": 63.3,
+      "rank_before": 21,
+      "rank_after": 22,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas",
+      "change": -0.46,
+      "rating_after": 49.9,
+      "rank_before": 60,
+      "rank_after": 63,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.46,
+      "rating_after": 49.0,
+      "rank_before": 67,
+      "rank_after": 70,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kentucky",
+      "change": -0.45,
+      "rating_after": 62.4,
+      "rank_before": 23,
+      "rank_after": 23,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Vanderbilt",
+      "change": -0.44,
+      "rating_after": 47.5,
+      "rank_before": 75,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "Tennessee",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 75
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-19T20:46:42Z"
  }
 }
