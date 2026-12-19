@@ -23589,5 +23589,246 @@
    }
   },
   "created": "2026-12-18T23:16:33Z"
+ },
+ "401874295": {
+  "post": "College Football Playoff First Round Game\nBYU moves up to #8 in the TrueCFB ranking with a 31-21 win over #9-ranked Indiana. BYU's Team Rating rises 1.6 to 69.5. Indiana falls to #11.\n#GoCougs #IUFB",
+  "length": 198,
+  "alt": "College Football Playoff First Round Game\nFINAL: BYU 31, Indiana 21 · home win\nMatchup Rating 136\nBYU: Game Rating 86.0 · Team Rating 69.5 (+1.6)\nIndiana: Game Rating 50.0 · Team Rating 66.5 (-1.5)\nRipple: TCU +0.3 (lost to BYU) · Michigan -0.3 (lost to Indiana)",
+  "day": "2026-12-18",
+  "matchup_rating": 136,
+  "teams": [
+   "BYU",
+   "Indiana"
+  ],
+  "impact": {
+   "game_id": 401874295,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-18",
+   "season_type": "postseason",
+   "note": "College Football Playoff First Round Game",
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 136,
+   "matchup_pct": 97,
+   "winner": "BYU",
+   "teams": [
+    {
+     "team": "BYU",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 16.5,
+      "margin": 2.5,
+      "venue": -3.0
+     },
+     "record": [
+      11,
+      2
+     ],
+     "game_rating_pct": 97,
+     "game_rating": 86.0,
+     "rating_before": 67.9,
+     "rating_after": 69.5,
+     "change": 1.6,
+     "rank_before": 10,
+     "rank_after": 8,
+     "bonus": 19.5,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Indiana",
+     "fbs": true,
+     "points": 21,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 19.5,
+      "margin": -2.5,
+      "venue": 3.0
+     },
+     "record": [
+      11,
+      3
+     ],
+     "game_rating_pct": 51,
+     "game_rating": 50.0,
+     "rating_before": 68.0,
+     "rating_after": 66.5,
+     "change": -1.5,
+     "rank_before": 9,
+     "rank_after": 11,
+     "bonus": 16.5,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "TCU",
+      "change": 0.32,
+      "rating_after": 49.0,
+      "rank_before": 70,
+      "rank_after": 70,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Baylor",
+      "change": 0.31,
+      "rating_after": 55.1,
+      "rank_before": 39,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.31,
+      "rating_after": 46.1,
+      "rank_before": 84,
+      "rank_after": 83,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Michigan",
+      "change": -0.3,
+      "rating_after": 52.3,
+      "rank_before": 50,
+      "rank_after": 54,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Minnesota",
+      "change": -0.3,
+      "rating_after": 50.6,
+      "rank_before": 59,
+      "rank_after": 59,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ohio State",
+      "change": -0.3,
+      "rating_after": 63.8,
+      "rank_before": 19,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "Indiana",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "TCU",
+      "change": 0.32,
+      "rating_after": 49.0,
+      "rank_before": 70,
+      "rank_after": 70,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Baylor",
+      "change": 0.31,
+      "rating_after": 55.1,
+      "rank_before": 39,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.31,
+      "rating_after": 46.1,
+      "rank_before": 84,
+      "rank_after": 83,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UCF",
+      "change": 0.31,
+      "rating_after": 50.2,
+      "rank_before": 62,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Arizona",
+      "change": 0.31,
+      "rating_after": 62.1,
+      "rank_before": 24,
+      "rank_after": 24,
+      "link": [
+       {
+        "vs": "BYU",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 46
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-19T04:31:46Z"
  }
 }
