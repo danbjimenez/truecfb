@@ -2,8 +2,8 @@
 that answers it. The answer-post skill (.claude/skills/answer-post/) picks from here, and a card built for a new
 kind of question is added here once Dan has used it, so the library grows with every reply.
 
-Each entry: the question it answers, how many teams it takes, and its module, which has
-snapshot(book, *teams) -> published numbers, render(snap) -> PNG, alt(snap) -> alt text.
+Each entry: the question it answers, how many teams (or conferences, "takes") it takes, and its module, which
+has snapshot(book, *teams) -> published numbers, render(snap) -> PNG, alt(snap) -> alt text.
 
 The weekly cards (Live Leaderboard top25_card.py, CFP/AP comparison cfp_card.py, bracket bracket_card.py, best
 wins best_wins_card.py, bubble cards bubble_cards.py) answer some questions too; WEEKLY lists their commands.
@@ -38,6 +38,26 @@ CARDS = {
                     "too much, their losses are bad.",
         "teams": (2, 2), "module": "game_by_game_card",
         "shows": "every game of both seasons, highest Game Rating first, with the opponent's rank now"},
+    "season": {
+        "question": "A résumé claim about one team: how is X in with that loss, that close win?",
+        "teams": (1, 1), "module": "season_card",
+        "shows": "one team's every game, highest Game Rating first (games a post names can be marked: "
+                 "season_card.py ... <team> <opponent> ...)"},
+    "neighbors": {
+        "question": "How is X ranked there? X doesn't belong above Y.",
+        "teams": (1, 1), "module": "neighbors_card",
+        "shows": "the team beside its two neighbors above and below in the latest CFP ranking (or AP poll), each "
+                 "with TrueCFB rank, Team Rating, best win and worst loss"},
+    "conference_vs": {
+        "question": "Conference A is nowhere near conference B. Which league is better?",
+        "teams": (2, 2), "takes": "conferences", "module": "conference_card",
+        "shows": "two conferences' members lined up by depth, best against best, the higher Team Rating in each "
+                 "pair lit blue, with each Conference Rating"},
+    "matchup_preview": {
+        "question": "Preview a playoff or bowl game: one game per card and post.",
+        "teams": (2, 2), "module": "preview_card",
+        "shows": "the head-to-head card with seeds and the host (python src/preview_card.py out.png \"5 Texas\" "
+                 "\"12 Boise State\" \"CFP first round\"), and the post in Dan's template (preview_card.caption)"},
 }
 
 WEEKLY = {
@@ -76,7 +96,8 @@ def main(argv):
         import reply_book as R
         import reply_facts as X
         book = R.Book(os.path.join(ROOT, "site"), os.path.join(ROOT, "data", "bot"))
-        teams = [X.team_name(book, t, book.current) for t in argv[3:]]
+        name = X.conf_name if CARDS[argv[1]].get("takes") == "conferences" else X.team_name
+        teams = [name(book, t, book.current) for t in argv[3:]]
         _, alt = make(book, argv[1], teams, argv[2])
         print(argv[2], "\nALT:", alt)
     else:
