@@ -58,7 +58,7 @@ jobs:
       - name: Add same-day finals from CollegeFootballData
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
-        run: python src/fill_live_finals.py data/games.csv data/latest_poll.json "$(python -c 'import datetime as d; t=d.date.today(); print(t.year if t.month >= 7 else t.year - 1)')"
+        run: python src/fill_live_finals.py data/games.csv data/latest_poll.json "$(python -c 'import datetime as d; t=d.date.today(); print(t.year if t.month >= 7 else t.year - 1)')" --optional
 
       - name: Run every season
         run: python src/run_all.py data/games.csv src data/latest_poll.json site data/cfp_final.json data/polls
