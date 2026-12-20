@@ -24071,5 +24071,254 @@
    }
   },
   "created": "2026-12-19T20:46:42Z"
+ },
+ "401874297": {
+  "post": "College Football Playoff First Round Game\nTexas moves up to #3 in the TrueCFB ranking with a 44-18 win over #25-ranked Boise State. Texas's Team Rating rises 0.8 to 74.5. Boise State falls to #27.\n#HookEm #BoiseState",
+  "length": 216,
+  "alt": "College Football Playoff First Round Game\nFINAL: Texas 44, Boise State 18 · home win\nMatchup Rating 135\nTexas: Game Rating 84.1 · Team Rating 74.5 (+0.9)\nBoise State: Game Rating 51.0 · Team Rating 60.6 (-0.9)\nRipple: Missouri +0.2 (lost to Texas)",
+  "day": "2026-12-19",
+  "matchup_rating": 135,
+  "teams": [
+   "Texas",
+   "Boise State"
+  ],
+  "impact": {
+   "game_id": 401874297,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-19",
+   "season_type": "postseason",
+   "note": "College Football Playoff First Round Game",
+   "overtime": false,
+   "neutral": false,
+   "matchup_rating": 135,
+   "matchup_pct": 97,
+   "winner": "Texas",
+   "teams": [
+    {
+     "team": "Texas",
+     "fbs": true,
+     "points": 44,
+     "won": true,
+     "site": "home",
+     "parts": {
+      "result": 70.0,
+      "strength": 10.6,
+      "margin": 6.5,
+      "venue": -3.0
+     },
+     "record": [
+      11,
+      3
+     ],
+     "game_rating_pct": 96,
+     "game_rating": 84.1,
+     "rating_before": 73.7,
+     "rating_after": 74.5,
+     "change": 0.9,
+     "rank_before": 4,
+     "rank_after": 3,
+     "bonus": 24.5,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Boise State",
+     "fbs": true,
+     "points": 18,
+     "won": false,
+     "site": "road",
+     "parts": {
+      "result": 30.0,
+      "strength": 24.5,
+      "margin": -6.5,
+      "venue": 3.0
+     },
+     "record": [
+      11,
+      3
+     ],
+     "game_rating_pct": 53,
+     "game_rating": 51.0,
+     "rating_before": 61.5,
+     "rating_after": 60.6,
+     "change": -0.9,
+     "rank_before": 25,
+     "rank_after": 27,
+     "bonus": 10.6,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Missouri",
+      "change": 0.19,
+      "rating_after": 59.7,
+      "rank_before": 30,
+      "rank_after": 29,
+      "link": [
+       {
+        "vs": "Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ole Miss",
+      "change": 0.19,
+      "rating_after": 65.0,
+      "rank_before": 16,
+      "rank_after": 16,
+      "link": [
+       {
+        "vs": "Texas",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oklahoma",
+      "change": 0.19,
+      "rating_after": 65.3,
+      "rank_before": 15,
+      "rank_after": 15,
+      "link": [
+       {
+        "vs": "Texas",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "San Diego State",
+      "change": -0.25,
+      "rating_after": 45.3,
+      "rank_before": 87,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "beat"
+       },
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": -0.24,
+      "rating_after": 36.1,
+      "rank_before": 114,
+      "rank_after": 114,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": -0.2,
+      "rating_after": 36.3,
+      "rank_before": 112,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "San Diego State",
+      "change": -0.25,
+      "rating_after": 45.3,
+      "rank_before": 87,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "beat"
+       },
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": -0.24,
+      "rating_after": 36.1,
+      "rank_before": 114,
+      "rank_after": 114,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": -0.2,
+      "rating_after": 36.3,
+      "rank_before": 112,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oregon State",
+      "change": -0.19,
+      "rating_after": 51.6,
+      "rank_before": 57,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "Boise State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": 0.19,
+      "rating_after": 59.7,
+      "rank_before": 30,
+      "rank_after": 29,
+      "link": [
+       {
+        "vs": "Texas",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 26
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-20T00:26:45Z"
  }
 }
