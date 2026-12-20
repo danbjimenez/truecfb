@@ -5,12 +5,15 @@ CollegeFootballData API for the season's games (one call) and adds any final wit
 team that the games table is missing, in the same columns build_games.py writes. It also updates
 the current season's week status, so a week reads as complete once all its games are final.
 
-Usage: CFBD_API_KEY=... fill_live_finals.py <games.csv> <latest_poll.json> <season>
-Without a key it does nothing, so the rest of the pipeline still runs.
+Usage: CFBD_API_KEY=... fill_live_finals.py <games.csv> <latest_poll.json> <season> [--optional]
+Without a key it does nothing, so the rest of the pipeline still runs. Server errors are tried again;
+with --optional (the scheduled refresh) an API that stays down is skipped instead of failing the job.
 """
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -19,11 +22,20 @@ import pandas as pd
 API = "https://api.collegefootballdata.com/games"
 
 
-def fetch_games(season, key):
+def fetch_games(season, key, waits=(15, 45)):
+    """The season's games from the API. A server error or a dropped connection is tried again after each wait
+    (the API returned a passing 500 on 19 Dec 2026, which stopped a refresh)."""
     q = urllib.parse.urlencode({"year": season, "seasonType": "both"})
     req = urllib.request.Request(f"{API}?{q}", headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for wait in (*waits, None):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            if wait is None or (isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429):
+                raise
+            print(f"CollegeFootballData: {e}; trying again in {wait}s")
+            time.sleep(wait)
 
 
 def game_day(start):
@@ -87,7 +99,15 @@ def main():
     if not key:
         print("no CFBD_API_KEY: skipping same-day finals")
         return
-    added = fill(games_csv, poll_json, season, fetch_games(season, key))
+    try:
+        api_games = fetch_games(season, key)
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+        if "--optional" not in sys.argv:
+            raise
+        # The refresh goes on with the public game files; the next run picks the same-day finals up.
+        print(f"CollegeFootballData unavailable ({e}): refreshing without same-day finals")
+        return
+    added = fill(games_csv, poll_json, season, api_games)
     print(f"same-day finals added from CollegeFootballData: {len(added)}", added[:20])
 
 

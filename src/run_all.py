@@ -20,10 +20,6 @@ SELECTION = {2014: "2014-12-07", 2015: "2015-12-06", 2016: "2016-12-04", 2017: "
 g = E.load_games(sys.argv[1]); latest = json.load(open(sys.argv[3])); out_dir = sys.argv[4]
 CFP_FINAL = json.load(open(sys.argv[5]))   # final committee rankings (Wikipedia season ranking pages)
 LAST = int(g.season.max())                 # the newest season in the games table
-# A season's regular season is closed once its selection date is above and its final CFP ranking is in
-# cfp_final.json. Until then it counts regular-season games only; after it, bowl and playoff games count
-# too, and the season stays the current one until its title game is played.
-closed = lambda y: y in SELECTION and str(y) in CFP_FINAL
 POLLS_DIR = sys.argv[6] if len(sys.argv) > 6 else None
 # Team colours for the Top 25 chart (saved by fetch_colors.py beside the CFP list). Display only.
 COLORS_FILE = os.path.join(os.path.dirname(os.path.abspath(sys.argv[5])), "team_colors.json")
@@ -46,6 +42,29 @@ def load_polls(folder):
 
 
 POLLS = load_polls(POLLS_DIR)
+
+
+def final_cfp(y):
+    """The committee's final ranking (25 names in order) once a season's regular season is closed, else None.
+    Closed means its selection date is in SELECTION and either the checked list is in cfp_final.json or, with
+    bowl games already played, the saved polls hold the selection-day ranking (Dan, 19 Dec 2026: every finished
+    game counts as soon as it is played, with no manual step). Until then a season counts regular-season games
+    only; after it, bowl and playoff games count too, and the season stays the current one until its title game."""
+    if y not in SELECTION:
+        return None
+    if str(y) in CFP_FINAL:
+        return CFP_FINAL[str(y)]
+    s = g[g.season == y]
+    if not ((s.season_type == "postseason") & (s.date > SELECTION[y])).any():
+        return None
+    reg = POLLS.get(y, {}).get("regular", {})
+    cfp = reg.get(max(reg), {}).get("cfp", {}) if reg else {}
+    return sorted(cfp, key=cfp.get) if len(cfp) == 25 and sorted(cfp.values()) == list(range(1, 26)) else None
+
+
+FINAL = {y: final_cfp(y) for y in range(2014, LAST + 1)}
+CFP_FINAL = {**CFP_FINAL, **{str(y): v for y, v in FINAL.items() if v}}
+closed = lambda y: bool(FINAL.get(y))
 print("poll files for seasons:", sorted(POLLS) or "none")
 F = E.margin_curve(g); V = E.home_edge(g, F)
 print("settings: win range", E.WIN_RANGE, "opp weight", E.OPP_WEIGHT, "venue %.2f" % V, "FCS", E.FCS_RATING,
