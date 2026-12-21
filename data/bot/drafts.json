@@ -24810,5 +24810,254 @@
    }
   },
   "created": "2026-12-21T19:16:44Z"
+ },
+ "401874408": {
+  "post": "Famous Idaho Potato Bowl\nTexas State moves up to #39 in the TrueCFB ranking with a 65-17 win over #75-ranked Western Michigan. Texas State's Team Rating rises 2.1 to 55.0. Western Michigan falls to #83.\n#TexasState #WMU",
+  "length": 219,
+  "alt": "Famous Idaho Potato Bowl\nFINAL: Texas State 65, Western Michigan 17 · neutral site\nMatchup Rating 101\nTexas State: Game Rating 76.0 · Team Rating 55.0 (+2.1)\nWestern Michigan: Game Rating 25.0 · Team Rating 46.0 (-2.0)\nRipple: Utah State +0.6 (lost to Texas State)",
+  "day": "2026-12-21",
+  "matchup_rating": 101,
+  "teams": [
+   "Texas State",
+   "Western Michigan"
+  ],
+  "impact": {
+   "game_id": 401874408,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-21",
+   "season_type": "postseason",
+   "note": "Famous Idaho Potato Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 101,
+   "matchup_pct": 57,
+   "winner": "Texas State",
+   "teams": [
+    {
+     "team": "Texas State",
+     "fbs": true,
+     "points": 65,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -4.0,
+      "margin": 10.0,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 89,
+     "game_rating": 76.0,
+     "rating_before": 52.9,
+     "rating_after": 55.0,
+     "change": 2.1,
+     "rank_before": 48,
+     "rank_after": 39,
+     "bonus": 5.0,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Western Michigan",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 5.0,
+      "margin": -10.0,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 15,
+     "game_rating": 25.0,
+     "rating_before": 48.0,
+     "rating_after": 46.0,
+     "change": -2.0,
+     "rank_before": 75,
+     "rank_after": 83,
+     "bonus": -4.0,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Utah State",
+      "change": 0.55,
+      "rating_after": 44.1,
+      "rank_before": 94,
+      "rank_after": 92,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       },
+       {
+        "vs": "Texas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": 0.42,
+      "rating_after": 36.6,
+      "rank_before": 113,
+      "rank_after": 112,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": 0.42,
+      "rating_after": 36.5,
+      "rank_before": 114,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Akron",
+      "change": -0.34,
+      "rating_after": 26.6,
+      "rank_before": 131,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Western Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Miami (OH)",
+      "change": -0.34,
+      "rating_after": 46.7,
+      "rank_before": 80,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Western Michigan",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Eastern Michigan",
+      "change": -0.33,
+      "rating_after": 34.0,
+      "rank_before": 119,
+      "rank_after": 119,
+      "link": [
+       {
+        "vs": "Western Michigan",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Utah State",
+      "change": 0.55,
+      "rating_after": 44.1,
+      "rank_before": 94,
+      "rank_after": 92,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       },
+       {
+        "vs": "Texas State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": 0.42,
+      "rating_after": 36.6,
+      "rank_before": 113,
+      "rank_after": 112,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": 0.42,
+      "rating_after": 36.5,
+      "rank_before": 114,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oregon State",
+      "change": 0.42,
+      "rating_after": 51.8,
+      "rank_before": 57,
+      "rank_after": 57,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "San Diego State",
+      "change": 0.38,
+      "rating_after": 45.7,
+      "rank_before": 88,
+      "rank_after": 85,
+      "link": [
+       {
+        "vs": "Texas State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 40
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-21T23:16:20Z"
  }
 }
