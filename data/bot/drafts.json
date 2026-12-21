@@ -24569,5 +24569,246 @@
    }
   },
   "created": "2026-12-20T05:16:39Z"
+ },
+ "401874407": {
+  "post": "Myrtle Beach Bowl\nApp State moves up to #92 in the TrueCFB ranking with a 45-10 win over #106-ranked Middle Tennessee. App State's Team Rating rises 2.2 to 43.7. Middle Tennessee falls to #107.\n#GoApp #BlueRaiders",
+  "length": 213,
+  "alt": "Myrtle Beach Bowl\nFINAL: App State 45, Middle Tennessee 10 · neutral site\nMatchup Rating 82\nApp State: Game Rating 67.2 · Team Rating 43.7 (+2.2)\nMiddle Tennessee: Game Rating 14.9 · Team Rating 38.5 (-2.3)\nRipple: Old Dominion +0.3 (beat App State)",
+  "day": "2026-12-21",
+  "matchup_rating": 82,
+  "teams": [
+   "Middle Tennessee",
+   "App State"
+  ],
+  "impact": {
+   "game_id": 401874407,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-21",
+   "season_type": "postseason",
+   "note": "Myrtle Beach Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 82,
+   "matchup_pct": 24,
+   "winner": "App State",
+   "teams": [
+    {
+     "team": "Middle Tennessee",
+     "fbs": true,
+     "points": 10,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -6.3,
+      "margin": -8.75,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 5,
+     "game_rating": 14.9,
+     "rating_before": 40.7,
+     "rating_after": 38.5,
+     "change": -2.3,
+     "rank_before": 106,
+     "rank_after": 107,
+     "bonus": -11.5,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "App State",
+     "fbs": true,
+     "points": 45,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -11.5,
+      "margin": 8.75,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 76,
+     "game_rating": 67.2,
+     "rating_before": 41.5,
+     "rating_after": 43.7,
+     "change": 2.2,
+     "rank_before": 102,
+     "rank_after": 92,
+     "bonus": -6.3,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Old Dominion",
+      "change": 0.35,
+      "rating_after": 30.7,
+      "rank_before": 127,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "App State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "James Madison",
+      "change": 0.29,
+      "rating_after": 54.0,
+      "rank_before": 46,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "App State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UL Monroe",
+      "change": 0.29,
+      "rating_after": 24.8,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "App State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Western Kentucky",
+      "change": -0.43,
+      "rating_after": 33.8,
+      "rank_before": 120,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico State",
+      "change": -0.42,
+      "rating_after": 27.3,
+      "rank_before": 130,
+      "rank_after": 130,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sam Houston",
+      "change": -0.4,
+      "rating_after": 20.5,
+      "rank_before": 138,
+      "rank_after": 138,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Western Kentucky",
+      "change": -0.43,
+      "rating_after": 33.8,
+      "rank_before": 120,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico State",
+      "change": -0.42,
+      "rating_after": 27.3,
+      "rank_before": 130,
+      "rank_after": 130,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sam Houston",
+      "change": -0.4,
+      "rating_after": 20.5,
+      "rank_before": 138,
+      "rank_after": 138,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Florida International",
+      "change": -0.4,
+      "rating_after": 35.0,
+      "rank_before": 116,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Jacksonville State",
+      "change": -0.39,
+      "rating_after": 51.1,
+      "rank_before": 57,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Middle Tennessee",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 41
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-21T19:16:44Z"
  }
 }
