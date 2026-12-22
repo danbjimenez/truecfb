@@ -25059,5 +25059,246 @@
    }
   },
   "created": "2026-12-21T23:16:20Z"
+ },
+ "401874409": {
+  "post": "Sanders Grossman Law Puerto Rico Bowl\nMiami (OH) moves up to #75 in the TrueCFB ranking with a 28-9 win over #106-ranked Delaware. Miami (OH)'s Team Rating rises 1.4 to 48.1. Delaware falls to #108.\n#MiamiOH #BlueHens",
+  "length": 217,
+  "alt": "Sanders Grossman Law Puerto Rico Bowl\nFINAL: Miami (OH) 28, Delaware 9 · neutral site\nMatchup Rating 86\nMiami (OH): Game Rating 62.7 · Team Rating 48.1 (+1.4)\nDelaware: Game Rating 23.3 · Team Rating 38.0 (-1.4)\nRipple: Akron +0.2 (lost to Miami (OH))",
+  "day": "2026-12-22",
+  "matchup_rating": 86,
+  "teams": [
+   "Miami (OH)",
+   "Delaware"
+  ],
+  "impact": {
+   "game_id": 401874409,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-22",
+   "season_type": "postseason",
+   "note": "Sanders Grossman Law Puerto Rico Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 86,
+   "matchup_pct": 29,
+   "winner": "Miami (OH)",
+   "teams": [
+    {
+     "team": "Miami (OH)",
+     "fbs": true,
+     "points": 28,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -12.0,
+      "margin": 4.75,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 70,
+     "game_rating": 62.7,
+     "rating_before": 46.7,
+     "rating_after": 48.1,
+     "change": 1.4,
+     "rank_before": 80,
+     "rank_after": 75,
+     "bonus": -1.9,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Delaware",
+     "fbs": true,
+     "points": 9,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -1.9,
+      "margin": -4.75,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 12,
+     "game_rating": 23.3,
+     "rating_before": 39.4,
+     "rating_after": 38.0,
+     "change": -1.4,
+     "rank_before": 106,
+     "rank_after": 108,
+     "bonus": -12.0,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Akron",
+      "change": 0.24,
+      "rating_after": 26.9,
+      "rank_before": 131,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Miami (OH)",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Bowling Green",
+      "change": 0.23,
+      "rating_after": 28.1,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "Miami (OH)",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Massachusetts",
+      "change": 0.23,
+      "rating_after": 35.6,
+      "rank_before": 115,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "Miami (OH)",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Missouri State",
+      "change": -0.28,
+      "rating_after": 30.7,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Liberty",
+      "change": -0.28,
+      "rating_after": 53.1,
+      "rank_before": 48,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": -0.28,
+      "rating_after": 33.5,
+      "rank_before": 120,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Missouri State",
+      "change": -0.28,
+      "rating_after": 30.7,
+      "rank_before": 125,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Liberty",
+      "change": -0.28,
+      "rating_after": 53.1,
+      "rank_before": 48,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": -0.28,
+      "rating_after": 33.5,
+      "rank_before": 120,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico State",
+      "change": -0.27,
+      "rating_after": 27.0,
+      "rank_before": 130,
+      "rank_after": 130,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kennesaw State",
+      "change": -0.27,
+      "rating_after": 38.1,
+      "rank_before": 108,
+      "rank_after": 107,
+      "link": [
+       {
+        "vs": "Delaware",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 38
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-22T22:16:39Z"
  }
 }

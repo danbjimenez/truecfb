@@ -10,7 +10,7 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 - Matchup Rating: the pot the two teams in a game split, 100 plus both teams' strengths.
 - Conference Rating: the plain average of its members' Team Ratings. Published, not used in the formula.
 
-## Current ranking: 2026 season, postseason so far (games through 21 Dec 2026)
+## Current ranking: 2026 season, postseason so far (games through 22 Dec 2026)
 
 1. [Georgia](https://truecfb.com/team/georgia): Team Rating 77.6, 12-1, SEC
 2. [Utah](https://truecfb.com/team/utah): Team Rating 76.1, 13-0, Big 12
@@ -20,8 +20,8 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 6. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 72.2, 12-1, ACC
 7. [BYU](https://truecfb.com/team/byu): Team Rating 69.5, 11-2, Big 12
 8. [Tennessee](https://truecfb.com/team/tennessee): Team Rating 68.3, 10-3, SEC
-9. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.8, 10-3, SEC
-10. [Iowa](https://truecfb.com/team/iowa): Team Rating 68.2, 11-2, Big Ten
+9. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.7, 10-3, SEC
+10. [Iowa](https://truecfb.com/team/iowa): Team Rating 68.3, 11-2, Big Ten
 11. [Texas Tech](https://truecfb.com/team/texas-tech): Team Rating 66.8, 11-3, Big 12
 12. [Indiana](https://truecfb.com/team/indiana): Team Rating 66.7, 11-3, Big Ten
 13. [USC](https://truecfb.com/team/usc): Team Rating 65.6, 9-3, Big Ten
