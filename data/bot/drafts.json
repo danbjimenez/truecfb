@@ -25549,5 +25549,246 @@
    }
   },
   "created": "2026-12-23T01:46:26Z"
+ },
+ "401874411": {
+  "post": "Radiance Technologies Independence Bowl\nWashington moves up to #28 in the TrueCFB ranking with a 41-23 win over #66-ranked Arizona State. Washington's Team Rating rises 1.2 to 60.3. Arizona State falls to #73.\n#UDub #ForksUp",
+  "length": 224,
+  "alt": "Radiance Technologies Independence Bowl\nFINAL: Washington 41, Arizona State 23 · neutral site\nMatchup Rating 109\nWashington: Game Rating 73.0 · Team Rating 60.3 (+1.2)\nArizona State: Game Rating 35.8 · Team Rating 48.5 (-1.2)\nRipple: Purdue +0.2 (lost to Washington)",
+  "day": "2026-12-22",
+  "matchup_rating": 109,
+  "teams": [
+   "Washington",
+   "Arizona State"
+  ],
+  "impact": {
+   "game_id": 401874411,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-22",
+   "season_type": "postseason",
+   "note": "Radiance Technologies Independence Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 109,
+   "matchup_pct": 68,
+   "winner": "Washington",
+   "teams": [
+    {
+     "team": "Washington",
+     "fbs": true,
+     "points": 41,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -1.5,
+      "margin": 4.5,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 85,
+     "game_rating": 73.0,
+     "rating_before": 59.1,
+     "rating_after": 60.3,
+     "change": 1.2,
+     "rank_before": 31,
+     "rank_after": 28,
+     "bonus": 10.3,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Arizona State",
+     "fbs": true,
+     "points": 23,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 10.3,
+      "margin": -4.5,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 32,
+     "game_rating": 35.8,
+     "rating_before": 49.7,
+     "rating_after": 48.5,
+     "change": -1.2,
+     "rank_before": 66,
+     "rank_after": 73,
+     "bonus": -1.5,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Purdue",
+      "change": 0.22,
+      "rating_after": 44.9,
+      "rank_before": 90,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": 0.22,
+      "rating_after": 54.1,
+      "rank_before": 45,
+      "rank_after": 43,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Minnesota",
+      "change": 0.22,
+      "rating_after": 51.2,
+      "rank_before": 59,
+      "rank_after": 58,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Kansas",
+      "change": -0.23,
+      "rating_after": 45.6,
+      "rank_before": 84,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UCF",
+      "change": -0.23,
+      "rating_after": 49.9,
+      "rank_before": 61,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Baylor",
+      "change": -0.23,
+      "rating_after": 54.7,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Kansas",
+      "change": -0.23,
+      "rating_after": 45.6,
+      "rank_before": 84,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UCF",
+      "change": -0.23,
+      "rating_after": 49.9,
+      "rank_before": 61,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Baylor",
+      "change": -0.23,
+      "rating_after": 54.7,
+      "rank_before": 40,
+      "rank_after": 40,
+      "link": [
+       {
+        "vs": "Arizona State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": 0.22,
+      "rating_after": 44.9,
+      "rank_before": 90,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": 0.22,
+      "rating_after": 54.1,
+      "rank_before": 45,
+      "rank_after": 43,
+      "link": [
+       {
+        "vs": "Washington",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 41
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-23T05:16:42Z"
  }
 }
