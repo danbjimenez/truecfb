@@ -25300,5 +25300,254 @@
    }
   },
   "created": "2026-12-22T22:16:39Z"
+ },
+ "401874410": {
+  "post": "StaffDNA Cure Bowl\nGeorgia Southern moves up to #35 in the TrueCFB ranking with a 21-13 win over #49-ranked Toledo. Georgia Southern's Team Rating rises 1.5 to 56.7. Toledo falls to #57.\n#HailSouthern #ToledoRockets",
+  "length": 215,
+  "alt": "StaffDNA Cure Bowl\nFINAL: Georgia Southern 21, Toledo 13 · neutral site\nMatchup Rating 108\nGeorgia Southern: Game Rating 73.2 · Team Rating 56.7 (+1.5)\nToledo: Game Rating 34.7 · Team Rating 51.2 (-1.5)\nRipple: Louisiana Tech +0.3 (lost to Georgia Southern)",
+  "day": "2026-12-22",
+  "matchup_rating": 108,
+  "teams": [
+   "Georgia Southern",
+   "Toledo"
+  ],
+  "impact": {
+   "game_id": 401874410,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-22",
+   "season_type": "postseason",
+   "note": "StaffDNA Cure Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 108,
+   "matchup_pct": 68,
+   "winner": "Georgia Southern",
+   "teams": [
+    {
+     "team": "Georgia Southern",
+     "fbs": true,
+     "points": 21,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 1.2,
+      "margin": 2.0,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      4
+     ],
+     "game_rating_pct": 85,
+     "game_rating": 73.2,
+     "rating_before": 55.2,
+     "rating_after": 56.7,
+     "change": 1.5,
+     "rank_before": 38,
+     "rank_after": 35,
+     "bonus": 6.7,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Toledo",
+     "fbs": true,
+     "points": 13,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 6.7,
+      "margin": -2.0,
+      "venue": 0.0
+     },
+     "record": [
+      11,
+      3
+     ],
+     "game_rating_pct": 30,
+     "game_rating": 34.7,
+     "rating_before": 52.7,
+     "rating_after": 51.2,
+     "change": -1.5,
+     "rank_before": 49,
+     "rank_after": 57,
+     "bonus": 1.2,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Louisiana Tech",
+      "change": 0.33,
+      "rating_after": 52.4,
+      "rank_before": 56,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Old Dominion",
+      "change": 0.28,
+      "rating_after": 30.9,
+      "rank_before": 126,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": 0.27,
+      "rating_after": 35.3,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Buffalo",
+      "change": -0.33,
+      "rating_after": 45.2,
+      "rank_before": 88,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "beat"
+       },
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Eastern Michigan",
+      "change": -0.28,
+      "rating_after": 33.8,
+      "rank_before": 119,
+      "rank_after": 119,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Bowling Green",
+      "change": -0.28,
+      "rating_after": 27.8,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Louisiana Tech",
+      "change": 0.33,
+      "rating_after": 52.4,
+      "rank_before": 56,
+      "rank_after": 53,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Buffalo",
+      "change": -0.33,
+      "rating_after": 45.2,
+      "rank_before": 88,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "beat"
+       },
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Eastern Michigan",
+      "change": -0.28,
+      "rating_after": 33.8,
+      "rank_before": 119,
+      "rank_after": 119,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Old Dominion",
+      "change": 0.28,
+      "rating_after": 30.9,
+      "rank_before": 126,
+      "rank_after": 125,
+      "link": [
+       {
+        "vs": "Georgia Southern",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Bowling Green",
+      "change": -0.28,
+      "rating_after": 27.8,
+      "rank_before": 129,
+      "rank_after": 129,
+      "link": [
+       {
+        "vs": "Toledo",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 60
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-23T01:46:26Z"
  }
 }
