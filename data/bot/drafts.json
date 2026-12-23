@@ -25790,5 +25790,246 @@
    }
   },
   "created": "2026-12-23T05:16:42Z"
+ },
+ "401874412": {
+  "post": "AWM New Orleans Bowl\nLouisiana moves up to #57 in the TrueCFB ranking with a 31-25 win over #59-ranked Jacksonville State. Louisiana's Team Rating rises 1.8 to 51.7. Jacksonville State falls to #66.\n#GeauxCajuns #JaxState",
+  "length": 221,
+  "alt": "AWM New Orleans Bowl\nFINAL: Louisiana 31, Jacksonville State 25 · neutral site\nMatchup Rating 101\nLouisiana: Game Rating 70.8 · Team Rating 51.7 (+1.8)\nJacksonville State: Game Rating 30.2 · Team Rating 49.3 (-1.7)\nRipple: UL Monroe +0.3 (lost to Louisiana)",
+  "day": "2026-12-23",
+  "matchup_rating": 101,
+  "teams": [
+   "Jacksonville State",
+   "Louisiana"
+  ],
+  "impact": {
+   "game_id": 401874412,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-23",
+   "season_type": "postseason",
+   "note": "AWM New Orleans Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 101,
+   "matchup_pct": 57,
+   "winner": "Louisiana",
+   "teams": [
+    {
+     "team": "Jacksonville State",
+     "fbs": true,
+     "points": 25,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 1.7,
+      "margin": -1.5,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      4
+     ],
+     "game_rating_pct": 24,
+     "game_rating": 30.2,
+     "rating_before": 51.0,
+     "rating_after": 49.3,
+     "change": -1.7,
+     "rank_before": 59,
+     "rank_after": 66,
+     "bonus": -0.7,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Louisiana",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -0.7,
+      "margin": 1.5,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 81,
+     "game_rating": 70.8,
+     "rating_before": 49.9,
+     "rating_after": 51.7,
+     "change": 1.8,
+     "rank_before": 63,
+     "rank_after": 57,
+     "bonus": 1.7,
+     "season_best": false,
+     "team_best": true
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "UL Monroe",
+      "change": 0.3,
+      "rating_after": 25.3,
+      "rank_before": 133,
+      "rank_after": 133,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Southern Miss",
+      "change": 0.29,
+      "rating_after": 33.7,
+      "rank_before": 121,
+      "rank_after": 120,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas State",
+      "change": 0.28,
+      "rating_after": 35.7,
+      "rank_before": 115,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "Louisiana",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "New Mexico State",
+      "change": -0.34,
+      "rating_after": 26.7,
+      "rank_before": 130,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": -0.33,
+      "rating_after": 33.2,
+      "rank_before": 120,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri State",
+      "change": -0.32,
+      "rating_after": 30.4,
+      "rank_before": 126,
+      "rank_after": 127,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "New Mexico State",
+      "change": -0.34,
+      "rating_after": 26.7,
+      "rank_before": 130,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Western Kentucky",
+      "change": -0.33,
+      "rating_after": 33.2,
+      "rank_before": 120,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri State",
+      "change": -0.32,
+      "rating_after": 30.4,
+      "rank_before": 126,
+      "rank_after": 127,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Florida International",
+      "change": -0.32,
+      "rating_after": 34.4,
+      "rank_before": 118,
+      "rank_after": 118,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Liberty",
+      "change": -0.31,
+      "rating_after": 52.8,
+      "rank_before": 48,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Jacksonville State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 37
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-23T22:31:23Z"
  }
 }
