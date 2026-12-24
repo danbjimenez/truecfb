@@ -26272,5 +26272,254 @@
    }
   },
   "created": "2026-12-24T01:46:39Z"
+ },
+ "401915245": {
+  "post": "San Diego County Credit Union Poinsettia Bowl\nStanford moves up to #39 in the TrueCFB ranking with a 50-35 win over #56-ranked Oregon State. Stanford's Team Rating rises 1.8 to 55.3. Oregon State falls to #61.\n#Stanford #GoBeavs",
+  "length": 228,
+  "alt": "San Diego County Credit Union Poinsettia Bowl\nFINAL: Stanford 50, Oregon State 35 · neutral site\nMatchup Rating 105\nStanford: Game Rating 73.7 · Team Rating 55.3 (+1.8)\nOregon State: Game Rating 31.6 · Team Rating 50.0 (-1.9)\nRipple: Wake Forest +0.4 (beat Stanford)",
+  "day": "2026-12-23",
+  "matchup_rating": 105,
+  "teams": [
+   "Oregon State",
+   "Stanford"
+  ],
+  "impact": {
+   "game_id": 401915245,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-23",
+   "season_type": "postseason",
+   "note": "San Diego County Credit Union Poinsettia Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 105,
+   "matchup_pct": 63,
+   "winner": "Stanford",
+   "teams": [
+    {
+     "team": "Oregon State",
+     "fbs": true,
+     "points": 35,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 5.3,
+      "margin": -3.75,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 27,
+     "game_rating": 31.6,
+     "rating_before": 51.8,
+     "rating_after": 50.0,
+     "change": -1.9,
+     "rank_before": 56,
+     "rank_after": 61,
+     "bonus": -0.0,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Stanford",
+     "fbs": true,
+     "points": 50,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -0.0,
+      "margin": 3.75,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 86,
+     "game_rating": 73.7,
+     "rating_before": 53.5,
+     "rating_after": 55.3,
+     "change": 1.8,
+     "rank_before": 48,
+     "rank_after": 39,
+     "bonus": 5.3,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Wake Forest",
+      "change": 0.37,
+      "rating_after": 72.6,
+      "rank_before": 6,
+      "rank_after": 6,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": 0.36,
+      "rating_after": 54.2,
+      "rank_before": 46,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Louisville",
+      "change": 0.34,
+      "rating_after": 61.5,
+      "rank_before": 25,
+      "rank_after": 25,
+      "link": [
+       {
+        "vs": "Stanford",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Fresno State",
+      "change": -0.49,
+      "rating_after": 46.8,
+      "rank_before": 80,
+      "rank_after": 81,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "beat"
+       },
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": -0.42,
+      "rating_after": 36.2,
+      "rank_before": 113,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Utah State",
+      "change": -0.42,
+      "rating_after": 43.7,
+      "rank_before": 91,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Fresno State",
+      "change": -0.49,
+      "rating_after": 46.8,
+      "rank_before": 80,
+      "rank_after": 81,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "beat"
+       },
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Washington State",
+      "change": -0.42,
+      "rating_after": 36.2,
+      "rank_before": 113,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Utah State",
+      "change": -0.42,
+      "rating_after": 43.7,
+      "rank_before": 91,
+      "rank_after": 94,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado State",
+      "change": -0.41,
+      "rating_after": 35.8,
+      "rank_before": 114,
+      "rank_after": 114,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "San Diego State",
+      "change": -0.41,
+      "rating_after": 45.2,
+      "rank_before": 85,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "Oregon State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 45
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-24T04:16:42Z"
  }
 }
