@@ -26521,5 +26521,246 @@
    }
   },
   "created": "2026-12-24T04:16:42Z"
+ },
+ "401874414": {
+  "post": "Frisco Bowl\nNew Mexico moves up to #26 in the TrueCFB ranking with a 34-20 win over #49-ranked Liberty. New Mexico's Team Rating rises 1.3 to 60.8. Liberty falls to #56.\n#GoLobos #LibertyFlames",
+  "length": 193,
+  "alt": "Frisco Bowl\nFINAL: New Mexico 34, Liberty 20 · neutral site\nMatchup Rating 112\nNew Mexico: Game Rating 75.1 · Team Rating 60.8 (+1.3)\nLiberty: Game Rating 37.3 · Team Rating 51.6 (-1.3)\nRipple: North Dakota State +0.3 (lost to New Mexico) · Missouri State -0.2 (lost to Liberty)",
+  "day": "2026-12-23",
+  "matchup_rating": 112,
+  "teams": [
+   "New Mexico",
+   "Liberty"
+  ],
+  "impact": {
+   "game_id": 401874414,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-23",
+   "season_type": "postseason",
+   "note": "Frisco Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 112,
+   "matchup_pct": 73,
+   "winner": "New Mexico",
+   "teams": [
+    {
+     "team": "New Mexico",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 1.6,
+      "margin": 3.5,
+      "venue": 0.0
+     },
+     "record": [
+      12,
+      2
+     ],
+     "game_rating_pct": 87,
+     "game_rating": 75.1,
+     "rating_before": 59.5,
+     "rating_after": 60.8,
+     "change": 1.3,
+     "rank_before": 30,
+     "rank_after": 26,
+     "bonus": 10.8,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Liberty",
+     "fbs": true,
+     "points": 20,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 10.8,
+      "margin": -3.5,
+      "venue": 0.0
+     },
+     "record": [
+      11,
+      3
+     ],
+     "game_rating_pct": 33,
+     "game_rating": 37.3,
+     "rating_before": 52.8,
+     "rating_after": 51.6,
+     "change": -1.3,
+     "rank_before": 49,
+     "rank_after": 56,
+     "bonus": 1.6,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Dakota State",
+      "change": 0.35,
+      "rating_after": 54.3,
+      "rank_before": 47,
+      "rank_after": 43,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wyoming",
+      "change": 0.28,
+      "rating_after": 44.1,
+      "rank_before": 93,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.28,
+      "rating_after": 23.8,
+      "rank_before": 136,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Missouri State",
+      "change": -0.23,
+      "rating_after": 30.2,
+      "rank_before": 126,
+      "rank_after": 127,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sam Houston",
+      "change": -0.23,
+      "rating_after": 19.8,
+      "rank_before": 138,
+      "rank_after": 138,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kennesaw State",
+      "change": -0.22,
+      "rating_after": 37.7,
+      "rank_before": 108,
+      "rank_after": 110,
+      "link": [
+       {
+        "vs": "Liberty",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "North Dakota State",
+      "change": 0.35,
+      "rating_after": 54.3,
+      "rank_before": 47,
+      "rank_after": 43,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wyoming",
+      "change": 0.28,
+      "rating_after": 44.1,
+      "rank_before": 93,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.28,
+      "rating_after": 23.8,
+      "rank_before": 136,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "San José State",
+      "change": 0.27,
+      "rating_after": 37.1,
+      "rank_before": 112,
+      "rank_after": 112,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UNLV",
+      "change": 0.27,
+      "rating_after": 50.5,
+      "rank_before": 60,
+      "rank_after": 59,
+      "link": [
+       {
+        "vs": "New Mexico",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 33
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-24T05:46:25Z"
  }
 }

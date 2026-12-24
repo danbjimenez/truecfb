@@ -14,21 +14,21 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 
 1. [Georgia](https://truecfb.com/team/georgia): Team Rating 77.6, 12-1, SEC
 2. [Utah](https://truecfb.com/team/utah): Team Rating 75.9, 13-0, Big 12
-3. [Texas](https://truecfb.com/team/texas): Team Rating 74.4, 11-3, SEC
+3. [Texas](https://truecfb.com/team/texas): Team Rating 74.5, 11-3, SEC
 4. [Notre Dame](https://truecfb.com/team/notre-dame): Team Rating 74.1, 11-1, FBS Independents
 5. [Miami](https://truecfb.com/team/miami): Team Rating 72.7, 12-2, ACC
 6. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 72.6, 12-1, ACC
 7. [BYU](https://truecfb.com/team/byu): Team Rating 69.2, 11-2, Big 12
 8. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.7, 10-3, SEC
 9. [Iowa](https://truecfb.com/team/iowa): Team Rating 68.5, 11-2, Big Ten
-10. [Tennessee](https://truecfb.com/team/tennessee): Team Rating 68.3, 10-3, SEC
+10. [Tennessee](https://truecfb.com/team/tennessee): Team Rating 68.2, 10-3, SEC
 11. [Indiana](https://truecfb.com/team/indiana): Team Rating 66.8, 11-3, Big Ten
 12. [Texas Tech](https://truecfb.com/team/texas-tech): Team Rating 66.5, 11-3, Big 12
-13. [USC](https://truecfb.com/team/usc): Team Rating 65.9, 9-3, Big Ten
-14. [Oklahoma](https://truecfb.com/team/oklahoma): Team Rating 65.3, 8-4, SEC
-15. [Florida](https://truecfb.com/team/florida): Team Rating 65.4, 8-4, SEC
+13. [USC](https://truecfb.com/team/usc): Team Rating 66.0, 9-3, Big Ten
+14. [Oklahoma](https://truecfb.com/team/oklahoma): Team Rating 65.5, 8-4, SEC
+15. [Florida](https://truecfb.com/team/florida): Team Rating 65.5, 8-4, SEC
 16. [Ole Miss](https://truecfb.com/team/ole-miss): Team Rating 65.1, 8-4, SEC
-17. [UCLA](https://truecfb.com/team/ucla): Team Rating 64.4, 10-3, Big Ten
+17. [UCLA](https://truecfb.com/team/ucla): Team Rating 64.5, 10-3, Big Ten
 18. [Ohio State](https://truecfb.com/team/ohio-state): Team Rating 64.3, 8-4, Big Ten
 19. [Houston](https://truecfb.com/team/houston): Team Rating 64.3, 9-3, Big 12
 20. [Oregon](https://truecfb.com/team/oregon): Team Rating 63.8, 8-4, Big Ten
