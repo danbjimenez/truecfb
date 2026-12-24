@@ -26762,5 +26762,246 @@
    }
   },
   "created": "2026-12-24T05:46:25Z"
+ },
+ "401874415": {
+  "post": "Isleta New Mexico Bowl\nWyoming moves up to #85 in the TrueCFB ranking with a 34-26 win over #97-ranked Tulane. Wyoming's Team Rating rises 1.7 to 45.8. Tulane falls to #102.\n#Wyoming #RollWave",
+  "length": 192,
+  "alt": "Isleta New Mexico Bowl\nFINAL: Wyoming 34, Tulane 26 · neutral site\nMatchup Rating 87\nWyoming: Game Rating 63.3 · Team Rating 45.8 (+1.7)\nTulane: Game Rating 23.8 · Team Rating 41.3 (-1.7)\nRipple: North Dakota State +0.3 (beat Wyoming) · Charlotte -0.3 (lost to Tulane)",
+  "day": "2026-12-24",
+  "matchup_rating": 87,
+  "teams": [
+   "Tulane",
+   "Wyoming"
+  ],
+  "impact": {
+   "game_id": 401874415,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-24",
+   "season_type": "postseason",
+   "note": "Isleta New Mexico Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 87,
+   "matchup_pct": 31,
+   "winner": "Wyoming",
+   "teams": [
+    {
+     "team": "Tulane",
+     "fbs": true,
+     "points": 26,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -4.2,
+      "margin": -2.0,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 13,
+     "game_rating": 23.8,
+     "rating_before": 43.0,
+     "rating_after": 41.3,
+     "change": -1.7,
+     "rank_before": 97,
+     "rank_after": 102,
+     "bonus": -8.7,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Wyoming",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -8.7,
+      "margin": 2.0,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 70,
+     "game_rating": 63.3,
+     "rating_before": 44.1,
+     "rating_after": 45.8,
+     "change": 1.7,
+     "rank_before": 91,
+     "rank_after": 85,
+     "bonus": -4.2,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Dakota State",
+      "change": 0.35,
+      "rating_after": 54.6,
+      "rank_before": 43,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Hawai'i",
+      "change": 0.33,
+      "rating_after": 33.1,
+      "rank_before": 123,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.33,
+      "rating_after": 24.1,
+      "rank_before": 135,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Charlotte",
+      "change": -0.26,
+      "rating_after": 24.1,
+      "rank_before": 134,
+      "rank_after": 134,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Army",
+      "change": -0.25,
+      "rating_after": 47.1,
+      "rank_before": 79,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rice",
+      "change": -0.25,
+      "rating_after": 31.1,
+      "rank_before": 124,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "Tulane",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "North Dakota State",
+      "change": 0.35,
+      "rating_after": 54.6,
+      "rank_before": 43,
+      "rank_after": 42,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Hawai'i",
+      "change": 0.33,
+      "rating_after": 33.1,
+      "rank_before": 123,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.33,
+      "rating_after": 24.1,
+      "rank_before": 135,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "San José State",
+      "change": 0.33,
+      "rating_after": 37.4,
+      "rank_before": 112,
+      "rank_after": 112,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.32,
+      "rating_after": 61.1,
+      "rank_before": 26,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Wyoming",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 39
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-24T23:01:44Z"
  }
 }
