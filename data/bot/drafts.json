@@ -26031,5 +26031,246 @@
    }
   },
   "created": "2026-12-23T22:31:23Z"
+ },
+ "401874413": {
+  "post": "Lockheed Martin Armed Forces Bowl\nAir Force upsets #26-ranked UTSA 31-7 and moves up to #39 in the TrueCFB ranking. Air Force's Team Rating rises 2.8 to 55.2. UTSA falls to #32.\n#AirForceFalcons #BirdsUp",
+  "length": 203,
+  "alt": "Lockheed Martin Armed Forces Bowl\nFINAL: Air Force 31, UTSA 7 · neutral site\nMatchup Rating 114\nAir Force: Game Rating 84.5 · Team Rating 55.2 (+2.8)\nUTSA: Game Rating 29.2 · Team Rating 58.5 (-2.6)\nRipple: North Dakota State +0.6 (beat Air Force)",
+  "day": "2026-12-23",
+  "matchup_rating": 114,
+  "teams": [
+   "Air Force",
+   "UTSA"
+  ],
+  "impact": {
+   "game_id": 401874413,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-23",
+   "season_type": "postseason",
+   "note": "Lockheed Martin Armed Forces Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 114,
+   "matchup_pct": 75,
+   "winner": "Air Force",
+   "teams": [
+    {
+     "team": "Air Force",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 8.5,
+      "margin": 6.0,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 97,
+     "game_rating": 84.5,
+     "rating_before": 52.4,
+     "rating_after": 55.2,
+     "change": 2.8,
+     "rank_before": 53,
+     "rank_after": 39,
+     "bonus": 5.2,
+     "season_best": false,
+     "team_best": true
+    },
+    {
+     "team": "UTSA",
+     "fbs": true,
+     "points": 7,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 5.2,
+      "margin": -6.0,
+      "venue": 0.0
+     },
+     "record": [
+      11,
+      3
+     ],
+     "game_rating_pct": 22,
+     "game_rating": 29.2,
+     "rating_before": 61.1,
+     "rating_after": 58.5,
+     "change": -2.6,
+     "rank_before": 26,
+     "rank_after": 32,
+     "bonus": 8.5,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Dakota State",
+      "change": 0.6,
+      "rating_after": 54.0,
+      "rank_before": 47,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.57,
+      "rating_after": 59.5,
+      "rank_before": 32,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Nevada",
+      "change": 0.56,
+      "rating_after": 37.7,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "North Texas",
+      "change": -0.51,
+      "rating_after": 53.7,
+      "rank_before": 42,
+      "rank_after": 47,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Tulane",
+      "change": -0.38,
+      "rating_after": 43.0,
+      "rank_before": 95,
+      "rank_after": 97,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Rice",
+      "change": -0.38,
+      "rating_after": 31.4,
+      "rank_before": 124,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "UTSA",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "North Dakota State",
+      "change": 0.6,
+      "rating_after": 54.0,
+      "rank_before": 47,
+      "rank_after": 44,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "New Mexico",
+      "change": 0.57,
+      "rating_after": 59.5,
+      "rank_before": 32,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Nevada",
+      "change": 0.56,
+      "rating_after": 37.7,
+      "rank_before": 111,
+      "rank_after": 111,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UTEP",
+      "change": 0.55,
+      "rating_after": 23.6,
+      "rank_before": 135,
+      "rank_after": 135,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Northern Illinois",
+      "change": 0.55,
+      "rating_after": 23.6,
+      "rank_before": 136,
+      "rank_after": 136,
+      "link": [
+       {
+        "vs": "Air Force",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 51
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-24T01:46:39Z"
  }
 }
