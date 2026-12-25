@@ -27003,5 +27003,262 @@
    }
   },
   "created": "2026-12-24T23:01:44Z"
+ },
+ "401874416": {
+  "post": "Sheraton Hawaiʻi Bowl\nUNLV moves up to #53 in the TrueCFB ranking with a 47-25 win over #88-ranked San Diego State. UNLV's Team Rating rises 1.7 to 52.5. San Diego State falls to #93.\n#UNLV #GoAztecs",
+  "length": 199,
+  "alt": "Sheraton Hawaiʻi Bowl\nFINAL: UNLV 47, San Diego State 25 · neutral site\nMatchup Rating 96\nUNLV: Game Rating 69.2 · Team Rating 52.5 (+1.6)\nSan Diego State: Game Rating 27.0 · Team Rating 43.7 (-1.6)\nRipple: North Dakota State +0.3 (lost to UNLV)",
+  "day": "2026-12-24",
+  "matchup_rating": 96,
+  "teams": [
+   "UNLV",
+   "San Diego State"
+  ],
+  "impact": {
+   "game_id": 401874416,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-24",
+   "season_type": "postseason",
+   "note": "Sheraton Hawaiʻi Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 96,
+   "matchup_pct": 46,
+   "winner": "UNLV",
+   "teams": [
+    {
+     "team": "UNLV",
+     "fbs": true,
+     "points": 47,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -6.3,
+      "margin": 5.5,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 78,
+     "game_rating": 69.2,
+     "rating_before": 50.8,
+     "rating_after": 52.5,
+     "change": 1.6,
+     "rank_before": 59,
+     "rank_after": 53,
+     "bonus": 2.5,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "San Diego State",
+     "fbs": true,
+     "points": 25,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 2.5,
+      "margin": -5.5,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      8
+     ],
+     "game_rating_pct": 19,
+     "game_rating": 27.0,
+     "rating_before": 45.2,
+     "rating_after": 43.7,
+     "change": -1.6,
+     "rank_before": 88,
+     "rank_after": 93,
+     "bonus": -6.3,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "North Dakota State",
+      "change": 0.33,
+      "rating_after": 55.0,
+      "rank_before": 42,
+      "rank_after": 41,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Hawai'i",
+      "change": 0.31,
+      "rating_after": 33.4,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Nevada",
+      "change": 0.3,
+      "rating_after": 38.4,
+      "rank_before": 106,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Washington State",
+      "change": -0.43,
+      "rating_after": 35.8,
+      "rank_before": 113,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "lost to"
+       },
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Boise State",
+      "change": -0.38,
+      "rating_after": 60.0,
+      "rank_before": 27,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "lost to"
+       },
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Utah State",
+      "change": -0.33,
+      "rating_after": 43.4,
+      "rank_before": 94,
+      "rank_after": 95,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Washington State",
+      "change": -0.43,
+      "rating_after": 35.8,
+      "rank_before": 113,
+      "rank_after": 113,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "lost to"
+       },
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Boise State",
+      "change": -0.38,
+      "rating_after": 60.0,
+      "rank_before": 27,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "lost to"
+       },
+       {
+        "vs": "San Diego State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Utah State",
+      "change": -0.33,
+      "rating_after": 43.4,
+      "rank_before": 94,
+      "rank_after": 95,
+      "link": [
+       {
+        "vs": "San Diego State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "North Dakota State",
+      "change": 0.33,
+      "rating_after": 55.0,
+      "rank_before": 42,
+      "rank_after": 41,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Hawai'i",
+      "change": 0.31,
+      "rating_after": 33.4,
+      "rank_before": 121,
+      "rank_after": 121,
+      "link": [
+       {
+        "vs": "UNLV",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 32
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-25T03:31:22Z"
  }
 }

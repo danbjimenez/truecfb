@@ -12,12 +12,12 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 
 ## Current ranking: 2026 season, postseason so far (games through 24 Dec 2026)
 
-1. [Georgia](https://truecfb.com/team/georgia): Team Rating 77.5, 12-1, SEC
+1. [Georgia](https://truecfb.com/team/georgia): Team Rating 77.6, 12-1, SEC
 2. [Utah](https://truecfb.com/team/utah): Team Rating 75.9, 13-0, Big 12
 3. [Texas](https://truecfb.com/team/texas): Team Rating 74.4, 11-3, SEC
 4. [Notre Dame](https://truecfb.com/team/notre-dame): Team Rating 74.1, 11-1, FBS Independents
 5. [Miami](https://truecfb.com/team/miami): Team Rating 72.7, 12-2, ACC
-6. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 72.6, 12-1, ACC
+6. [Wake Forest](https://truecfb.com/team/wake-forest): Team Rating 72.7, 12-1, ACC
 7. [BYU](https://truecfb.com/team/byu): Team Rating 69.2, 11-2, Big 12
 8. [Alabama](https://truecfb.com/team/alabama): Team Rating 68.7, 10-3, SEC
 9. [Iowa](https://truecfb.com/team/iowa): Team Rating 68.5, 11-2, Big Ten
@@ -28,14 +28,14 @@ TrueCFB numbers are ratings, not points. A score is points on the scoreboard (28
 14. [Oklahoma](https://truecfb.com/team/oklahoma): Team Rating 65.5, 8-4, SEC
 15. [Florida](https://truecfb.com/team/florida): Team Rating 65.4, 8-4, SEC
 16. [Ole Miss](https://truecfb.com/team/ole-miss): Team Rating 65.1, 8-4, SEC
-17. [UCLA](https://truecfb.com/team/ucla): Team Rating 64.5, 10-3, Big Ten
+17. [UCLA](https://truecfb.com/team/ucla): Team Rating 64.4, 10-3, Big Ten
 18. [Ohio State](https://truecfb.com/team/ohio-state): Team Rating 64.3, 8-4, Big Ten
 19. [Houston](https://truecfb.com/team/houston): Team Rating 64.2, 9-3, Big 12
-20. [Oregon](https://truecfb.com/team/oregon): Team Rating 63.9, 8-4, Big Ten
+20. [Oregon](https://truecfb.com/team/oregon): Team Rating 63.8, 8-4, Big Ten
 21. [LSU](https://truecfb.com/team/lsu): Team Rating 63.5, 7-5, SEC
 22. [Auburn](https://truecfb.com/team/auburn): Team Rating 63.5, 8-4, SEC
 23. [Kentucky](https://truecfb.com/team/kentucky): Team Rating 62.6, 8-4, SEC
-24. [Arizona](https://truecfb.com/team/arizona): Team Rating 61.8, 9-3, Big 12
+24. [Arizona](https://truecfb.com/team/arizona): Team Rating 61.7, 9-3, Big 12
 25. [Louisville](https://truecfb.com/team/louisville): Team Rating 61.5, 8-4, ACC
 
 All 138 FBS teams, with conference, record, strength (the key `bonus`) and the AP and CFP ranks: [rankings.json](https://truecfb.com/rankings.json)
