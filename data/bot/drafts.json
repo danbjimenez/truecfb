@@ -27742,5 +27742,246 @@
    }
   },
   "created": "2026-12-26T22:51:39Z"
+ },
+ "401874419": {
+  "post": "Duke's Mayo Bowl\nIllinois upsets #47-ranked North Carolina 35-14 and moves up to #44 in the TrueCFB ranking. Illinois's Team Rating rises 2.1 to 54.6. North Carolina falls to #57.\n#Illini #GoHeels",
+  "length": 196,
+  "alt": "Duke's Mayo Bowl\nFINAL: Illinois 35, North Carolina 14 · neutral site\nMatchup Rating 106\nIllinois: Game Rating 76.8 · Team Rating 54.6 (+2.1)\nNorth Carolina: Game Rating 29.4 · Team Rating 51.5 (-2.1)\nRipple: Ohio State +0.4 (beat Illinois) · Syracuse -0.4 (beat North Carolina)",
+  "day": "2026-12-26",
+  "matchup_rating": 106,
+  "teams": [
+   "North Carolina",
+   "Illinois"
+  ],
+  "impact": {
+   "game_id": 401874419,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-26",
+   "season_type": "postseason",
+   "note": "Duke's Mayo Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 106,
+   "matchup_pct": 65,
+   "winner": "Illinois",
+   "teams": [
+    {
+     "team": "North Carolina",
+     "fbs": true,
+     "points": 14,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 4.6,
+      "margin": -5.25,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 22,
+     "game_rating": 29.4,
+     "rating_before": 53.6,
+     "rating_after": 51.5,
+     "change": -2.1,
+     "rank_before": 47,
+     "rank_after": 57,
+     "bonus": 1.5,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Illinois",
+     "fbs": true,
+     "points": 35,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 1.5,
+      "margin": 5.25,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 90,
+     "game_rating": 76.8,
+     "rating_before": 52.5,
+     "rating_after": 54.6,
+     "change": 2.1,
+     "rank_before": 52,
+     "rank_after": 44,
+     "bonus": 4.6,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Ohio State",
+      "change": 0.4,
+      "rating_after": 65.0,
+      "rank_before": 17,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Nebraska",
+      "change": 0.39,
+      "rating_after": 56.1,
+      "rank_before": 38,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oregon",
+      "change": 0.39,
+      "rating_after": 64.4,
+      "rank_before": 20,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Syracuse",
+      "change": -0.37,
+      "rating_after": 46.0,
+      "rank_before": 82,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "North Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisville",
+      "change": -0.33,
+      "rating_after": 60.7,
+      "rank_before": 26,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "North Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "NC State",
+      "change": -0.33,
+      "rating_after": 45.3,
+      "rank_before": 85,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "North Carolina",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Ohio State",
+      "change": 0.4,
+      "rating_after": 65.0,
+      "rank_before": 17,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Nebraska",
+      "change": 0.39,
+      "rating_after": 56.1,
+      "rank_before": 38,
+      "rank_after": 37,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Oregon",
+      "change": 0.39,
+      "rating_after": 64.4,
+      "rank_before": 20,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.37,
+      "rating_after": 46.0,
+      "rank_before": 82,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "North Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Michigan State",
+      "change": 0.36,
+      "rating_after": 46.9,
+      "rank_before": 81,
+      "rank_after": 79,
+      "link": [
+       {
+        "vs": "Illinois",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 48
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-26T23:46:22Z"
  }
 }
