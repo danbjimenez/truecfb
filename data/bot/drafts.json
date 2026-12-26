@@ -27260,5 +27260,246 @@
    }
   },
   "created": "2026-12-25T03:31:22Z"
+ },
+ "401874417": {
+  "post": "Bad Boy Mowers Pinstripe Bowl\nNorthwestern moves up to #34 in the TrueCFB ranking with a 20-14 win over #50-ranked Virginia. Northwestern's Team Rating rises 1.5 to 57.2. Virginia falls to #58.\n#Northwestern #GoHoos",
+  "length": 215,
+  "alt": "Bad Boy Mowers Pinstripe Bowl\nFINAL: Northwestern 20, Virginia 14 · neutral site\nMatchup Rating 108\nNorthwestern: Game Rating 72.7 · Team Rating 57.2 (+1.5)\nVirginia: Game Rating 35.7 · Team Rating 51.2 (-1.5)\nRipple: Ohio State +0.3 (beat Northwestern)",
+  "day": "2026-12-26",
+  "matchup_rating": 108,
+  "teams": [
+   "Northwestern",
+   "Virginia"
+  ],
+  "impact": {
+   "game_id": 401874417,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-26",
+   "season_type": "postseason",
+   "note": "Bad Boy Mowers Pinstripe Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 108,
+   "matchup_pct": 68,
+   "winner": "Northwestern",
+   "teams": [
+    {
+     "team": "Northwestern",
+     "fbs": true,
+     "points": 20,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 1.2,
+      "margin": 1.5,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 84,
+     "game_rating": 72.7,
+     "rating_before": 55.7,
+     "rating_after": 57.2,
+     "change": 1.5,
+     "rank_before": 37,
+     "rank_after": 34,
+     "bonus": 7.2,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Virginia",
+     "fbs": true,
+     "points": 14,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 7.2,
+      "margin": -1.5,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 31,
+     "game_rating": 35.7,
+     "rating_before": 52.7,
+     "rating_after": 51.2,
+     "change": -1.5,
+     "rank_before": 50,
+     "rank_after": 58,
+     "bonus": 1.2,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Ohio State",
+      "change": 0.29,
+      "rating_after": 64.6,
+      "rank_before": 18,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Oregon",
+      "change": 0.27,
+      "rating_after": 64.1,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Michigan State",
+      "change": 0.27,
+      "rating_after": 46.6,
+      "rank_before": 82,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "NC State",
+      "change": -0.28,
+      "rating_after": 45.8,
+      "rank_before": 84,
+      "rank_after": 85,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": -0.27,
+      "rating_after": 54.0,
+      "rank_before": 43,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.27,
+      "rating_after": 46.6,
+      "rank_before": 80,
+      "rank_after": 80,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Ohio State",
+      "change": 0.29,
+      "rating_after": 64.6,
+      "rank_before": 18,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "NC State",
+      "change": -0.28,
+      "rating_after": 45.8,
+      "rank_before": 84,
+      "rank_after": 85,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": -0.27,
+      "rating_after": 54.0,
+      "rank_before": 43,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Virginia",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Oregon",
+      "change": 0.27,
+      "rating_after": 64.1,
+      "rank_before": 20,
+      "rank_after": 20,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Michigan State",
+      "change": 0.27,
+      "rating_after": 46.6,
+      "rank_before": 82,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "Northwestern",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 47
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-26T20:21:16Z"
  }
 }
