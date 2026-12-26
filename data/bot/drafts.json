@@ -27501,5 +27501,246 @@
    }
   },
   "created": "2026-12-26T20:21:16Z"
+ },
+ "401874418": {
+  "post": "Wasabi Fenway Bowl\nJames Madison moves up to #40 in the TrueCFB ranking with a 31-17 win over #71-ranked Pittsburgh. James Madison's Team Rating rises 1.4 to 55.4. Pittsburgh falls to #79.\n#GoDukes #H2P",
+  "length": 202,
+  "alt": "Wasabi Fenway Bowl\nFINAL: James Madison 31, Pittsburgh 17 · neutral site\nMatchup Rating 102\nJames Madison: Game Rating 70.6 · Team Rating 55.4 (+1.5)\nPittsburgh: Game Rating 31.9 · Team Rating 47.1 (-1.5)\nRipple: Coastal Carolina +0.3 (lost to James Madison)",
+  "day": "2026-12-26",
+  "matchup_rating": 102,
+  "teams": [
+   "Pittsburgh",
+   "James Madison"
+  ],
+  "impact": {
+   "game_id": 401874418,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-26",
+   "season_type": "postseason",
+   "note": "Wasabi Fenway Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 102,
+   "matchup_pct": 59,
+   "winner": "James Madison",
+   "teams": [
+    {
+     "team": "Pittsburgh",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 5.4,
+      "margin": -3.5,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 27,
+     "game_rating": 31.9,
+     "rating_before": 48.5,
+     "rating_after": 47.1,
+     "change": -1.5,
+     "rank_before": 71,
+     "rank_after": 79,
+     "bonus": -2.9,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "James Madison",
+     "fbs": true,
+     "points": 31,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -2.9,
+      "margin": 3.5,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 81,
+     "game_rating": 70.6,
+     "rating_before": 54.0,
+     "rating_after": 55.4,
+     "change": 1.5,
+     "rank_before": 46,
+     "rank_after": 40,
+     "bonus": 5.4,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Coastal Carolina",
+      "change": 0.26,
+      "rating_after": 35.4,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Marshall",
+      "change": 0.25,
+      "rating_after": 41.5,
+      "rank_before": 103,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Old Dominion",
+      "change": 0.24,
+      "rating_after": 31.2,
+      "rank_before": 125,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Boston College",
+      "change": -0.26,
+      "rating_after": 44.9,
+      "rank_before": 90,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Pittsburgh",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Louisville",
+      "change": -0.25,
+      "rating_after": 61.1,
+      "rank_before": 26,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Pittsburgh",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.25,
+      "rating_after": 46.4,
+      "rank_before": 80,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "Pittsburgh",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Boston College",
+      "change": -0.26,
+      "rating_after": 44.9,
+      "rank_before": 90,
+      "rank_after": 90,
+      "link": [
+       {
+        "vs": "Pittsburgh",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": 0.26,
+      "rating_after": 35.4,
+      "rank_before": 117,
+      "rank_after": 117,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Louisville",
+      "change": -0.25,
+      "rating_after": 61.1,
+      "rank_before": 26,
+      "rank_after": 26,
+      "link": [
+       {
+        "vs": "Pittsburgh",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Marshall",
+      "change": 0.25,
+      "rating_after": 41.5,
+      "rank_before": 103,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "James Madison",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.25,
+      "rating_after": 46.4,
+      "rank_before": 80,
+      "rank_after": 82,
+      "link": [
+       {
+        "vs": "Pittsburgh",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 43
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-26T22:51:39Z"
  }
 }
