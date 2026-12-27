@@ -28224,5 +28224,246 @@
    }
   },
   "created": "2026-12-27T02:01:42Z"
+ },
+ "401874422": {
+  "post": "Cactus Bowl\nUCF upsets #56-ranked Minnesota 24-3 and moves up to #54 in the TrueCFB ranking. UCF's Team Rating rises 2.2 to 52.0. Minnesota falls to #64.\n#ChargeOn #Gophers",
+  "length": 172,
+  "alt": "Cactus Bowl\nFINAL: UCF 24, Minnesota 3 · neutral site\nMatchup Rating 101\nUCF: Game Rating 74.7 · Team Rating 52.0 (+2.2) · #64 → #54\nMinnesota: Game Rating 26.7 · Team Rating 49.4 (-2.2) · #56 → #64\nRipple: Baylor +0.4 (beat UCF) · Purdue -0.4 (beat Minnesota)",
+  "day": "2026-12-26",
+  "matchup_rating": 101,
+  "teams": [
+   "UCF",
+   "Minnesota"
+  ],
+  "impact": {
+   "game_id": 401874422,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-26",
+   "season_type": "postseason",
+   "note": "Cactus Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 101,
+   "matchup_pct": 58,
+   "winner": "UCF",
+   "teams": [
+    {
+     "team": "UCF",
+     "fbs": true,
+     "points": 24,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -0.6,
+      "margin": 5.25,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 87,
+     "game_rating": 74.7,
+     "rating_before": 49.8,
+     "rating_after": 52.0,
+     "change": 2.2,
+     "rank_before": 64,
+     "rank_after": 54,
+     "bonus": 2.0,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Minnesota",
+     "fbs": true,
+     "points": 3,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 2.0,
+      "margin": -5.25,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 18,
+     "game_rating": 26.7,
+     "rating_before": 51.6,
+     "rating_after": 49.4,
+     "change": -2.2,
+     "rank_before": 56,
+     "rank_after": 64,
+     "bonus": -0.6,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Baylor",
+      "change": 0.42,
+      "rating_after": 55.1,
+      "rank_before": 44,
+      "rank_after": 41,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.4,
+      "rating_after": 45.8,
+      "rank_before": 85,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "TCU",
+      "change": 0.38,
+      "rating_after": 48.8,
+      "rank_before": 72,
+      "rank_after": 70,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Purdue",
+      "change": -0.41,
+      "rating_after": 45.0,
+      "rank_before": 86,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "Minnesota",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": -0.41,
+      "rating_after": 54.3,
+      "rank_before": 43,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Minnesota",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wisconsin",
+      "change": -0.41,
+      "rating_after": 59.7,
+      "rank_before": 29,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Minnesota",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Baylor",
+      "change": 0.42,
+      "rating_after": 55.1,
+      "rank_before": 44,
+      "rank_after": 41,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Purdue",
+      "change": -0.41,
+      "rating_after": 45.0,
+      "rank_before": 86,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "Minnesota",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Penn State",
+      "change": -0.41,
+      "rating_after": 54.3,
+      "rank_before": 43,
+      "rank_after": 45,
+      "link": [
+       {
+        "vs": "Minnesota",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Wisconsin",
+      "change": -0.41,
+      "rating_after": 59.7,
+      "rank_before": 29,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Minnesota",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.4,
+      "rating_after": 45.8,
+      "rank_before": 85,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "UCF",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 56
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-27T03:51:34Z"
  }
 }
