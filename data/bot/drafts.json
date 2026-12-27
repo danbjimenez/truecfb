@@ -27983,5 +27983,246 @@
    }
   },
   "created": "2026-12-26T23:46:22Z"
+ },
+ "401874420": {
+  "post": "68 Ventures Bowl\nMarshall moves up to #97 in the TrueCFB ranking with a 41-24 win over #104-ranked Central Michigan. Marshall's Team Rating rises 1.9 to 43.4. Central Michigan falls to #105.\n#HerdNation #FireUpChips",
+  "length": 215,
+  "alt": "68 Ventures Bowl\nFINAL: Marshall 41, Central Michigan 24 · neutral site\nMatchup Rating 83\nMarshall: Game Rating 63.4 · Team Rating 43.4 (+1.9)\nCentral Michigan: Game Rating 19.2 · Team Rating 39.2 (-1.9)\nRipple: App State +0.3 (beat Marshall)",
+  "day": "2026-12-26",
+  "matchup_rating": 83,
+  "teams": [
+   "Central Michigan",
+   "Marshall"
+  ],
+  "impact": {
+   "game_id": 401874420,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-26",
+   "season_type": "postseason",
+   "note": "68 Ventures Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 83,
+   "matchup_pct": 24,
+   "winner": "Marshall",
+   "teams": [
+    {
+     "team": "Central Michigan",
+     "fbs": true,
+     "points": 24,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -6.6,
+      "margin": -4.25,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 7,
+     "game_rating": 19.2,
+     "rating_before": 41.1,
+     "rating_after": 39.2,
+     "change": -1.9,
+     "rank_before": 104,
+     "rank_after": 105,
+     "bonus": -10.8,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Marshall",
+     "fbs": true,
+     "points": 41,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -10.8,
+      "margin": 4.25,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 71,
+     "game_rating": 63.4,
+     "rating_before": 41.5,
+     "rating_after": 43.4,
+     "change": 1.9,
+     "rank_before": 102,
+     "rank_after": 97,
+     "bonus": -6.6,
+     "season_best": false,
+     "team_best": true
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "App State",
+      "change": 0.34,
+      "rating_after": 44.3,
+      "rank_before": 91,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "Marshall",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": 0.33,
+      "rating_after": 35.8,
+      "rank_before": 117,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "Marshall",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.33,
+      "rating_after": 38.6,
+      "rank_before": 107,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "Marshall",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Akron",
+      "change": -0.32,
+      "rating_after": 26.8,
+      "rank_before": 130,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Eastern Michigan",
+      "change": -0.32,
+      "rating_after": 33.9,
+      "rank_before": 118,
+      "rank_after": 119,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Sacramento State",
+      "change": -0.31,
+      "rating_after": 20.8,
+      "rank_before": 137,
+      "rank_after": 137,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "App State",
+      "change": 0.34,
+      "rating_after": 44.3,
+      "rank_before": 91,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "Marshall",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Coastal Carolina",
+      "change": 0.33,
+      "rating_after": 35.8,
+      "rank_before": 117,
+      "rank_after": 115,
+      "link": [
+       {
+        "vs": "Marshall",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Georgia State",
+      "change": 0.33,
+      "rating_after": 38.6,
+      "rank_before": 107,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "Marshall",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Old Dominion",
+      "change": 0.32,
+      "rating_after": 31.4,
+      "rank_before": 124,
+      "rank_after": 124,
+      "link": [
+       {
+        "vs": "Marshall",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Akron",
+      "change": -0.32,
+      "rating_after": 26.8,
+      "rank_before": 130,
+      "rank_after": 131,
+      "link": [
+       {
+        "vs": "Central Michigan",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 50
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-27T02:01:42Z"
  }
 }
