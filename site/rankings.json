@@ -7,7 +7,7 @@
  "license": "MIT",
  "season": 2026,
  "point": "Postseason so far",
- "games_through": "2026-12-26",
+ "games_through": "2026-12-28",
  "season_complete": false,
  "fields": {
   "rank": "TrueCFB rank among FBS teams",
@@ -57,7 +57,7 @@
    "rank": 4,
    "team": "Notre Dame",
    "conference": "FBS Independents",
-   "rating": 73.7,
+   "rating": 73.6,
    "wins": 11,
    "losses": 1,
    "bonus": 24,
@@ -69,7 +69,7 @@
    "rank": 5,
    "team": "Wake Forest",
    "conference": "ACC",
-   "rating": 72.0,
+   "rating": 71.8,
    "wins": 12,
    "losses": 1,
    "bonus": 22,
@@ -81,7 +81,7 @@
    "rank": 6,
    "team": "Miami",
    "conference": "ACC",
-   "rating": 71.9,
+   "rating": 71.6,
    "wins": 12,
    "losses": 2,
    "bonus": 22,
@@ -153,7 +153,7 @@
    "rank": 12,
    "team": "Texas Tech",
    "conference": "Big 12",
-   "rating": 66.6,
+   "rating": 66.5,
    "wins": 11,
    "losses": 3,
    "bonus": 17,
@@ -237,10 +237,10 @@
    "rank": 19,
    "team": "UCLA",
    "conference": "Big Ten",
-   "rating": 64.5,
+   "rating": 64.4,
    "wins": 10,
    "losses": 3,
-   "bonus": 15,
+   "bonus": 14,
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/ucla"
@@ -321,7 +321,7 @@
    "rank": 26,
    "team": "Louisville",
    "conference": "ACC",
-   "rating": 60.7,
+   "rating": 60.6,
    "wins": 8,
    "losses": 4,
    "bonus": 11,
@@ -345,7 +345,7 @@
    "rank": 28,
    "team": "Boise State",
    "conference": "Pac-12",
-   "rating": 60.1,
+   "rating": 60.2,
    "wins": 11,
    "losses": 3,
    "bonus": 10,
@@ -369,7 +369,7 @@
    "rank": 30,
    "team": "Wisconsin",
    "conference": "Big Ten",
-   "rating": 59.7,
+   "rating": 59.6,
    "wins": 8,
    "losses": 4,
    "bonus": 10,
@@ -393,40 +393,16 @@
    "rank": 32,
    "team": "UTSA",
    "conference": "American Athletic",
-   "rating": 58.3,
+   "rating": 58.5,
    "wins": 11,
    "losses": 3,
-   "bonus": 8,
+   "bonus": 9,
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/utsa"
   },
   {
    "rank": 33,
-   "team": "Northwestern",
-   "conference": "Big Ten",
-   "rating": 57.1,
-   "wins": 8,
-   "losses": 5,
-   "bonus": 7,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/northwestern"
-  },
-  {
-   "rank": 34,
-   "team": "Clemson",
-   "conference": "ACC",
-   "rating": 57.0,
-   "wins": 8,
-   "losses": 4,
-   "bonus": 7,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/clemson"
-  },
-  {
-   "rank": 35,
    "team": "Georgia Southern",
    "conference": "Sun Belt",
    "rating": 57.1,
@@ -438,10 +414,34 @@
    "url": "https://truecfb.com/team/georgia-southern"
   },
   {
+   "rank": 34,
+   "team": "Northwestern",
+   "conference": "Big Ten",
+   "rating": 57.1,
+   "wins": 8,
+   "losses": 5,
+   "bonus": 7,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/northwestern"
+  },
+  {
+   "rank": 35,
+   "team": "Clemson",
+   "conference": "ACC",
+   "rating": 56.7,
+   "wins": 8,
+   "losses": 4,
+   "bonus": 7,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/clemson"
+  },
+  {
    "rank": 36,
    "team": "Duke",
    "conference": "ACC",
-   "rating": 56.6,
+   "rating": 56.5,
    "wins": 7,
    "losses": 5,
    "bonus": 7,
@@ -453,7 +453,7 @@
    "rank": 37,
    "team": "Air Force",
    "conference": "Mountain West",
-   "rating": 55.9,
+   "rating": 56.2,
    "wins": 10,
    "losses": 3,
    "bonus": 6,
@@ -511,18 +511,6 @@
   },
   {
    "rank": 42,
-   "team": "Stanford",
-   "conference": "ACC",
-   "rating": 54.9,
-   "wins": 8,
-   "losses": 5,
-   "bonus": 5,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/stanford"
-  },
-  {
-   "rank": 43,
    "team": "North Dakota State",
    "conference": "Mountain West",
    "rating": 54.9,
@@ -534,10 +522,22 @@
    "url": "https://truecfb.com/team/north-dakota-state"
   },
   {
+   "rank": 43,
+   "team": "Stanford",
+   "conference": "ACC",
+   "rating": 54.6,
+   "wins": 8,
+   "losses": 5,
+   "bonus": 5,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/stanford"
+  },
+  {
    "rank": 44,
    "team": "Illinois",
    "conference": "Big Ten",
-   "rating": 54.4,
+   "rating": 54.3,
    "wins": 7,
    "losses": 6,
    "bonus": 4,
@@ -561,7 +561,7 @@
    "rank": 46,
    "team": "Texas State",
    "conference": "Pac-12",
-   "rating": 54.1,
+   "rating": 54.2,
    "wins": 8,
    "losses": 5,
    "bonus": 4,
@@ -571,21 +571,9 @@
   },
   {
    "rank": 47,
-   "team": "SMU",
-   "conference": "ACC",
-   "rating": 53.6,
-   "wins": 7,
-   "losses": 5,
-   "bonus": 4,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/smu"
-  },
-  {
-   "rank": 48,
    "team": "North Texas",
    "conference": "American Athletic",
-   "rating": 53.6,
+   "rating": 53.8,
    "wins": 9,
    "losses": 5,
    "bonus": 4,
@@ -594,7 +582,31 @@
    "url": "https://truecfb.com/team/north-texas"
   },
   {
+   "rank": 48,
+   "team": "SMU",
+   "conference": "ACC",
+   "rating": 53.3,
+   "wins": 7,
+   "losses": 5,
+   "bonus": 3,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/smu"
+  },
+  {
    "rank": 49,
+   "team": "Louisiana Tech",
+   "conference": "Sun Belt",
+   "rating": 53.0,
+   "wins": 9,
+   "losses": 4,
+   "bonus": 3,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/louisiana-tech"
+  },
+  {
+   "rank": 50,
    "team": "Iowa State",
    "conference": "Big 12",
    "rating": 52.8,
@@ -604,18 +616,6 @@
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/iowa-state"
-  },
-  {
-   "rank": 50,
-   "team": "Louisiana Tech",
-   "conference": "Sun Belt",
-   "rating": 52.8,
-   "wins": 9,
-   "losses": 4,
-   "bonus": 3,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/louisiana-tech"
   },
   {
    "rank": 51,
@@ -633,7 +633,7 @@
    "rank": 52,
    "team": "UNLV",
    "conference": "Mountain West",
-   "rating": 52.3,
+   "rating": 52.4,
    "wins": 9,
    "losses": 4,
    "bonus": 2,
@@ -645,7 +645,7 @@
    "rank": 53,
    "team": "Cincinnati",
    "conference": "Big 12",
-   "rating": 52.3,
+   "rating": 52.2,
    "wins": 6,
    "losses": 7,
    "bonus": 2,
@@ -655,18 +655,6 @@
   },
   {
    "rank": 54,
-   "team": "UCF",
-   "conference": "Big 12",
-   "rating": 52.0,
-   "wins": 7,
-   "losses": 6,
-   "bonus": 2,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/ucf"
-  },
-  {
-   "rank": 55,
    "team": "Louisiana",
    "conference": "Sun Belt",
    "rating": 51.9,
@@ -676,6 +664,18 @@
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/louisiana"
+  },
+  {
+   "rank": 55,
+   "team": "UCF",
+   "conference": "Big 12",
+   "rating": 51.9,
+   "wins": 7,
+   "losses": 6,
+   "bonus": 2,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/ucf"
   },
   {
    "rank": 56,
@@ -693,10 +693,10 @@
    "rank": 57,
    "team": "North Carolina",
    "conference": "ACC",
-   "rating": 51.6,
+   "rating": 51.4,
    "wins": 6,
    "losses": 7,
-   "bonus": 2,
+   "bonus": 1,
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/north-carolina"
@@ -717,7 +717,7 @@
    "rank": 59,
    "team": "Virginia",
    "conference": "ACC",
-   "rating": 50.8,
+   "rating": 50.5,
    "wins": 7,
    "losses": 6,
    "bonus": 1,
@@ -727,6 +727,18 @@
   },
   {
    "rank": 60,
+   "team": "Memphis",
+   "conference": "American Athletic",
+   "rating": 50.2,
+   "wins": 8,
+   "losses": 4,
+   "bonus": 0,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/memphis"
+  },
+  {
+   "rank": 61,
    "team": "Mississippi State",
    "conference": "SEC",
    "rating": 50.1,
@@ -738,7 +750,7 @@
    "url": "https://truecfb.com/team/mississippi-state"
   },
   {
-   "rank": 61,
+   "rank": 62,
    "team": "Arkansas",
    "conference": "SEC",
    "rating": 49.9,
@@ -748,18 +760,6 @@
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/arkansas"
-  },
-  {
-   "rank": 62,
-   "team": "Memphis",
-   "conference": "American Athletic",
-   "rating": 49.8,
-   "wins": 8,
-   "losses": 4,
-   "bonus": 0,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/memphis"
   },
   {
    "rank": 63,
@@ -799,6 +799,30 @@
   },
   {
    "rank": 66,
+   "team": "Army",
+   "conference": "American Athletic",
+   "rating": 49.2,
+   "wins": 8,
+   "losses": 5,
+   "bonus": -1,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/army"
+  },
+  {
+   "rank": 67,
+   "team": "Florida Atlantic",
+   "conference": "American Athletic",
+   "rating": 49.2,
+   "wins": 8,
+   "losses": 5,
+   "bonus": -1,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/florida-atlantic"
+  },
+  {
+   "rank": 68,
    "team": "Texas A&M",
    "conference": "SEC",
    "rating": 49.0,
@@ -810,7 +834,7 @@
    "url": "https://truecfb.com/team/texas-am"
   },
   {
-   "rank": 67,
+   "rank": 69,
    "team": "UConn",
    "conference": "FBS Independents",
    "rating": 48.9,
@@ -822,8 +846,8 @@
    "url": "https://truecfb.com/team/uconn"
   },
   {
-   "rank": 68,
-   "team": "Florida Atlantic",
+   "rank": 70,
+   "team": "Tulsa",
    "conference": "American Athletic",
    "rating": 48.9,
    "wins": 8,
@@ -831,13 +855,13 @@
    "bonus": -1,
    "cfp_rank": null,
    "ap_rank": null,
-   "url": "https://truecfb.com/team/florida-atlantic"
+   "url": "https://truecfb.com/team/tulsa"
   },
   {
-   "rank": 69,
+   "rank": 71,
    "team": "Colorado",
    "conference": "Big 12",
-   "rating": 48.9,
+   "rating": 48.8,
    "wins": 5,
    "losses": 7,
    "bonus": -1,
@@ -846,7 +870,7 @@
    "url": "https://truecfb.com/team/colorado"
   },
   {
-   "rank": 70,
+   "rank": 72,
    "team": "TCU",
    "conference": "Big 12",
    "rating": 48.8,
@@ -858,7 +882,7 @@
    "url": "https://truecfb.com/team/tcu"
   },
   {
-   "rank": 71,
+   "rank": 73,
    "team": "Arizona State",
    "conference": "Big 12",
    "rating": 48.8,
@@ -870,7 +894,7 @@
    "url": "https://truecfb.com/team/arizona-state"
   },
   {
-   "rank": 72,
+   "rank": 74,
    "team": "West Virginia",
    "conference": "Big 12",
    "rating": 48.6,
@@ -882,19 +906,7 @@
    "url": "https://truecfb.com/team/west-virginia"
   },
   {
-   "rank": 73,
-   "team": "Tulsa",
-   "conference": "American Athletic",
-   "rating": 48.6,
-   "wins": 8,
-   "losses": 5,
-   "bonus": -1,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/tulsa"
-  },
-  {
-   "rank": 74,
+   "rank": 75,
    "team": "Miami (OH)",
    "conference": "Mid-American",
    "rating": 47.6,
@@ -904,18 +916,6 @@
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/miami-oh"
-  },
-  {
-   "rank": 75,
-   "team": "Florida State",
-   "conference": "ACC",
-   "rating": 47.4,
-   "wins": 5,
-   "losses": 7,
-   "bonus": -3,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/florida-state"
   },
   {
    "rank": 76,
@@ -931,33 +931,33 @@
   },
   {
    "rank": 77,
-   "team": "Virginia Tech",
+   "team": "Florida State",
    "conference": "ACC",
-   "rating": 47.3,
-   "wins": 6,
+   "rating": 47.2,
+   "wins": 5,
+   "losses": 7,
+   "bonus": -3,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/florida-state"
+  },
+  {
+   "rank": 78,
+   "team": "Fresno State",
+   "conference": "Pac-12",
+   "rating": 46.7,
+   "wins": 7,
    "losses": 6,
    "bonus": -3,
    "cfp_rank": null,
    "ap_rank": null,
-   "url": "https://truecfb.com/team/virginia-tech"
-  },
-  {
-   "rank": 78,
-   "team": "Army",
-   "conference": "American Athletic",
-   "rating": 47.2,
-   "wins": 7,
-   "losses": 5,
-   "bonus": -3,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/army"
+   "url": "https://truecfb.com/team/fresno-state"
   },
   {
    "rank": 79,
    "team": "Pittsburgh",
    "conference": "ACC",
-   "rating": 46.9,
+   "rating": 46.6,
    "wins": 6,
    "losses": 7,
    "bonus": -3,
@@ -967,18 +967,6 @@
   },
   {
    "rank": 80,
-   "team": "Fresno State",
-   "conference": "Pac-12",
-   "rating": 46.6,
-   "wins": 7,
-   "losses": 6,
-   "bonus": -3,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/fresno-state"
-  },
-  {
-   "rank": 81,
    "team": "Michigan State",
    "conference": "Big Ten",
    "rating": 46.6,
@@ -990,19 +978,7 @@
    "url": "https://truecfb.com/team/michigan-state"
   },
   {
-   "rank": 82,
-   "team": "Syracuse",
-   "conference": "ACC",
-   "rating": 46.0,
-   "wins": 5,
-   "losses": 7,
-   "bonus": -4,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/syracuse"
-  },
-  {
-   "rank": 83,
+   "rank": 81,
    "team": "Wyoming",
    "conference": "Mountain West",
    "rating": 45.9,
@@ -1014,7 +990,7 @@
    "url": "https://truecfb.com/team/wyoming"
   },
   {
-   "rank": 84,
+   "rank": 82,
    "team": "Kansas",
    "conference": "Big 12",
    "rating": 45.8,
@@ -1026,7 +1002,19 @@
    "url": "https://truecfb.com/team/kansas"
   },
   {
-   "rank": 85,
+   "rank": 83,
+   "team": "Syracuse",
+   "conference": "ACC",
+   "rating": 45.8,
+   "wins": 5,
+   "losses": 7,
+   "bonus": -4,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/syracuse"
+  },
+  {
+   "rank": 84,
    "team": "Western Michigan",
    "conference": "Mid-American",
    "rating": 45.7,
@@ -1038,10 +1026,22 @@
    "url": "https://truecfb.com/team/western-michigan"
   },
   {
+   "rank": 85,
+   "team": "Virginia Tech",
+   "conference": "ACC",
+   "rating": 45.3,
+   "wins": 6,
+   "losses": 7,
+   "bonus": -5,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/virginia-tech"
+  },
+  {
    "rank": 86,
    "team": "NC State",
    "conference": "ACC",
-   "rating": 45.3,
+   "rating": 45.2,
    "wins": 5,
    "losses": 7,
    "bonus": -5,
@@ -1077,7 +1077,7 @@
    "rank": 89,
    "team": "Purdue",
    "conference": "Big Ten",
-   "rating": 45.0,
+   "rating": 44.9,
    "wins": 3,
    "losses": 9,
    "bonus": -5,
@@ -1087,18 +1087,6 @@
   },
   {
    "rank": 90,
-   "team": "Boston College",
-   "conference": "ACC",
-   "rating": 44.7,
-   "wins": 5,
-   "losses": 7,
-   "bonus": -5,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/boston-college"
-  },
-  {
-   "rank": 91,
    "team": "App State",
    "conference": "Sun Belt",
    "rating": 44.4,
@@ -1110,10 +1098,22 @@
    "url": "https://truecfb.com/team/app-state"
   },
   {
+   "rank": 91,
+   "team": "Boston College",
+   "conference": "ACC",
+   "rating": 44.4,
+   "wins": 5,
+   "losses": 7,
+   "bonus": -6,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/boston-college"
+  },
+  {
    "rank": 92,
    "team": "South Florida",
    "conference": "American Athletic",
-   "rating": 43.9,
+   "rating": 44.2,
    "wins": 7,
    "losses": 5,
    "bonus": -6,
@@ -1125,7 +1125,7 @@
    "rank": 93,
    "team": "San Diego State",
    "conference": "Pac-12",
-   "rating": 43.8,
+   "rating": 43.9,
    "wins": 6,
    "losses": 8,
    "bonus": -6,
@@ -1135,15 +1135,15 @@
   },
   {
    "rank": 94,
-   "team": "Maryland",
-   "conference": "Big Ten",
-   "rating": 43.6,
-   "wins": 4,
-   "losses": 8,
+   "team": "East Carolina",
+   "conference": "American Athletic",
+   "rating": 43.8,
+   "wins": 7,
+   "losses": 5,
    "bonus": -6,
    "cfp_rank": null,
    "ap_rank": null,
-   "url": "https://truecfb.com/team/maryland"
+   "url": "https://truecfb.com/team/east-carolina"
   },
   {
    "rank": 95,
@@ -1159,18 +1159,6 @@
   },
   {
    "rank": 96,
-   "team": "East Carolina",
-   "conference": "American Athletic",
-   "rating": 43.5,
-   "wins": 7,
-   "losses": 5,
-   "bonus": -6,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/east-carolina"
-  },
-  {
-   "rank": 97,
    "team": "Marshall",
    "conference": "Sun Belt",
    "rating": 43.4,
@@ -1182,22 +1170,22 @@
    "url": "https://truecfb.com/team/marshall"
   },
   {
-   "rank": 98,
-   "team": "South Alabama",
-   "conference": "Sun Belt",
-   "rating": 43.1,
-   "wins": 7,
-   "losses": 6,
+   "rank": 97,
+   "team": "Maryland",
+   "conference": "Big Ten",
+   "rating": 43.4,
+   "wins": 4,
+   "losses": 8,
    "bonus": -7,
    "cfp_rank": null,
    "ap_rank": null,
-   "url": "https://truecfb.com/team/south-alabama"
+   "url": "https://truecfb.com/team/maryland"
   },
   {
-   "rank": 99,
+   "rank": 98,
    "team": "Navy",
    "conference": "American Athletic",
-   "rating": 42.9,
+   "rating": 43.3,
    "wins": 5,
    "losses": 7,
    "bonus": -7,
@@ -1206,34 +1194,22 @@
    "url": "https://truecfb.com/team/navy"
   },
   {
+   "rank": 99,
+   "team": "South Alabama",
+   "conference": "Sun Belt",
+   "rating": 43.2,
+   "wins": 7,
+   "losses": 6,
+   "bonus": -7,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/south-alabama"
+  },
+  {
    "rank": 100,
-   "team": "Georgia Tech",
-   "conference": "ACC",
-   "rating": 41.9,
-   "wins": 3,
-   "losses": 9,
-   "bonus": -8,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/georgia-tech"
-  },
-  {
-   "rank": 101,
-   "team": "California",
-   "conference": "ACC",
-   "rating": 41.8,
-   "wins": 4,
-   "losses": 8,
-   "bonus": -8,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/california"
-  },
-  {
-   "rank": 102,
    "team": "UAB",
    "conference": "American Athletic",
-   "rating": 41.8,
+   "rating": 42.0,
    "wins": 6,
    "losses": 6,
    "bonus": -8,
@@ -1242,7 +1218,43 @@
    "url": "https://truecfb.com/team/uab"
   },
   {
+   "rank": 101,
+   "team": "Tulane",
+   "conference": "American Athletic",
+   "rating": 41.8,
+   "wins": 6,
+   "losses": 7,
+   "bonus": -8,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/tulane"
+  },
+  {
+   "rank": 102,
+   "team": "Georgia Tech",
+   "conference": "ACC",
+   "rating": 41.6,
+   "wins": 3,
+   "losses": 9,
+   "bonus": -8,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/georgia-tech"
+  },
+  {
    "rank": 103,
+   "team": "California",
+   "conference": "ACC",
+   "rating": 41.5,
+   "wins": 4,
+   "losses": 8,
+   "bonus": -8,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/california"
+  },
+  {
+   "rank": 104,
    "team": "Kansas State",
    "conference": "Big 12",
    "rating": 41.2,
@@ -1252,18 +1264,6 @@
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/kansas-state"
-  },
-  {
-   "rank": 104,
-   "team": "Tulane",
-   "conference": "American Athletic",
-   "rating": 41.5,
-   "wins": 6,
-   "losses": 7,
-   "bonus": -8,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/tulane"
   },
   {
    "rank": 105,
@@ -1317,7 +1317,7 @@
    "rank": 109,
    "team": "Rutgers",
    "conference": "Big Ten",
-   "rating": 38.0,
+   "rating": 37.9,
    "wins": 3,
    "losses": 9,
    "bonus": -12,
@@ -1341,7 +1341,7 @@
    "rank": 111,
    "team": "San José State",
    "conference": "Mountain West",
-   "rating": 37.6,
+   "rating": 37.7,
    "wins": 5,
    "losses": 8,
    "bonus": -12,
@@ -1365,7 +1365,7 @@
    "rank": 113,
    "team": "Washington State",
    "conference": "Pac-12",
-   "rating": 35.9,
+   "rating": 36.0,
    "wins": 3,
    "losses": 9,
    "bonus": -14,
@@ -1375,15 +1375,15 @@
   },
   {
    "rank": 114,
-   "team": "Coastal Carolina",
+   "team": "Arkansas State",
    "conference": "Sun Belt",
-   "rating": 35.8,
-   "wins": 4,
-   "losses": 8,
+   "rating": 35.9,
+   "wins": 5,
+   "losses": 7,
    "bonus": -14,
    "cfp_rank": null,
    "ap_rank": null,
-   "url": "https://truecfb.com/team/coastal-carolina"
+   "url": "https://truecfb.com/team/arkansas-state"
   },
   {
    "rank": 115,
@@ -1399,15 +1399,15 @@
   },
   {
    "rank": 116,
-   "team": "Arkansas State",
+   "team": "Coastal Carolina",
    "conference": "Sun Belt",
    "rating": 35.8,
-   "wins": 5,
-   "losses": 7,
+   "wins": 4,
+   "losses": 8,
    "bonus": -14,
    "cfp_rank": null,
    "ap_rank": null,
-   "url": "https://truecfb.com/team/arkansas-state"
+   "url": "https://truecfb.com/team/coastal-carolina"
   },
   {
    "rank": 117,
@@ -1425,7 +1425,7 @@
    "rank": 118,
    "team": "Florida International",
    "conference": "Conference USA",
-   "rating": 34.2,
+   "rating": 34.3,
    "wins": 5,
    "losses": 7,
    "bonus": -16,
@@ -1437,7 +1437,7 @@
    "rank": 119,
    "team": "Southern Miss",
    "conference": "Sun Belt",
-   "rating": 33.8,
+   "rating": 33.9,
    "wins": 4,
    "losses": 8,
    "bonus": -16,
@@ -1471,6 +1471,18 @@
   },
   {
    "rank": 122,
+   "team": "Troy",
+   "conference": "Sun Belt",
+   "rating": 33.3,
+   "wins": 4,
+   "losses": 8,
+   "bonus": -17,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/troy"
+  },
+  {
+   "rank": 123,
    "team": "Western Kentucky",
    "conference": "Conference USA",
    "rating": 33.2,
@@ -1482,34 +1494,10 @@
    "url": "https://truecfb.com/team/western-kentucky"
   },
   {
-   "rank": 123,
-   "team": "Troy",
-   "conference": "Sun Belt",
-   "rating": 33.2,
-   "wins": 4,
-   "losses": 8,
-   "bonus": -17,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/troy"
-  },
-  {
    "rank": 124,
-   "team": "Old Dominion",
-   "conference": "Sun Belt",
-   "rating": 31.5,
-   "wins": 3,
-   "losses": 9,
-   "bonus": -18,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/old-dominion"
-  },
-  {
-   "rank": 125,
    "team": "Rice",
    "conference": "American Athletic",
-   "rating": 31.1,
+   "rating": 31.4,
    "wins": 2,
    "losses": 10,
    "bonus": -19,
@@ -1518,7 +1506,31 @@
    "url": "https://truecfb.com/team/rice"
   },
   {
+   "rank": 125,
+   "team": "Old Dominion",
+   "conference": "Sun Belt",
+   "rating": 31.4,
+   "wins": 3,
+   "losses": 9,
+   "bonus": -19,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/old-dominion"
+  },
+  {
    "rank": 126,
+   "team": "Temple",
+   "conference": "American Athletic",
+   "rating": 30.6,
+   "wins": 3,
+   "losses": 9,
+   "bonus": -19,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/temple"
+  },
+  {
+   "rank": 127,
    "team": "Missouri State",
    "conference": "Conference USA",
    "rating": 30.4,
@@ -1528,18 +1540,6 @@
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/missouri-state"
-  },
-  {
-   "rank": 127,
-   "team": "Temple",
-   "conference": "American Athletic",
-   "rating": 30.3,
-   "wins": 3,
-   "losses": 9,
-   "bonus": -20,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/temple"
   },
   {
    "rank": 128,
@@ -1605,16 +1605,28 @@
    "rank": 133,
    "team": "UL Monroe",
    "conference": "Sun Belt",
-   "rating": 25.4,
+   "rating": 25.5,
    "wins": 2,
    "losses": 10,
-   "bonus": -25,
+   "bonus": -24,
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/ul-monroe"
   },
   {
    "rank": 134,
+   "team": "Charlotte",
+   "conference": "American Athletic",
+   "rating": 24.5,
+   "wins": 1,
+   "losses": 11,
+   "bonus": -25,
+   "cfp_rank": null,
+   "ap_rank": null,
+   "url": "https://truecfb.com/team/charlotte"
+  },
+  {
+   "rank": 135,
    "team": "Northern Illinois",
    "conference": "Mountain West",
    "rating": 24.4,
@@ -1624,18 +1636,6 @@
    "cfp_rank": null,
    "ap_rank": null,
    "url": "https://truecfb.com/team/northern-illinois"
-  },
-  {
-   "rank": 135,
-   "team": "Charlotte",
-   "conference": "American Athletic",
-   "rating": 24.3,
-   "wins": 1,
-   "losses": 11,
-   "bonus": -26,
-   "cfp_rank": null,
-   "ap_rank": null,
-   "url": "https://truecfb.com/team/charlotte"
   },
   {
    "rank": 136,
@@ -1653,7 +1653,7 @@
    "rank": 137,
    "team": "Sacramento State",
    "conference": "Mid-American",
-   "rating": 20.7,
+   "rating": 20.8,
    "wins": 2,
    "losses": 10,
    "bonus": -29,

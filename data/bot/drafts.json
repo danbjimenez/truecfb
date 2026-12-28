@@ -28465,5 +28465,246 @@
    }
   },
   "created": "2026-12-27T03:51:34Z"
+ },
+ "401874423": {
+  "post": "Freedom Mortgage Military Bowl\nArmy moves up to #66 in the TrueCFB ranking with a 34-18 win over #77-ranked Virginia Tech. Army's Team Rating rises 2.0 to 49.2. Virginia Tech falls to #85.\n#GoArmy #Hokies",
+  "length": 204,
+  "alt": "Freedom Mortgage Military Bowl\nFINAL: Army 34, Virginia Tech 18 · neutral site\nMatchup Rating 94\nArmy: Game Rating 69.3 · Team Rating 49.2 (+2.0)\nVirginia Tech: Game Rating 25.2 · Team Rating 45.3 (-1.9)\nRipple: Memphis +0.3 (beat Army) · SMU -0.3 (beat Virginia Tech)",
+  "day": "2026-12-28",
+  "matchup_rating": 94,
+  "teams": [
+   "Virginia Tech",
+   "Army"
+  ],
+  "impact": {
+   "game_id": 401874423,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-28",
+   "season_type": "postseason",
+   "note": "Freedom Mortgage Military Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 94,
+   "matchup_pct": 43,
+   "winner": "Army",
+   "teams": [
+    {
+     "team": "Virginia Tech",
+     "fbs": true,
+     "points": 18,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": -0.8,
+      "margin": -4.0,
+      "venue": 0.0
+     },
+     "record": [
+      6,
+      7
+     ],
+     "game_rating_pct": 15,
+     "game_rating": 25.2,
+     "rating_before": 47.3,
+     "rating_after": 45.3,
+     "change": -1.9,
+     "rank_before": 77,
+     "rank_after": 85,
+     "bonus": -4.7,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Army",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -4.7,
+      "margin": 4.0,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 79,
+     "game_rating": 69.3,
+     "rating_before": 47.2,
+     "rating_after": 49.2,
+     "change": 2.0,
+     "rank_before": 78,
+     "rank_after": 66,
+     "bonus": -0.8,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Memphis",
+      "change": 0.35,
+      "rating_after": 50.2,
+      "rank_before": 62,
+      "rank_after": 60,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Navy",
+      "change": 0.35,
+      "rating_after": 43.3,
+      "rank_before": 99,
+      "rank_after": 98,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": 0.35,
+      "rating_after": 44.2,
+      "rank_before": 92,
+      "rank_after": 92,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "SMU",
+      "change": -0.35,
+      "rating_after": 53.3,
+      "rank_before": 47,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "California",
+      "change": -0.35,
+      "rating_after": 41.5,
+      "rank_before": 101,
+      "rank_after": 103,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Boston College",
+      "change": -0.34,
+      "rating_after": 44.4,
+      "rank_before": 90,
+      "rank_after": 91,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Memphis",
+      "change": 0.35,
+      "rating_after": 50.2,
+      "rank_before": 62,
+      "rank_after": 60,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Navy",
+      "change": 0.35,
+      "rating_after": 43.3,
+      "rank_before": 99,
+      "rank_after": 98,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": -0.35,
+      "rating_after": 53.3,
+      "rank_before": 47,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "South Florida",
+      "change": 0.35,
+      "rating_after": 44.2,
+      "rank_before": 92,
+      "rank_after": 92,
+      "link": [
+       {
+        "vs": "Army",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "California",
+      "change": -0.35,
+      "rating_after": 41.5,
+      "rank_before": 101,
+      "rank_after": 103,
+      "link": [
+       {
+        "vs": "Virginia Tech",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 48
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-28T22:16:46Z"
  }
 }
