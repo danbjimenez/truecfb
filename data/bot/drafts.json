@@ -28706,5 +28706,246 @@
    }
   },
   "created": "2026-12-28T22:16:46Z"
+ },
+ "401915453": {
+  "post": "The Onion Holiday Bowl\nArizona moves up to #23 in the TrueCFB ranking with a 24-14 win over #36-ranked Duke. Arizona's Team Rating rises 1.4 to 63.3. Duke falls to #41.\n#BearDown #GoDuke",
+  "length": 186,
+  "alt": "The Onion Holiday Bowl\nFINAL: Arizona 24, Duke 14 · neutral site\nMatchup Rating 118\nArizona: Game Rating 77.6 · Team Rating 63.3 (+1.4) · #24 → #23\nDuke: Game Rating 40.8 · Team Rating 55.1 (-1.4) · #36 → #41\nRipple: Utah +0.2 (beat Arizona) · Wake Forest -0.2 (beat Duke)",
+  "day": "2026-12-28",
+  "matchup_rating": 118,
+  "teams": [
+   "Arizona",
+   "Duke"
+  ],
+  "impact": {
+   "game_id": 401915453,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-28",
+   "season_type": "postseason",
+   "note": "The Onion Holiday Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 118,
+   "matchup_pct": 82,
+   "winner": "Arizona",
+   "teams": [
+    {
+     "team": "Arizona",
+     "fbs": true,
+     "points": 24,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 5.1,
+      "margin": 2.5,
+      "venue": 0.0
+     },
+     "record": [
+      10,
+      3
+     ],
+     "game_rating_pct": 91,
+     "game_rating": 77.6,
+     "rating_before": 61.9,
+     "rating_after": 63.3,
+     "change": 1.4,
+     "rank_before": 24,
+     "rank_after": 23,
+     "bonus": 13.3,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Duke",
+     "fbs": true,
+     "points": 14,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 13.3,
+      "margin": -2.5,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 37,
+     "game_rating": 40.8,
+     "rating_before": 56.5,
+     "rating_after": 55.1,
+     "change": -1.4,
+     "rank_before": 36,
+     "rank_after": 41,
+     "bonus": 5.1,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.4
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Utah",
+      "change": 0.25,
+      "rating_after": 76.3,
+      "rank_before": 2,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Iowa State",
+      "change": 0.25,
+      "rating_after": 53.1,
+      "rank_before": 50,
+      "rank_after": 49,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kansas State",
+      "change": 0.24,
+      "rating_after": 41.5,
+      "rank_before": 104,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Wake Forest",
+      "change": -0.24,
+      "rating_after": 71.6,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "NC State",
+      "change": -0.23,
+      "rating_after": 44.9,
+      "rank_before": 86,
+      "rank_after": 88,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Stanford",
+      "change": -0.22,
+      "rating_after": 54.4,
+      "rank_before": 43,
+      "rank_after": 43,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Utah",
+      "change": 0.25,
+      "rating_after": 76.3,
+      "rank_before": 2,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Iowa State",
+      "change": 0.25,
+      "rating_after": 53.1,
+      "rank_before": 50,
+      "rank_after": 49,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kansas State",
+      "change": 0.24,
+      "rating_after": 41.5,
+      "rank_before": 104,
+      "rank_after": 102,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wake Forest",
+      "change": -0.24,
+      "rating_after": 71.6,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Duke",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": 0.23,
+      "rating_after": 48.8,
+      "rank_before": 74,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Arizona",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 39
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-29T01:46:41Z"
  }
 }
