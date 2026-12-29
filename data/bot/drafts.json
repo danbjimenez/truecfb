@@ -28947,5 +28947,246 @@
    }
   },
   "created": "2026-12-29T01:46:41Z"
+ },
+ "401874424": {
+  "post": "JLab Birmingham Bowl\nSouth Carolina moves up to #36 in the TrueCFB ranking with a 35-27 win over #94-ranked East Carolina. South Carolina's Team Rating rises 0.8 to 56.2. East Carolina falls to #99.\n#SouthCarolina #ECU",
+  "length": 218,
+  "alt": "JLab Birmingham Bowl\nFINAL: South Carolina 35, East Carolina 27 · neutral site\nMatchup Rating 99\nSouth Carolina: Game Rating 65.0 · Team Rating 56.2 (+0.8)\nEast Carolina: Game Rating 34.2 · Team Rating 43.0 (-0.8)\nRipple: Oklahoma +0.1 (lost to South Carolina)",
+  "day": "2026-12-29",
+  "matchup_rating": 99,
+  "teams": [
+   "South Carolina",
+   "East Carolina"
+  ],
+  "impact": {
+   "game_id": 401874424,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-29",
+   "season_type": "postseason",
+   "note": "JLab Birmingham Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 99,
+   "matchup_pct": 53,
+   "winner": "South Carolina",
+   "teams": [
+    {
+     "team": "South Carolina",
+     "fbs": true,
+     "points": 35,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": -7.0,
+      "margin": 2.0,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 73,
+     "game_rating": 65.0,
+     "rating_before": 55.4,
+     "rating_after": 56.2,
+     "change": 0.8,
+     "rank_before": 39,
+     "rank_after": 36,
+     "bonus": 6.2,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "East Carolina",
+     "fbs": true,
+     "points": 27,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 6.2,
+      "margin": -2.0,
+      "venue": 0.0
+     },
+     "record": [
+      7,
+      6
+     ],
+     "game_rating_pct": 29,
+     "game_rating": 34.2,
+     "rating_before": 43.8,
+     "rating_after": 43.0,
+     "change": -0.8,
+     "rank_before": 94,
+     "rank_after": 99,
+     "bonus": -7.0,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Oklahoma",
+      "change": 0.15,
+      "rating_after": 65.6,
+      "rank_before": 14,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": 0.15,
+      "rating_after": 49.2,
+      "rank_before": 69,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kentucky",
+      "change": 0.15,
+      "rating_after": 62.6,
+      "rank_before": 24,
+      "rank_after": 24,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Temple",
+      "change": -0.15,
+      "rating_after": 30.5,
+      "rank_before": 126,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": -0.14,
+      "rating_after": 50.0,
+      "rank_before": 60,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "UAB",
+      "change": -0.14,
+      "rating_after": 41.8,
+      "rank_before": 100,
+      "rank_after": 100,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Oklahoma",
+      "change": 0.15,
+      "rating_after": 65.6,
+      "rank_before": 14,
+      "rank_after": 14,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": 0.15,
+      "rating_after": 49.2,
+      "rank_before": 69,
+      "rank_after": 66,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Kentucky",
+      "change": 0.15,
+      "rating_after": 62.6,
+      "rank_before": 24,
+      "rank_after": 24,
+      "link": [
+       {
+        "vs": "South Carolina",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Temple",
+      "change": -0.15,
+      "rating_after": 30.5,
+      "rank_before": 126,
+      "rank_after": 126,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Memphis",
+      "change": -0.14,
+      "rating_after": 50.0,
+      "rank_before": 60,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "East Carolina",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 31
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-29T23:02:09Z"
  }
 }
