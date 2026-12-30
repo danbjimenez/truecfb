@@ -29670,5 +29670,246 @@
    }
   },
   "created": "2026-12-30T05:46:30Z"
+ },
+ "401874427": {
+  "post": "TaxSlayer Gator Bowl\nAuburn moves up to #17 in the TrueCFB ranking with a 61-17 win over #29-ranked Louisville. Auburn's Team Rating rises 2.1 to 65.6. Louisville falls to #32.\n#WarEagle #GoCards",
+  "length": 195,
+  "alt": "TaxSlayer Gator Bowl\nFINAL: Auburn 61, Louisville 17 · neutral site\nMatchup Rating 124\nAuburn: Game Rating 88.2 · Team Rating 65.6 (+2.1)\nLouisville: Game Rating 35.6 · Team Rating 58.2 (-2.1)\nRipple: Arkansas +0.3 (lost to Auburn) · SMU -0.4 (lost to Louisville)",
+  "day": "2026-12-30",
+  "matchup_rating": 124,
+  "teams": [
+   "Auburn",
+   "Louisville"
+  ],
+  "impact": {
+   "game_id": 401874427,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-30",
+   "season_type": "postseason",
+   "note": "TaxSlayer Gator Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 124,
+   "matchup_pct": 87,
+   "winner": "Auburn",
+   "teams": [
+    {
+     "team": "Auburn",
+     "fbs": true,
+     "points": 61,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 8.2,
+      "margin": 10.0,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 98,
+     "game_rating": 88.2,
+     "rating_before": 63.5,
+     "rating_after": 65.6,
+     "change": 2.1,
+     "rank_before": 20,
+     "rank_after": 17,
+     "bonus": 15.6,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Louisville",
+     "fbs": true,
+     "points": 17,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 15.6,
+      "margin": -10.0,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 31,
+     "game_rating": 35.6,
+     "rating_before": 60.3,
+     "rating_after": 58.2,
+     "change": -2.1,
+     "rank_before": 29,
+     "rank_after": 32,
+     "bonus": 8.2,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.8
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Arkansas",
+      "change": 0.35,
+      "rating_after": 50.3,
+      "rank_before": 62,
+      "rank_after": 60,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Mississippi State",
+      "change": 0.33,
+      "rating_after": 50.5,
+      "rank_before": 59,
+      "rank_after": 59,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "LSU",
+      "change": 0.33,
+      "rating_after": 63.6,
+      "rank_before": 21,
+      "rank_after": 21,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "SMU",
+      "change": -0.36,
+      "rating_after": 52.6,
+      "rank_before": 50,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Louisville",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.36,
+      "rating_after": 45.0,
+      "rank_before": 84,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Louisville",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wake Forest",
+      "change": -0.34,
+      "rating_after": 71.1,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Louisville",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "SMU",
+      "change": -0.36,
+      "rating_after": 52.6,
+      "rank_before": 50,
+      "rank_after": 51,
+      "link": [
+       {
+        "vs": "Louisville",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Syracuse",
+      "change": -0.36,
+      "rating_after": 45.0,
+      "rank_before": 84,
+      "rank_after": 86,
+      "link": [
+       {
+        "vs": "Louisville",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Arkansas",
+      "change": 0.35,
+      "rating_after": 50.3,
+      "rank_before": 62,
+      "rank_after": 60,
+      "link": [
+       {
+        "vs": "Auburn",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wake Forest",
+      "change": -0.34,
+      "rating_after": 71.1,
+      "rank_before": 5,
+      "rank_after": 5,
+      "link": [
+       {
+        "vs": "Louisville",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Stanford",
+      "change": -0.34,
+      "rating_after": 53.9,
+      "rank_before": 46,
+      "rank_after": 46,
+      "link": [
+       {
+        "vs": "Louisville",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 38
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-30T20:16:27Z"
  }
 }
