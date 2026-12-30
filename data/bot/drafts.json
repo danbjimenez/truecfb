@@ -29429,5 +29429,246 @@
    }
   },
   "created": "2026-12-30T02:16:40Z"
+ },
+ "401874426": {
+  "post": "Valero Alamo Bowl\nOregon moves up to #13 in the TrueCFB ranking with a 38-16 win over #16-ranked Houston. Oregon's Team Rating rises 2.1 to 66.5. Houston falls to #23.\n#GoDucks #GoCoogs",
+  "length": 185,
+  "alt": "Valero Alamo Bowl\nFINAL: Oregon 38, Houston 16 · neutral site\nMatchup Rating 129\nOregon: Game Rating 88.4 · Team Rating 66.5 (+2.1)\nHouston: Game Rating 41.0 · Team Rating 62.9 (-2.1)\nRipple: Michigan State +0.4 (lost to Oregon) · Colorado -0.3 (beat Houston)",
+  "day": "2026-12-29",
+  "matchup_rating": 129,
+  "teams": [
+   "Oregon",
+   "Houston"
+  ],
+  "impact": {
+   "game_id": 401874426,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-29",
+   "season_type": "postseason",
+   "note": "Valero Alamo Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 129,
+   "matchup_pct": 93,
+   "winner": "Oregon",
+   "teams": [
+    {
+     "team": "Oregon",
+     "fbs": true,
+     "points": 38,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 12.9,
+      "margin": 5.5,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 98,
+     "game_rating": 88.4,
+     "rating_before": 64.4,
+     "rating_after": 66.5,
+     "change": 2.1,
+     "rank_before": 19,
+     "rank_after": 13,
+     "bonus": 16.5,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Houston",
+     "fbs": true,
+     "points": 16,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 16.5,
+      "margin": -5.5,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 37,
+     "game_rating": 41.0,
+     "rating_before": 65.0,
+     "rating_after": 62.9,
+     "change": -2.1,
+     "rank_before": 16,
+     "rank_after": 23,
+     "bonus": 12.9,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Michigan State",
+      "change": 0.41,
+      "rating_after": 47.0,
+      "rank_before": 79,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ohio State",
+      "change": 0.4,
+      "rating_after": 65.1,
+      "rank_before": 18,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Nebraska",
+      "change": 0.38,
+      "rating_after": 56.2,
+      "rank_before": 37,
+      "rank_after": 35,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Colorado",
+      "change": -0.34,
+      "rating_after": 48.9,
+      "rank_before": 67,
+      "rank_after": 72,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "West Virginia",
+      "change": -0.34,
+      "rating_after": 48.8,
+      "rank_before": 70,
+      "rank_after": 74,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Baylor",
+      "change": -0.34,
+      "rating_after": 55.1,
+      "rank_before": 39,
+      "rank_after": 39,
+      "link": [
+       {
+        "vs": "Houston",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Michigan State",
+      "change": 0.41,
+      "rating_after": 47.0,
+      "rank_before": 79,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ohio State",
+      "change": 0.4,
+      "rating_after": 65.1,
+      "rank_before": 18,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Nebraska",
+      "change": 0.38,
+      "rating_after": 56.2,
+      "rank_before": 37,
+      "rank_after": 35,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Michigan",
+      "change": 0.37,
+      "rating_after": 53.1,
+      "rank_before": 51,
+      "rank_after": 49,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "UCLA",
+      "change": 0.37,
+      "rating_after": 64.7,
+      "rank_before": 20,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "Oregon",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 52
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-30T05:46:30Z"
  }
 }
