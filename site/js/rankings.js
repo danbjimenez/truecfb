@@ -111,6 +111,19 @@
 
     loadRank(y).then(all => {
       if($("season").value !== y || $("snap").value !== id) return;
+      // The menu came from an older update than the rankings (the page was open while the site updated):
+      // load the page again, once, rather than show an empty ranking.
+      if(!(id in all)){
+        let last = 0;
+        try { last = +sessionStorage.getItem("tc-reloaded") || 0; } catch(e){}
+        if(Date.now() - last > 60000){
+          try { sessionStorage.setItem("tc-reloaded", String(Date.now())); } catch(e){}
+          location.reload();
+          return;
+        }
+        $("rows").innerHTML = '<tr><td colspan="11">The rankings were just updated. Reload the page to see them.</td></tr>';
+        return;
+      }
       const rows = all[id] || [], snaps = snapsOf(y), i = snaps.findIndex(x => x.id === id);
       let before = null;
       if(i > 0){ before = {}; (all[snaps[i - 1].id] || []).forEach(r => { before[r[1]] = r[0]; }); }

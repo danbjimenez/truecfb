@@ -5,27 +5,30 @@ const TC = (() => {
   let dataPromise = null;
   const sched = {}, ranks = {};
   let historyPromise = null;
+  // Always ask the server whether a data file changed (a cheap check), so the season menu in data.json and
+  // the rankings in rank_<season>.json are never from two different updates.
+  const FRESH = {cache: "no-cache"};
 
   // The whole data file, fetched once per page.
   function load(){
-    if(!dataPromise) dataPromise = fetch("/data.json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+    if(!dataPromise) dataPromise = fetch("/data.json", FRESH).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
     return dataPromise;
   }
   // One season's schedules, fetched when first needed.
   function loadSched(y){
-    if(!sched[y]) sched[y] = fetch("/sched_" + y + ".json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    if(!sched[y]) sched[y] = fetch("/sched_" + y + ".json", FRESH).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
       .catch(e => { delete sched[y]; throw e; });
     return sched[y];
   }
   // One season's rankings at every point in the season, fetched when first needed.
   function loadRank(y){
-    if(!ranks[y]) ranks[y] = fetch("/rank_" + y + ".json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    if(!ranks[y]) ranks[y] = fetch("/rank_" + y + ".json", FRESH).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
       .catch(e => { delete ranks[y]; throw e; });
     return ranks[y];
   }
   // Every team's and conference's rating and rank at every point of every season, fetched when first needed.
   function loadHistory(){
-    if(!historyPromise) historyPromise = fetch("/history.json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    if(!historyPromise) historyPromise = fetch("/history.json", FRESH).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
       .catch(e => { historyPromise = null; throw e; });
     return historyPromise;
   }
