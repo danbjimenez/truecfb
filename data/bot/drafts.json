@@ -29188,5 +29188,246 @@
    }
   },
   "created": "2026-12-29T23:02:09Z"
+ },
+ "401874425": {
+  "post": "Pop-Tarts Bowl\nOklahoma State moves up to #25 in the TrueCFB ranking with a 44-21 win over #35-ranked Clemson. Oklahoma State's Team Rating rises 1.9 to 61.6. Clemson falls to #42.\n#GoPokes #Clemson",
+  "length": 198,
+  "alt": "Pop-Tarts Bowl\nFINAL: Oklahoma State 44, Clemson 21 · neutral site\nMatchup Rating 116\nOklahoma State: Game Rating 80.5 · Team Rating 61.6 (+1.8)\nClemson: Game Rating 35.8 · Team Rating 54.8 (-1.8)\nRipple: Kansas State +0.3 (lost to Oklahoma State)",
+  "day": "2026-12-29",
+  "matchup_rating": 116,
+  "teams": [
+   "Clemson",
+   "Oklahoma State"
+  ],
+  "impact": {
+   "game_id": 401874425,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-29",
+   "season_type": "postseason",
+   "note": "Pop-Tarts Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 116,
+   "matchup_pct": 80,
+   "winner": "Oklahoma State",
+   "teams": [
+    {
+     "team": "Clemson",
+     "fbs": true,
+     "points": 21,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 11.6,
+      "margin": -5.75,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 31,
+     "game_rating": 35.8,
+     "rating_before": 56.6,
+     "rating_after": 54.8,
+     "change": -1.8,
+     "rank_before": 35,
+     "rank_after": 42,
+     "bonus": 4.8,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Oklahoma State",
+     "fbs": true,
+     "points": 44,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 4.8,
+      "margin": 5.75,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 94,
+     "game_rating": 80.5,
+     "rating_before": 59.7,
+     "rating_after": 61.6,
+     "change": 1.8,
+     "rank_before": 30,
+     "rank_after": 25,
+     "bonus": 11.6,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Kansas State",
+      "change": 0.33,
+      "rating_after": 41.8,
+      "rank_before": 102,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Houston",
+      "change": 0.32,
+      "rating_after": 65.0,
+      "rank_before": 17,
+      "rank_after": 16,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.31,
+      "rating_after": 46.3,
+      "rank_before": 81,
+      "rank_after": 81,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Syracuse",
+      "change": -0.28,
+      "rating_after": 45.4,
+      "rank_before": 84,
+      "rank_after": 84,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "California",
+      "change": -0.27,
+      "rating_after": 41.1,
+      "rank_before": 104,
+      "rank_after": 104,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Florida State",
+      "change": -0.26,
+      "rating_after": 46.9,
+      "rank_before": 77,
+      "rank_after": 77,
+      "link": [
+       {
+        "vs": "Clemson",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Kansas State",
+      "change": 0.33,
+      "rating_after": 41.8,
+      "rank_before": 102,
+      "rank_after": 101,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Houston",
+      "change": 0.32,
+      "rating_after": 65.0,
+      "rank_before": 17,
+      "rank_after": 16,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Kansas",
+      "change": 0.31,
+      "rating_after": 46.3,
+      "rank_before": 81,
+      "rank_after": 81,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Colorado",
+      "change": 0.31,
+      "rating_after": 49.3,
+      "rank_before": 71,
+      "rank_after": 67,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Iowa State",
+      "change": 0.31,
+      "rating_after": 53.4,
+      "rank_before": 49,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Oklahoma State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 48
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-30T02:16:40Z"
  }
 }
