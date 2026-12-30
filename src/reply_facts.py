@@ -66,6 +66,21 @@ PART_NAMES = (("result", "win/loss"), ("strength", "opponent strength"), ("margi
               ("other", "rounding"))
 
 
+def published_parts(book, t, y):
+    """The four averages the engine publishes with the latest ranking (site/rank_<season>.json, the same numbers the
+    cards draw), or None for a point without them. Worked out again from the schedule they can differ by 0.1,
+    because the schedule holds each opponent's rating rounded."""
+    snaps = book.snaps(y)
+    keys = [k for k in snaps if k != "w1"]
+    if not keys:
+        return None
+    key = "final" if "final" in snaps else keys[-1]
+    row = next((r for r in snaps[key] if r[1] == t), None)
+    if not row or len(row) < 11 or any(v is None for v in row[7:11]):
+        return None
+    return list(row[7:11])
+
+
 def breakdown(book, t, y):
     """A Team Rating split into its average parts, the same four that every Game Rating adds up: win/loss
     (70 a win, 30 a loss), opponent strength, margin, venue. "other" is rounding: since 2026.3 a Team
@@ -73,6 +88,12 @@ def breakdown(book, t, y):
     gs = book.games(t, y)
     if not gs:
         return None
+    pub = published_parts(book, t, y)
+    if pub:     # the engine's own averages, as the cards show them (exact opponent ratings, not the rounded ones)
+        out = dict(zip(("result", "strength", "margin", "venue"), pub))
+        out["other"] = book.team(t, y)["rating"] - sum(out.values())
+        out["games"] = len(gs)
+        return out
     tot = dict.fromkeys(("result", "strength", "margin", "venue"), 0.0)
     for g in gs:
         p = parts(book, g)
