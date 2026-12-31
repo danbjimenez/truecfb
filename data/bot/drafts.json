@@ -30401,5 +30401,246 @@
    }
   },
   "created": "2026-12-31T04:16:31Z"
+ },
+ "401874429": {
+  "post": "ReliaQuest Bowl\nNebraska upsets #18-ranked Florida 22-18 and moves up to #31 in the TrueCFB ranking. Nebraska's Team Rating rises 2.5 to 58.9. Florida falls to #23.\n#Huskers #GoGators",
+  "length": 183,
+  "alt": "ReliaQuest Bowl\nFINAL: Nebraska 22, Florida 18 · neutral site\nMatchup Rating 122\nNebraska: Game Rating 83.8 · Team Rating 58.9 (+2.4)\nFlorida: Game Rating 37.9 · Team Rating 62.8 (-2.4)\nRipple: Michigan State +0.5 (lost to Nebraska) · Ole Miss -0.5 (lost to Florida)",
+  "day": "2026-12-31",
+  "matchup_rating": 122,
+  "teams": [
+   "Nebraska",
+   "Florida"
+  ],
+  "impact": {
+   "game_id": 401874429,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-31",
+   "season_type": "postseason",
+   "note": "ReliaQuest Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 122,
+   "matchup_pct": 85,
+   "winner": "Nebraska",
+   "teams": [
+    {
+     "team": "Nebraska",
+     "fbs": true,
+     "points": 22,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 12.8,
+      "margin": 1.0,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 96,
+     "game_rating": 83.8,
+     "rating_before": 56.4,
+     "rating_after": 58.9,
+     "change": 2.4,
+     "rank_before": 36,
+     "rank_after": 31,
+     "bonus": 8.9,
+     "season_best": false,
+     "team_best": true
+    },
+    {
+     "team": "Florida",
+     "fbs": true,
+     "points": 18,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 8.9,
+      "margin": -1.0,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 34,
+     "game_rating": 37.9,
+     "rating_before": 65.2,
+     "rating_after": 62.8,
+     "change": -2.4,
+     "rank_before": 18,
+     "rank_after": 23,
+     "bonus": 12.8,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Utah",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Michigan State",
+      "change": 0.45,
+      "rating_after": 47.7,
+      "rank_before": 77,
+      "rank_after": 76,
+      "link": [
+       {
+        "vs": "Nebraska",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ohio State",
+      "change": 0.42,
+      "rating_after": 65.7,
+      "rank_before": 17,
+      "rank_after": 15,
+      "link": [
+       {
+        "vs": "Nebraska",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.41,
+      "rating_after": 38.9,
+      "rank_before": 108,
+      "rank_after": 106,
+      "link": [
+       {
+        "vs": "Nebraska",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Ole Miss",
+      "change": -0.48,
+      "rating_after": 64.4,
+      "rank_before": 20,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "Florida",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia",
+      "change": -0.47,
+      "rating_after": 77.1,
+      "rank_before": 2,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Florida",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": -0.46,
+      "rating_after": 59.1,
+      "rank_before": 30,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Florida",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Ole Miss",
+      "change": -0.48,
+      "rating_after": 64.4,
+      "rank_before": 20,
+      "rank_after": 19,
+      "link": [
+       {
+        "vs": "Florida",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Georgia",
+      "change": -0.47,
+      "rating_after": 77.1,
+      "rank_before": 2,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Florida",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": -0.46,
+      "rating_after": 59.1,
+      "rank_before": 30,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Florida",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Vanderbilt",
+      "change": -0.45,
+      "rating_after": 46.8,
+      "rank_before": 76,
+      "rank_after": 78,
+      "link": [
+       {
+        "vs": "Florida",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Michigan State",
+      "change": 0.45,
+      "rating_after": 47.7,
+      "rank_before": 77,
+      "rank_after": 76,
+      "link": [
+       {
+        "vs": "Nebraska",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 62
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-31T20:46:17Z"
  }
 }
