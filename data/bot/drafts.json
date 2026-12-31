@@ -29911,5 +29911,246 @@
    }
   },
   "created": "2026-12-30T20:16:27Z"
+ },
+ "401874428": {
+  "post": "Liberty Mutual Music City Bowl\nPenn State upsets #24-ranked Kentucky 27-20 and moves up to #34 in the TrueCFB ranking. Penn State's Team Rating rises 2.5 to 56.9. Kentucky falls to #29.\n#WeAre #BBN",
+  "length": 197,
+  "alt": "Liberty Mutual Music City Bowl\nFINAL: Penn State 27, Kentucky 20 · neutral site\nMatchup Rating 117\nPenn State: Game Rating 81.9 · Team Rating 56.9 (+2.5)\nKentucky: Game Rating 35.2 · Team Rating 60.1 (-2.4)\nRipple: Wisconsin +0.5 (beat Penn State)",
+  "day": "2026-12-30",
+  "matchup_rating": 117,
+  "teams": [
+   "Kentucky",
+   "Penn State"
+  ],
+  "impact": {
+   "game_id": 401874428,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-30",
+   "season_type": "postseason",
+   "note": "Liberty Mutual Music City Bowl",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 117,
+   "matchup_pct": 80,
+   "winner": "Penn State",
+   "teams": [
+    {
+     "team": "Kentucky",
+     "fbs": true,
+     "points": 20,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 6.9,
+      "margin": -1.75,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 30,
+     "game_rating": 35.2,
+     "rating_before": 62.6,
+     "rating_after": 60.1,
+     "change": -2.4,
+     "rank_before": 24,
+     "rank_after": 29,
+     "bonus": 10.1,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "Penn State",
+     "fbs": true,
+     "points": 27,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 10.1,
+      "margin": 1.75,
+      "venue": 0.0
+     },
+     "record": [
+      8,
+      5
+     ],
+     "game_rating_pct": 95,
+     "game_rating": 81.9,
+     "rating_before": 54.4,
+     "rating_after": 56.9,
+     "change": 2.5,
+     "rank_before": 44,
+     "rank_after": 34,
+     "bonus": 6.9,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.5
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Wisconsin",
+      "change": 0.48,
+      "rating_after": 60.2,
+      "rank_before": 30,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.47,
+      "rating_after": 38.5,
+      "rank_before": 109,
+      "rank_after": 108,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "USC",
+      "change": 0.45,
+      "rating_after": 66.9,
+      "rank_before": 14,
+      "rank_after": 12,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Texas A&M",
+      "change": -0.46,
+      "rating_after": 48.8,
+      "rank_before": 66,
+      "rank_after": 73,
+      "link": [
+       {
+        "vs": "Kentucky",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Florida",
+      "change": -0.44,
+      "rating_after": 65.2,
+      "rank_before": 16,
+      "rank_after": 18,
+      "link": [
+       {
+        "vs": "Kentucky",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "LSU",
+      "change": -0.43,
+      "rating_after": 63.2,
+      "rank_before": 21,
+      "rank_after": 22,
+      "link": [
+       {
+        "vs": "Kentucky",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Wisconsin",
+      "change": 0.48,
+      "rating_after": 60.2,
+      "rank_before": 30,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": 0.47,
+      "rating_after": 38.5,
+      "rank_before": 109,
+      "rank_after": 108,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Texas A&M",
+      "change": -0.46,
+      "rating_after": 48.8,
+      "rank_before": 66,
+      "rank_after": 73,
+      "link": [
+       {
+        "vs": "Kentucky",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "USC",
+      "change": 0.45,
+      "rating_after": 66.9,
+      "rank_before": 14,
+      "rank_after": 12,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Maryland",
+      "change": 0.45,
+      "rating_after": 44.0,
+      "rank_before": 95,
+      "rank_after": 93,
+      "link": [
+       {
+        "vs": "Penn State",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 67
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2026-12-31T00:02:09Z"
  }
 }
