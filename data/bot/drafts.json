@@ -31365,5 +31365,246 @@
    }
   },
   "created": "2027-01-01T04:16:34Z"
+ },
+ "401874320": {
+  "post": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic\nNotre Dame keeps its #4 spot in the TrueCFB ranking with a 34-21 win over #8-ranked Iowa. Notre Dame's Team Rating rises 1.5 to 74.6. Iowa falls to #9.\n#GoIrish #Hawkeyes",
+  "length": 244,
+  "alt": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic\nFINAL: Notre Dame 34, Iowa 21 · neutral site\nMatchup Rating 143\nNotre Dame: Game Rating 91.3 · Team Rating 74.6 (+1.5)\nIowa: Game Rating 51.4 · Team Rating 68.1 (-1.4)",
+  "day": "2027-01-01",
+  "matchup_rating": 143,
+  "teams": [
+   "Notre Dame",
+   "Iowa"
+  ],
+  "impact": {
+   "game_id": 401874320,
+   "season": 2026,
+   "week": 1,
+   "day": "2027-01-01",
+   "season_type": "postseason",
+   "note": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 143,
+   "matchup_pct": 99,
+   "winner": "Notre Dame",
+   "teams": [
+    {
+     "team": "Notre Dame",
+     "fbs": true,
+     "points": 34,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 18.1,
+      "margin": 3.25,
+      "venue": 0.0
+     },
+     "record": [
+      12,
+      1
+     ],
+     "game_rating_pct": 99,
+     "game_rating": 91.3,
+     "rating_before": 73.1,
+     "rating_after": 74.6,
+     "change": 1.5,
+     "rank_before": 4,
+     "rank_after": 4,
+     "bonus": 24.6,
+     "season_best": false,
+     "team_best": true
+    },
+    {
+     "team": "Iowa",
+     "fbs": true,
+     "points": 21,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 24.6,
+      "margin": -3.25,
+      "venue": 0.0
+     },
+     "record": [
+      11,
+      3
+     ],
+     "game_rating_pct": 53,
+     "game_rating": 51.4,
+     "rating_before": 69.5,
+     "rating_after": 68.1,
+     "change": -1.4,
+     "rank_before": 8,
+     "rank_after": 9,
+     "bonus": 18.1,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Georgia",
+    "rating": 77.7
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Syracuse",
+      "change": 0.23,
+      "rating_after": 44.9,
+      "rank_before": 87,
+      "rank_after": 87,
+      "link": [
+       {
+        "vs": "Notre Dame",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Boston College",
+      "change": 0.21,
+      "rating_after": 43.7,
+      "rank_before": 96,
+      "rank_after": 95,
+      "link": [
+       {
+        "vs": "Notre Dame",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": 0.21,
+      "rating_after": 51.5,
+      "rank_before": 57,
+      "rank_after": 56,
+      "link": [
+       {
+        "vs": "Notre Dame",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Ohio State",
+      "change": -0.2,
+      "rating_after": 65.3,
+      "rank_before": 17,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Iowa",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Michigan",
+      "change": -0.18,
+      "rating_after": 53.6,
+      "rank_before": 47,
+      "rank_after": 48,
+      "link": [
+       {
+        "vs": "Iowa",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Minnesota",
+      "change": -0.17,
+      "rating_after": 50.0,
+      "rank_before": 61,
+      "rank_after": 62,
+      "link": [
+       {
+        "vs": "Iowa",
+        "result": "beat"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Syracuse",
+      "change": 0.23,
+      "rating_after": 44.9,
+      "rank_before": 87,
+      "rank_after": 87,
+      "link": [
+       {
+        "vs": "Notre Dame",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Boston College",
+      "change": 0.21,
+      "rating_after": 43.7,
+      "rank_before": 96,
+      "rank_after": 95,
+      "link": [
+       {
+        "vs": "Notre Dame",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "SMU",
+      "change": 0.21,
+      "rating_after": 51.5,
+      "rank_before": 57,
+      "rank_after": 56,
+      "link": [
+       {
+        "vs": "Notre Dame",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Ohio State",
+      "change": -0.2,
+      "rating_after": 65.3,
+      "rank_before": 17,
+      "rank_after": 17,
+      "link": [
+       {
+        "vs": "Iowa",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Stanford",
+      "change": 0.2,
+      "rating_after": 53.7,
+      "rank_before": 48,
+      "rank_after": 47,
+      "link": [
+       {
+        "vs": "Notre Dame",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 36
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2027-01-01T20:46:22Z"
  }
 }
