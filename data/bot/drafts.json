@@ -30883,5 +30883,246 @@
    }
   },
   "created": "2026-12-31T22:46:22Z"
+ },
+ "401874430": {
+  "post": "Las Vegas Bowl\nOle Miss upsets #12-ranked USC 35-24 and moves up to #14 in the TrueCFB ranking. Ole Miss's Team Rating rises 2.0 to 66.4. USC falls to #19.\n#HottyToddy #FightOn",
+  "length": 176,
+  "alt": "Las Vegas Bowl\nFINAL: Ole Miss 35, USC 24 · neutral site\nMatchup Rating 132\nOle Miss: Game Rating 88.0 · Team Rating 66.4 (+2.1) · #19 → #14\nUSC: Game Rating 43.7 · Team Rating 65.3 (-2.1) · #12 → #19\nRipple: Georgia +0.4 (beat Ole Miss) · Maryland -0.4 (lost to USC)",
+  "day": "2026-12-31",
+  "matchup_rating": 132,
+  "teams": [
+   "Ole Miss",
+   "USC"
+  ],
+  "impact": {
+   "game_id": 401874430,
+   "season": 2026,
+   "week": 1,
+   "day": "2026-12-31",
+   "season_type": "postseason",
+   "note": "Las Vegas Bowl Presented by AWM",
+   "overtime": false,
+   "neutral": true,
+   "matchup_rating": 132,
+   "matchup_pct": 95,
+   "winner": "Ole Miss",
+   "teams": [
+    {
+     "team": "Ole Miss",
+     "fbs": true,
+     "points": 35,
+     "won": true,
+     "site": "neutral",
+     "parts": {
+      "result": 70.0,
+      "strength": 15.3,
+      "margin": 2.75,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 98,
+     "game_rating": 88.0,
+     "rating_before": 64.4,
+     "rating_after": 66.4,
+     "change": 2.1,
+     "rank_before": 19,
+     "rank_after": 14,
+     "bonus": 16.4,
+     "season_best": false,
+     "team_best": false
+    },
+    {
+     "team": "USC",
+     "fbs": true,
+     "points": 24,
+     "won": false,
+     "site": "neutral",
+     "parts": {
+      "result": 30.0,
+      "strength": 16.4,
+      "margin": -2.75,
+      "venue": 0.0
+     },
+     "record": [
+      9,
+      4
+     ],
+     "game_rating_pct": 41,
+     "game_rating": 43.7,
+     "rating_before": 67.4,
+     "rating_after": 65.3,
+     "change": -2.1,
+     "rank_before": 12,
+     "rank_after": 19,
+     "bonus": 15.3,
+     "season_best": false,
+     "team_best": false
+    }
+   ],
+   "leader": {
+    "team": "Utah",
+    "rating": 77.6
+   },
+   "ripple": {
+    "past_opponents_gained": [
+     {
+      "team": "Georgia",
+      "change": 0.38,
+      "rating_after": 77.4,
+      "rank_before": 2,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Ole Miss",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": 0.37,
+      "rating_after": 59.4,
+      "rank_before": 30,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Ole Miss",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Mississippi State",
+      "change": 0.37,
+      "rating_after": 50.4,
+      "rank_before": 61,
+      "rank_after": 59,
+      "link": [
+       {
+        "vs": "Ole Miss",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "past_opponents_lost": [
+     {
+      "team": "Maryland",
+      "change": -0.38,
+      "rating_after": 44.2,
+      "rank_before": 88,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wisconsin",
+      "change": -0.38,
+      "rating_after": 60.3,
+      "rank_before": 27,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Rutgers",
+      "change": -0.37,
+      "rating_after": 38.7,
+      "rank_before": 106,
+      "rank_after": 107,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "biggest_movers": [
+     {
+      "team": "Georgia",
+      "change": 0.38,
+      "rating_after": 77.4,
+      "rank_before": 2,
+      "rank_after": 2,
+      "link": [
+       {
+        "vs": "Ole Miss",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Maryland",
+      "change": -0.38,
+      "rating_after": 44.2,
+      "rank_before": 88,
+      "rank_after": 89,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Wisconsin",
+      "change": -0.38,
+      "rating_after": 60.3,
+      "rank_before": 27,
+      "rank_after": 28,
+      "link": [
+       {
+        "vs": "USC",
+        "result": "beat"
+       }
+      ]
+     },
+     {
+      "team": "Missouri",
+      "change": 0.37,
+      "rating_after": 59.4,
+      "rank_before": 30,
+      "rank_after": 30,
+      "link": [
+       {
+        "vs": "Ole Miss",
+        "result": "lost to"
+       }
+      ]
+     },
+     {
+      "team": "Mississippi State",
+      "change": 0.37,
+      "rating_after": 50.4,
+      "rank_before": 61,
+      "rank_after": 59,
+      "link": [
+       {
+        "vs": "Ole Miss",
+        "result": "lost to"
+       }
+      ]
+     }
+    ],
+    "teams_moved": 67
+   },
+   "engine": {
+    "name": "TrueCFB",
+    "version": "2026.4"
+   }
+  },
+  "created": "2027-01-01T00:31:42Z"
  }
 }
